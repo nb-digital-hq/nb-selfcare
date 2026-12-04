@@ -1,7 +1,9 @@
 /** Invalida las lecturas después de una escritura confirmada por Rust. */
 class Cambios {
   version = $state(0);
-  avisar(): void {
+  restauraciones = $state(0);
+  avisar(restauracion = false): void {
+    if (restauracion) this.restauraciones += 1;
     this.version += 1;
   }
 }

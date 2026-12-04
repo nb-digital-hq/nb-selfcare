@@ -10,7 +10,7 @@
 //! con el que guardó el documento allí): no es una ruta, ni se abre, ni se
 //! comprueba. Así no hace falta ningún acceso a archivos ni a otra aplicación.
 
-use rusqlite::params;
+use rusqlite::{params, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -238,6 +238,10 @@ pub fn borrar(db: &BaseDeDatos, id: i64) -> ScResult<()> {
 
 /// Anota una pregunta para la consulta.
 ///
+/// Una pregunta idéntica que sigue pendiente no se duplica: se devuelve la que ya
+/// estaba. Un doble envío o una importación repetida dejaban la misma pregunta
+/// dos veces en la hoja de la consulta.
+///
 /// # Errors
 ///
 /// [`ScError::InvalidInput`] vacía o de más de 300 caracteres.
@@ -245,6 +249,18 @@ pub fn preguntar(db: &BaseDeDatos, texto: &str) -> ScResult<i64> {
     let texto = limpio(Some(texto), 300)?.ok_or(ScError::InvalidInput)?;
     let mut conn = db.conexion()?;
     let tx = db::transaccion_de_escritura(&mut conn)?;
+    let existente: Option<i64> = tx
+        .query_row(
+            "SELECT id FROM esc_preguntas_consulta
+             WHERE resuelta = 0 AND lower(trim(texto)) = lower(?1) LIMIT 1",
+            [&texto],
+            |f| f.get(0),
+        )
+        .optional()
+        .map_err(fallo)?;
+    if let Some(id) = existente {
+        return Ok(id);
+    }
     tx.execute(
         "INSERT INTO esc_preguntas_consulta (texto, creada_en) VALUES (?1, ?2)",
         params![texto, fechas::texto(fechas::ahora())],
@@ -452,6 +468,19 @@ mod tests {
             nombres: [("glucosaAyunas".to_owned(), "Glucosa".to_owned())].into(),
             posiciones: [("encima".to_owned(), "Por encima".to_owned())].into(),
         }
+    }
+
+    #[test]
+    fn una_pregunta_pendiente_identica_no_se_duplica() {
+        let db = base_con_perfil();
+        let a = preguntar(&db, "¿Debo repetir la analítica?").unwrap();
+        let b = preguntar(&db, "  ¿debo repetir la analítica?").unwrap();
+        assert_eq!(a, b);
+        assert_eq!(carpeta(&db).unwrap().preguntas.len(), 1);
+        // Resuelta, la misma pregunta puede volver a anotarse para otra consulta.
+        pregunta_estado(&db, a, Some(true)).unwrap();
+        let c = preguntar(&db, "¿Debo repetir la analítica?").unwrap();
+        assert_ne!(a, c);
     }
 
     #[test]

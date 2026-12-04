@@ -102,6 +102,10 @@ correspondencia entre certificado y clave. La configuración usa el proveedor ri
 proveedor global del runtime. El certificado vence diez años después del año de creación; renovar una identidad
 exige emparejar de nuevo.
 
+La identidad y los pares usan el servicio de llavero `org.nbdigital.selfcare.sync`. Con el perfil de prueba
+(`NB_SELFCARE_TEST_DIR`) el servicio pasa a `org.nbdigital.selfcare.sync.prueba.<huella del directorio>`, de modo
+que una prueba nunca lee ni cambia la identidad ni los teléfonos vinculados de la instalación real.
+
 ## Alta y autorización de pares
 
 `GestorDePares` mantiene una identidad opaca de nodo y hasta ocho pares en el llavero, fuera de SQLite y las

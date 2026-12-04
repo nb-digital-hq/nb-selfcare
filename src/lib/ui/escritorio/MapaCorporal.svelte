@@ -26,32 +26,52 @@
     zona: Zona;
     d: string;
   }
-  // Frente (x 0–120) y espalda (x 140–260), sobre una rejilla de 240 de alto.
+  // Frente (x 0–124) y espalda (x 144–268), sobre siluetas orgánicas curvas de 228 de alto.
   const FORMAS: readonly Forma[] = [
-    { zona: 'cuello', d: 'M54 30h12v9H54z' },
-    { zona: 'hombros', d: 'M30 44a10 8 0 1 1 18 0v6H30zM72 44a10 8 0 1 1 18 0v6H72z' },
-    { zona: 'pecho', d: 'M46 40h28a6 6 0 0 1 6 6v14H40V46a6 6 0 0 1 6-6z' },
-    { zona: 'tronco', d: 'M42 62h36v34a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6z' },
-    { zona: 'brazos', d: 'M26 52h12l-2 54h-10zM82 52h12v54H84z' },
-    { zona: 'piernas', d: 'M43 106h16l-2 92h-12zM61 106h16l-2 92H63z' },
-    { zona: 'cuello', d: 'M194 30h12v9h-12z' },
-    { zona: 'hombros', d: 'M170 44a10 8 0 1 1 18 0v6h-18zM212 44a10 8 0 1 1 18 0v6h-18z' },
-    { zona: 'espalda', d: 'M186 40h28a6 6 0 0 1 6 6v46h-40V46a6 6 0 0 1 6-6z' },
-    { zona: 'brazos', d: 'M166 52h12l-2 54h-10zM222 52h12v54h-10z' },
-    { zona: 'gluteos', d: 'M182 94h36v14a8 8 0 0 1-8 8h-20a8 8 0 0 1-8-8z' },
-    { zona: 'piernas', d: 'M183 118h16l-2 80h-12zM201 118h16l-2 80h-12z' }
+    {
+      zona: 'cuello',
+      d: 'M54 27c2 3 10 3 12 0l3 10c-5 2-13 2-18 0zM194 27c2 3 10 3 12 0l4 11c-6 2-14 2-20 0z'
+    },
+    {
+      zona: 'hombros',
+      d: 'M43 38c-9 1-16 8-16 17 0 4 2 7 6 7 4 0 7-4 9-10l2-10zm34 0c9 1 16 8 16 17 0 4-2 7-6 7-4 0-7-4-9-10l-2-10zM183 38c-9 1-16 8-16 17 0 4 2 7 6 7 4 0 7-4 9-10l2-10zm34 0c9 1 16 8 16 17 0 4-2 7-6 7-4 0-7-4-9-10l-2-10z'
+    },
+    {
+      zona: 'pecho',
+      d: 'M44 40c5-2 11-2 15 1v20c-7 2-14 0-17-5-1-6 0-12 2-16zm32 0c-5-2-11-2-15 1v20c7 2 14 0 17-5 1-6 0-12-2-16z'
+    },
+    {
+      zona: 'tronco',
+      d: 'M44 63c9 2 23 2 32 0l-2 37c-9 3-19 3-28 0z'
+    },
+    {
+      zona: 'espalda',
+      d: 'M183 41c9-3 25-3 34 0 3 15 0 34-6 50-7 2-15 2-22 0-6-16-9-35-6-50z'
+    },
+    {
+      zona: 'brazos',
+      d: 'M27 59c-4 12-7 31-7 48 0 4 3 6 6 5 4-1 7-17 10-32 2-8 2-16 0-21zm66 0c4 12 7 31 7 48 0 4-3 6-6 5-4-1-7-17-10-32-2-8-2-16 0-21zM167 59c-4 12-7 31-7 48 0 4 3 6 6 5 4-1 7-17 10-32 2-8 2-16 0-21zm66 0c4 12 7 31 7 48 0 4-3 6-6 5-4-1-7-17-10-32-2-8-2-16 0-21z'
+    },
+    {
+      zona: 'gluteos',
+      d: 'M186 93c8-2 20-2 28 0 5 6 5 16 1 22-8 3-22 3-30 0-4-6-4-16 1-22z'
+    },
+    {
+      zona: 'piernas',
+      d: 'M44 103c7 2 12 2 15 0l-1 46c-1 19-3 42-6 56-2 3-7 3-8 0-3-16-4-40-3-61 0-15 1-30 3-41zm17 0c3 2 8 2 15 0 2 11 3 26 3 41 1 21 0 45-3 61-1 3-6 3-8 0-3-14-5-37-6-56zM184 117c7 2 12 2 15 0l-1 40c-1 18-3 36-6 48-2 3-7 3-8 0-3-14-4-34-3-51 0-14 1-26 3-37zm17 0c3 2 8 2 15 0 2 11 3 23 3 37 1 17 0 37-3 51-1 3-6 3-8 0-3-12-5-30-6-48z'
+    }
   ];
 </script>
 
 <svg
   class="mapa"
-  viewBox="0 0 260 214"
+  viewBox="0 0 260 220"
   role={onelegir ? 'group' : 'img'}
   aria-label={etiqueta}
-  stroke-width="1.5"
+  stroke-width="1.35"
 >
-  <circle class="cabeza" cx="60" cy="17" r="12" />
-  <circle class="cabeza" cx="200" cy="17" r="12" />
+  <ellipse class="cabeza" cx="60" cy="16" rx="10.5" ry="12" />
+  <ellipse class="cabeza" cx="200" cy="16" rx="10.5" ry="12" />
   {#each FORMAS as f, i (i)}
     {@const valor = Math.max(0, Math.min(1, intensidad[f.zona] ?? 0))}
     <!-- Con `onelegir` cada zona es un botón (rol y teclado incluidos); sin él, solo dibujo. -->
@@ -64,6 +84,7 @@
       role={onelegir ? 'button' : undefined}
       tabindex={onelegir ? 0 : undefined}
       aria-label={onelegir ? nombres[f.zona] : undefined}
+      aria-pressed={onelegir ? seleccion === f.zona : undefined}
       onclick={() => onelegir?.(f.zona)}
       onkeydown={(e) => {
         if (onelegir && (e.key === 'Enter' || e.key === ' ')) {

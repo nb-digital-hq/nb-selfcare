@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Boton from '#lib/ui/Boton.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import { textos } from '#lib/i18n/index.ts';
   import { nombreCatalogo } from '#lib/i18n/catalogo.ts';
@@ -47,8 +48,8 @@
     <h2>{textos.ui.signos}</h2>
     <p class="ayuda">{textos.comun.estimacion}</p>
     <div class="pie-seccion">
-      <button type="button" class="primario" onclick={() => (cajon0 = true)}
-        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</button
+      <Boton type="button" variante="primario" onclick={() => (cajon0 = true)}
+        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</Boton
       >
     </div>
     {#if cajon0}<Cajon titulo={textos.ui.signos} icono="mas" oncerrar={() => (cajon0 = false)}
@@ -114,7 +115,7 @@
                 }))}
               />{/if}
           </div>
-          <button disabled={acciones.ocupado}>{textos.comun.registrar}</button>
+          <Boton type="submit" disabled={acciones.ocupado}>{textos.comun.registrar}</Boton>
         </form></Cajon
       >{/if}
     {#each datos.lecturas as l (l.id)}<div class="fila">
@@ -134,8 +135,8 @@
 {#if datos.modulos.includes('symptoms')}<section class="panel">
     <h2>{textos.ui.sintomas}</h2>
     <div class="pie-seccion">
-      <button type="button" class="primario" onclick={() => (cajon1 = true)}
-        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</button
+      <Boton type="button" variante="primario" onclick={() => (cajon1 = true)}
+        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</Boton
       >
     </div>
     {#if cajon1}<Cajon titulo={textos.ui.sintomas} icono="mas" oncerrar={() => (cajon1 = false)}
@@ -166,7 +167,7 @@
               /></label
             ><label>{textos.ui.notas}<input bind:value={notas} maxlength="300" /></label>
           </div>
-          <button disabled={acciones.ocupado}>{textos.comun.registrar}</button>
+          <Boton type="submit" disabled={acciones.ocupado}>{textos.comun.registrar}</Boton>
         </form></Cajon
       >{/if}
     {#each datos.sintomas as s (s.id)}<div class="fila">
@@ -184,23 +185,23 @@
           <p class="detalle">{c.proximo ?? textos.ui.sinDato} · {c.meses} {textos.ui.meses}</p>
         </div>
         <div class="acciones">
-          <button
+          <Boton
             type="button"
             disabled={acciones.ocupado}
             onclick={() => void acciones.hacer(() => ipc.chequeoHecho(c.id, fecha))}
-            >{textos.ui.realizado}</button
-          ><button
+            >{textos.ui.realizado}</Boton
+          ><Boton
             type="button"
             disabled={acciones.ocupado}
             onclick={() =>
               void acciones.hacer(() => ipc.chequeoAjustar(c.id, c.nombre, c.meses, !c.activo))}
-            >{c.activo ? textos.comun.pausar : textos.comun.activar}</button
+            >{c.activo ? textos.comun.pausar : textos.comun.activar}</Boton
           >
         </div>
       </div>{/each}
     <div class="pie-seccion">
-      <button type="button" class="primario" onclick={() => (cajon2 = true)}
-        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</button
+      <Boton type="button" variante="primario" onclick={() => (cajon2 = true)}
+        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</Boton
       >
     </div>
     {#if cajon2}<Cajon titulo={textos.ui.chequeos} icono="mas" oncerrar={() => (cajon2 = false)}
@@ -225,7 +226,7 @@
               /></label
             >
           </div>
-          <button disabled={acciones.ocupado}>{textos.comun.guardar}</button>
+          <Boton type="submit" disabled={acciones.ocupado}>{textos.comun.guardar}</Boton>
         </form></Cajon
       >{/if}
   </section>

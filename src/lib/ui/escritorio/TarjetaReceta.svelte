@@ -8,6 +8,7 @@
   import { numero } from '#lib/core/dia.ts';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
+  import Boton from '#lib/ui/Boton.svelte';
   import Icon from '#lib/ui/Icon.svelte';
   import type { NombreDeIcono } from '#lib/ui/iconos.ts';
 
@@ -27,51 +28,56 @@
   const proteina = $derived(Math.min(100, (receta.proteina / 40) * 100));
 </script>
 
-<button type="button" class="tarjeta tarjeta-dato" data-momento={receta.momento} onclick={onabrir}>
-  <span class="cabecera">
-    <span class="momento"
-      ><span class="icono" aria-hidden="true"
-        ><Icon nombre={ICONO[receta.momento] ?? 'comida'} tamano={16} /></span
-      >{textos.comidas[receta.momento as keyof typeof textos.comidas]}</span
+<div class="receta" data-momento={receta.momento} data-receta={receta.id}>
+  <Boton variante="secundario" class="tarjeta tarjeta-dato" onclick={onabrir}>
+    <span class="cabecera">
+      <span class="momento"
+        ><span class="icono" aria-hidden="true"
+          ><Icon nombre={ICONO[receta.momento] ?? 'comida'} tamano={16} /></span
+        >{textos.comidas[receta.momento as keyof typeof textos.comidas]}</span
+      >
+      <span class="tiempo"
+        ><Icon nombre="reloj" tamano={14} />{receta.minutos} {textos.unidades.min}</span
+      >
+    </span>
+    <strong class="nombre">{receta.nombre}</strong>
+    <span class="cifras tabular"
+      >{numero(receta.kcal)}
+      {textos.unidades.kcal} · {numero(receta.proteina, 1)}
+      {textos.unidades.g}
+      {t.cocina.proteinaCorta}</span
     >
-    <span class="tiempo"
-      ><Icon nombre="reloj" tamano={14} />{receta.minutos} {textos.unidades.min}</span
+    <span class="barra-proteina" aria-hidden="true"><span style:width={`${proteina}%`}></span></span
     >
-  </span>
-  <strong class="nombre">{receta.nombre}</strong>
-  <span class="cifras tabular"
-    >{numero(receta.kcal)}
-    {textos.unidades.kcal} · {numero(receta.proteina, 1)}
-    {textos.unidades.g}
-    {t.cocina.proteinaCorta}</span
-  >
-  <span class="barra-proteina" aria-hidden="true"><span style:width={`${proteina}%`}></span></span>
-  {#if nevera}
-    <span class="pista" aria-hidden="true"
-      ><span class="relleno" style:width={`${receta.coincidencia}%`}></span></span
-    >
-    <span class="coincidencia"
-      >{receta.faltan.length === 0
-        ? t.cocina.tienesTodo
-        : t.cocina.faltan(receta.coincidencia, receta.faltan.join(', '))}</span
-    >
-  {/if}
-</button>
+    {#if nevera}
+      <span class="pista" aria-hidden="true"
+        ><span class="relleno" style:width={`${receta.coincidencia}%`}></span></span
+      >
+      <span class="coincidencia"
+        >{receta.faltan.length === 0
+          ? t.cocina.tienesTodo
+          : t.cocina.faltan(receta.coincidencia, receta.faltan.join(', '))}</span
+      >
+    {/if}
+  </Boton>
+</div>
 
 <style>
-  .tarjeta {
+  .receta :global(.tarjeta) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: var(--sc-espacio-2);
+    width: 100%;
+    height: 100%;
     min-height: 8rem;
     padding: var(--sc-espacio-4);
     border-radius: var(--nb-radio-tarjeta);
-    background: var(--m3c-surface-container-high);
+    background: var(--m3c-surface-container-low);
     text-align: left;
     font-weight: 400;
   }
-  .tarjeta:hover:not(:disabled) {
+  .receta :global(.tarjeta:hover:not(:disabled)) {
     background: var(--m3c-surface-container-high);
   }
   .cabecera {
@@ -95,16 +101,8 @@
     width: 2rem;
     height: 2rem;
     border-radius: var(--sc-radio-pleno);
-    background: var(--tono, var(--m3c-primary-container));
-    color: var(--m3c-on-primary-container);
-  }
-  .tarjeta {
-    border-top: 3px solid var(--tono, var(--m3c-primary));
-    transition: transform var(--sc-duracion-corta) var(--sc-curva);
-  }
-  .tarjeta:hover:not(:disabled) {
-    transform: scale(1.015);
-    box-shadow: var(--nb-sombra-flotante);
+    background: color-mix(in srgb, var(--tono, var(--m3c-primary-container)) 50%, transparent);
+    color: var(--m3c-on-surface-variant);
   }
   [data-momento='breakfast'] {
     --tono: var(--m3c-tertiary-container);

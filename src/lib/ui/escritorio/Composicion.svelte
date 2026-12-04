@@ -4,6 +4,7 @@
   tonales y se anotan en un cajón, con solo lo que muestre la báscula.
 -->
 <script lang="ts">
+  import Boton from '#lib/ui/Boton.svelte';
   import * as ipc from '#lib/core/ipc/escritorio.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
@@ -30,6 +31,18 @@
     { clave: 'puntuacion', unidad: '', decimales: 0 },
     { clave: 'impedancia', unidad: 'Ω', decimales: 0 }
   ];
+  /** Tres bloques de lectura: lo que pesa el cuerpo, su grasa y su metabolismo. */
+  const BLOQUES: readonly { titulo: 'masa' | 'grasa' | 'metabolismo'; claves: readonly Clave[] }[] =
+    [
+      { titulo: 'masa', claves: ['pesoKg', 'musculoKg', 'masaMagraKg', 'huesoKg', 'aguaPct'] },
+      { titulo: 'grasa', claves: ['grasaPct', 'grasaVisceral', 'imc', 'proteinaPct'] },
+      {
+        titulo: 'metabolismo',
+        claves: ['metabolismoBasal', 'edadMetabolica', 'puntuacion', 'impedancia']
+      }
+    ];
+  const campo = (clave: Clave) =>
+    CAMPOS.find((c) => c.clave === clave) ?? { clave, unidad: '', decimales: 1 };
   const acciones = new Acciones();
   const lista = new Recurso<ipc.ComposicionDia[]>();
   let abierto = $state(false);
@@ -77,32 +90,42 @@
 <section class="panel">
   <div class="cabecera">
     <h2>{t.composicion.titulo}</h2>
-    <button type="button" onclick={() => (abierto = true)}
-      ><Icon nombre="mas" tamano={17} />{t.composicion.anotar}</button
+    <Boton type="button" onclick={() => (abierto = true)}
+      ><Icon nombre="mas" tamano={17} />{t.composicion.anotar}</Boton
     >
   </div>
   {#if ultima}
     <p class="ayuda">{t.composicion.ultima(ultima.dia)}</p>
-    <div class="indicadores">
-      {#each CAMPOS as c (c.clave)}
-        {@const v = ultima.composicion[c.clave]}
-        <div class="indicador">
-          <small>{t.composicion.campos[c.clave]}</small>
-          <strong class="tabular"
-            >{v === null ? '—' : numero(v, c.decimales)} <span>{c.unidad}</span></strong
-          >
+    <div class="bloques">
+      {#each BLOQUES as bloque (bloque.titulo)}
+        <div class="bloque">
+          <h3>{t.espacios.bloquesComposicion[bloque.titulo]}</h3>
+          <div class="indicadores">
+            {#each bloque.claves as clave (clave)}
+              {@const c = campo(clave)}
+              {@const v = ultima.composicion[clave]}
+              <div class="indicador">
+                <small>{t.composicion.campos[clave]}</small>
+                <strong class="tabular"
+                  >{v === null ? '—' : numero(v, c.decimales)} <span>{c.unidad}</span></strong
+                >
+              </div>
+            {/each}
+            {#if bloque.titulo === 'metabolismo'}
+              <div class="indicador">
+                <small>{t.composicion.somatotipo}</small>
+                <strong
+                  >{ultima.composicion.somatotipo
+                    ? t.composicion.somatotipos[
+                        ultima.composicion.somatotipo as keyof typeof t.composicion.somatotipos
+                      ]
+                    : '—'}</strong
+                >
+              </div>
+            {/if}
+          </div>
         </div>
       {/each}
-      <div class="indicador">
-        <small>{t.composicion.somatotipo}</small>
-        <strong
-          >{ultima.composicion.somatotipo
-            ? t.composicion.somatotipos[
-                ultima.composicion.somatotipo as keyof typeof t.composicion.somatotipos
-              ]
-            : '—'}</strong
-        >
-      </div>
     </div>
   {:else}
     <p class="ayuda">{t.composicion.vacia}</p>
@@ -148,7 +171,9 @@
           }))
         ]}
       />
-      <button class="primario" disabled={acciones.ocupado}>{textos.comun.guardar}</button>
+      <Boton type="submit" variante="primario" disabled={acciones.ocupado}
+        >{textos.comun.guardar}</Boton
+      >
     </form>
   </Cajon>
 {/if}
@@ -163,11 +188,24 @@
   .cabecera h2 {
     margin: 0;
   }
+  .bloques {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sc-espacio-4);
+    margin-top: var(--sc-espacio-3);
+  }
+  .bloque h3 {
+    margin: 0 0 var(--sc-espacio-2);
+    color: var(--m3c-on-surface-variant);
+    font-size: var(--sc-texto-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
   .indicadores {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
     gap: var(--sc-espacio-2);
-    margin-top: var(--sc-espacio-3);
   }
   .indicador {
     display: flex;

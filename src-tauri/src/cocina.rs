@@ -611,6 +611,24 @@ pub fn elegir_menu(
     meta_proteina: f64,
     semilla: u64,
 ) -> Vec<RecetaCatalogo> {
+    elegir_menu_variado(candidatas, meta_kcal, meta_proteina, semilla, &|_| 0)
+}
+
+/// Penalización por cada vez que una receta ya aparece en el plan. Equivale a unas
+/// 120 kcal de desvío: basta para que la semana no repita el mismo menú siete
+/// veces, pero no para preferir una receta que deje la proteína muy corta. La
+/// rotación por semilla sola (como mucho 72 puntos) no alcanzaba con metas altas.
+const PENALIZACION_REPETIDA: f64 = 120.0;
+
+/// Como [`elegir_menu`], pero penaliza las recetas que `usos` dice ya planificadas.
+#[must_use]
+pub fn elegir_menu_variado(
+    candidatas: &[RecetaCatalogo],
+    meta_kcal: f64,
+    meta_proteina: f64,
+    semilla: u64,
+    usos: &dyn Fn(&str) -> u32,
+) -> Vec<RecetaCatalogo> {
     let de = |m: &str| -> Vec<&RecetaCatalogo> {
         candidatas.iter().filter(|r| r.momento == m).collect()
     };
@@ -633,7 +651,9 @@ pub fn elegir_menu(
                             .map(|r| 100.0 - f64::from(r.coincidencia))
                             .sum::<f64>()
                             * 0.5
-                        + rotacion as f64 * 6.0;
+                        + rotacion as f64 * 6.0
+                        + v.iter().map(|r| f64::from(usos(&r.id))).sum::<f64>()
+                            * PENALIZACION_REPETIDA;
                     if mejor.as_ref().is_none_or(|(p, _)| puntos < *p) {
                         mejor = Some((puntos, v.into_iter().cloned().collect()));
                     }

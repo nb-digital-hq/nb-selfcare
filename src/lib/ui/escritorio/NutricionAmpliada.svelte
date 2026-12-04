@@ -5,6 +5,7 @@
   minerales con el nivel de procesamiento (NOVA) del día.
 -->
 <script lang="ts">
+  import Boton from '#lib/ui/Boton.svelte';
   import * as ipc from '#lib/core/ipc/escritorio.ts';
   import type { Totales } from '#lib/core/ipc/index.ts';
   import { comidaRegistrar } from '#lib/core/ipc/index.ts';
@@ -60,7 +61,7 @@
           subtitulo={textos.comidas[r.momento as keyof typeof textos.comidas]}
           valor={`${numero(r.kcal)} ${textos.unidades.kcal}`}
           metaDerecha={`${numero(r.proteina, 1)} ${textos.unidades.g}`}
-          onClick={() => void goto('/cocina')}
+          onClick={() => void goto('/comida?vista=cocina')}
         >
           {#snippet icono()}<Icon nombre="cocina" tamano={18} />{/snippet}
         </FilaMovimiento>
@@ -93,12 +94,12 @@
                 {textos.unidades.kcal}</small
               ></span
             >
-            <button
+            <Boton
               type="button"
               disabled={acciones.ocupado}
               onclick={() =>
                 void acciones.hacer(() => comidaRegistrar(o.alimentoId, o.gramos, momento))}
-              >{textos.comun.registrar}</button
+              >{textos.comun.registrar}</Boton
             >
           </div>
         {/each}

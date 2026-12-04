@@ -2,7 +2,7 @@
   "format": 1,
   "source": "nb-hub-workspace",
   "license": "Apache-2.0",
-  "bundle_id": "0d695d54bace460c625f4095629614eccb57d59e05e1bb8b522063c01e825c94",
+  "bundle_id": "99bf1a2a2b6fe5c8b5ab6bd329776a836e04160c3d167602c44b6e6f3bd9ae77",
   "files": {
     ".gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
     ".gitignore": "07d64eb09a56c853b7853a47276799b38d7d6d25a4314b0c1abc10432c214e17",
@@ -23,14 +23,14 @@
     "crates/nb-protocol/src/client.rs": "07356361a21788209d8adedec13a4022a796c208b0700f36208ddb47942601e3",
     "crates/nb-protocol/src/frame.rs": "ae9f89790e5df36dcdd5a3bd81e3f5c4998c36b2026af8e3bc9bb39ec4bec67c",
     "crates/nb-protocol/src/host.rs": "581eb6234b6149aab114b4b1c61a42fedadcb2f85915dea3e64f66cb78dc3bc8",
-    "crates/nb-protocol/src/infrastructure.rs": "73a4c795afc010d9e076786c3820e875f6cdc3a8b4004111c6ed8a6e43db042a",
+    "crates/nb-protocol/src/infrastructure.rs": "a4e63f0e0caad61a09e013e5323df975eb01eb3363a543f04d0e048cf91b8e6e",
     "crates/nb-protocol/src/lib.rs": "8220cadeed5bf2d6af0f9d62501294c29386f13fd91ac664af6bae1526501cb6",
     "crates/nb-protocol/src/local/mod.rs": "275ff5b6754cd87294f3d160e27a81f8d3c255f15bb15aa908a1c2555df96bac",
     "crates/nb-protocol/src/local/rendezvous.rs": "d4d1473ce76aba2bc8a52a583d9c07fc42f488197ebc301c0cdffbe727ce448a",
     "crates/nb-protocol/src/local/rendezvous/tests.rs": "112e5ce9dd636c4e5dbdc0327da69bd1dd464a7f1b4daf913f60c93be49c1736",
     "crates/nb-protocol/src/local/unix.rs": "a30e142182e106a94c575a9a3180e7b88e7456ebf6d834cee10bb5daa7c23da9",
     "crates/nb-protocol/src/local/windows.rs": "b62813a571d931e8fe3f5a9b99ea8a504319d23f415bf2655fac41611a8663c3",
-    "crates/nb-protocol/src/mesh.rs": "f1e59bbc454f705b69d8badebf1c7e5b0a0700f5353d21b4f30e7a68d47abb6d",
+    "crates/nb-protocol/src/mesh.rs": "cf59e30c21ca739dcb3790f9f479e8e4dc6a770bd2d9133998c1870d4a6f176c",
     "rustfmt.toml": "a72f230180ccfaf10db0b4e339b9d9066d2a678174b3da29cd9c905ee92f2cc3",
     "verify.mjs": "02143f5e89bb89a3f5d4b22055a6af85b2a99fdc5485c54c075515f9eb8c7b4b"
   }

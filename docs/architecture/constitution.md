@@ -9,7 +9,7 @@ Mecanismos: `check-sin-python`, `check-plataforma` y pruebas del paquete instala
 
 ## 2. Un producto comprensible
 
-Los ocho destinos están definidos en el [ADR-007](../adr/007-information-architecture.md). Las opciones avanzadas
+Los cinco espacios están definidos en el [ADR-007](../adr/007-information-architecture.md). Las opciones avanzadas
 aparecen donde se necesitan; no hay modos de experiencia ni vistas de diagnóstico.
 
 ## 3. Los datos se conservan

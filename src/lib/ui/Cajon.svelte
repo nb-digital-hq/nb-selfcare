@@ -10,7 +10,8 @@
   animaciones distintos.
 -->
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import Boton from './Boton.svelte';
+  import { untrack, type Snippet } from 'svelte';
 
   import { textos } from '#lib/i18n/index.ts';
 
@@ -27,15 +28,25 @@
 
   let { titulo, subtitulo, icono, oncerrar, children }: Props = $props();
 
+  let cerrar = $state<HTMLButtonElement>();
   let dialogo: HTMLDialogElement | undefined = $state();
 
   $effect(() => {
-    if (dialogo && !dialogo.open) dialogo.showModal();
+    const modal = dialogo;
+    if (!modal || modal.open) return;
+    modal.showModal();
+    (modal.querySelector<HTMLElement>('[data-foco-inicial]') ?? untrack(() => cerrar))?.focus();
+    return () => modal.close();
   });
+
+  function cerrarCajon() {
+    dialogo?.close();
+    oncerrar();
+  }
 
   function alPulsarFondo(e: MouseEvent) {
     // El fondo es el propio `<dialog>`: el cajón ocupa solo su lado derecho.
-    if (e.target === dialogo) oncerrar();
+    if (e.target === dialogo) cerrarCajon();
   }
 </script>
 
@@ -46,25 +57,26 @@
   aria-label={titulo}
   oncancel={(e) => {
     e.preventDefault();
-    oncerrar();
+    cerrarCajon();
   }}
   onclick={alPulsarFondo}
 >
-  <div class="panel">
+  <div class="panel-cajon">
     <header class="cabecera">
       <div class="titulos">
         <h2><Icon nombre={icono} tamano={22} />{titulo}</h2>
         {#if subtitulo}<p class="sub">{subtitulo}</p>{/if}
       </div>
-      <button
+      <Boton
         type="button"
+        bind:elemento={cerrar}
         class="cerrar"
-        onclick={oncerrar}
+        onclick={cerrarCajon}
         aria-label={textos.comun.cerrar}
         title={textos.comun.cerrar}
       >
         <Icon nombre="cerrar" tamano={20} />
-      </button>
+      </Boton>
     </header>
     <div class="cuerpo">
       {@render children()}
@@ -92,7 +104,7 @@
     opacity: 0.45;
   }
 
-  .panel {
+  .panel-cajon {
     position: absolute;
     top: 0;
     right: 0;
@@ -122,7 +134,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .panel {
+    .panel-cajon {
       animation: none;
     }
   }
@@ -164,7 +176,7 @@
     line-height: 1.35;
   }
 
-  .cerrar {
+  .panel-cajon :global(.cerrar) {
     display: grid;
     flex: 0 0 auto;
     place-items: center;
@@ -178,7 +190,7 @@
     cursor: pointer;
   }
 
-  .cerrar:hover {
+  .panel-cajon :global(.cerrar):hover {
     background: var(--m3c-surface-container-highest);
     color: var(--m3c-on-surface);
   }

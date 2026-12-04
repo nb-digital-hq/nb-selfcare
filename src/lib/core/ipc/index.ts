@@ -77,7 +77,7 @@ export function aScError(causa: unknown): ScError {
 export async function call<T>(comando: string, args?: Record<string, unknown>): Promise<T> {
   try {
     const resultado = await invoke<T>(comando, args);
-    if (COMANDOS_QUE_CAMBIAN.has(comando)) cambios.avisar();
+    if (COMANDOS_QUE_CAMBIAN.has(comando)) cambios.avisar(comando === 'copia_restaurar');
     return resultado;
   } catch (causa) {
     throw aScError(causa);

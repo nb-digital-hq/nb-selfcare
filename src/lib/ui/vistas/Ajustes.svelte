@@ -1,6 +1,6 @@
 <script lang="ts">
   import { estadoVistas } from '#lib/core/estadoVistas.svelte.ts';
-  import { onMount, onDestroy } from 'svelte';
+  import { onDestroy } from 'svelte';
   import { textos, IDIOMAS, NOMBRE_DEL_IDIOMA } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
   import * as ipc from '#lib/core/ipc/index.ts';
@@ -32,9 +32,11 @@
   const configuracion = new Recurso<ipc.AjustesAvisos>();
   const red = new Recurso<ipc.PoliticaDeRed>();
   let borrador = $state<ipc.AjustesAvisos | null>(null);
-  let autoinicio = $state(false);
-  let version = $state('');
-  let gestionada = $state(false);
+  const inicio = new Recurso<boolean>();
+  const aplicacion = new Recurso<Awaited<ReturnType<typeof ipc.salud>>>();
+  const autoinicio = $derived(inicio.datos ?? false);
+  const version = $derived(aplicacion.datos?.version ?? '');
+  const gestionada = $derived(aplicacion.datos?.gestionadaPorHub ?? false);
   let actualizacion = $state<ipc.Actualizacion | null>(null);
   let buscada = $state(false);
   // `actualizaciones` vive ahora dentro de `Acerca de`, como en NB Sound y NB Books.
@@ -44,7 +46,13 @@
     'apariencia';
   // `actualizaciones` vive en «Acerca de»; el teléfono está en la barra superior.
   let seccion = $state(
-    pedida === 'actualizaciones' ? 'acerca' : pedida === 'telefono' ? 'apariencia' : pedida
+    pedida === 'actualizaciones'
+      ? 'acerca'
+      : ['apariencia', 'avisos', 'copias', 'hub', 'permisos', 'red', 'atajos', 'acerca'].includes(
+            pedida
+          )
+        ? pedida
+        : 'apariencia'
   );
   $effect(() => {
     estadoVistas.seccionAjustes = seccion;
@@ -78,23 +86,36 @@
 
   const cargar = () =>
     configuracion.cargar(ipc.avisosAjustes).then(() => {
-      if (borrador === null && configuracion.datos) borrador = structuredClone(configuracion.datos);
+      if (!acciones.ocupado && configuracion.datos) borrador = structuredClone(configuracion.datos);
     });
   $effect(() => {
+    if (seccion !== 'avisos') return;
     void cambios.version;
     void cargar();
-    void red.cargar(ipc.politicaRed);
+    return () => configuracion.cancelar();
   });
-  onMount(() => {
+  $effect(() => {
+    if (seccion !== 'red' && seccion !== 'acerca') return;
+    void cambios.version;
+    void red.cargar(ipc.politicaRed);
+    return () => red.cancelar();
+  });
+  const consultarInicio = () => inicio.cargar(() => ipc.inicioConSistema(null));
+  $effect(() => {
+    if (seccion !== 'avisos') return;
+    void consultarInicio();
+    return () => inicio.cancelar();
+  });
+  $effect(() => {
+    if (seccion !== 'avisos' && seccion !== 'hub' && seccion !== 'acerca') return;
+    void aplicacion.cargar(ipc.salud);
+    return () => aplicacion.cancelar();
+  });
+  $effect(() => {
+    if (seccion !== 'apariencia') return;
     void import('#lib/ui/temas.ts').then((m) => {
       temas = m.TEMAS;
     });
-    void acciones.hacer(async () => {
-      autoinicio = await ipc.inicioConSistema(null);
-      const salud = await ipc.salud();
-      version = salud.version;
-      gestionada = salud.gestionadaPorHub;
-    }, false);
   });
   onDestroy(() => {
     configuracion.cancelar();
@@ -103,10 +124,17 @@
 
   /** Los avisos se guardan con cada cambio: Ajustes no tiene botón de guardar. */
   function avisos(cambio: Partial<ipc.AjustesAvisos>) {
-    if (!borrador) return;
-    const siguiente = { ...$state.snapshot(borrador), ...cambio };
-    borrador = siguiente;
-    void acciones.hacer(() => ipc.guardarAvisos(siguiente), false);
+    if (!borrador || acciones.ocupado) return;
+    const anterior = $state.snapshot(borrador);
+    borrador = { ...anterior, ...cambio };
+    void acciones.hacer(async () => {
+      try {
+        await ipc.guardarAvisos({ ...anterior, ...cambio });
+      } catch (causa) {
+        borrador = anterior;
+        throw causa;
+      }
+    });
   }
 
   async function politica(servicio: ipc.Servicio | null, activo: boolean) {
@@ -162,6 +190,13 @@
          pantalla, y el contenido sube para ganar espacio. -->
     <h1 class="solo-lectores">{textos.nav.ajustes}</h1>
 
+    {#if seccion === 'avisos' || seccion === 'hub' || seccion === 'acerca'}
+      <EstadoCarga
+        cargando={aplicacion.cargando && !aplicacion.datos}
+        fallo={aplicacion.fallo}
+        reintentar={() => void aplicacion.cargar(ipc.salud)}
+      />
+    {/if}
     {#if seccion === 'apariencia'}
       <!-- Una sola tarjeta y el mismo orden que Ajustes → Apariencia en NB Sound:
            idioma, estilo, temas por grupo, tipografía y tamaño. -->
@@ -178,8 +213,7 @@
                 aria-checked={(aparienciaActual.actual.idioma ?? 'es') === i}
                 class:activa={(aparienciaActual.actual.idioma ?? 'es') === i}
                 disabled={acciones.ocupado}
-                onclick={() =>
-                  void acciones.hacer(() => aparienciaActual.cambiar('idioma', i), false)}
+                onclick={() => void acciones.hacer(() => aparienciaActual.cambiar('idioma', i))}
                 >{NOMBRE_DEL_IDIOMA[i]}</button
               >
             {/each}
@@ -195,8 +229,7 @@
               class="lenguaje"
               aria-checked={aparienciaActual.actual.lenguaje === l}
               disabled={acciones.ocupado}
-              onclick={() =>
-                void acciones.hacer(() => aparienciaActual.cambiar('lenguaje', l), false)}
+              onclick={() => void acciones.hacer(() => aparienciaActual.cambiar('lenguaje', l))}
             >
               <span class="muestra-lenguaje" data-estilo={l} aria-hidden="true"
                 ><i></i><span><i></i><i></i></span></span
@@ -221,7 +254,7 @@
                   aria-checked={elegido}
                   disabled={acciones.ocupado}
                   onclick={() =>
-                    void acciones.hacer(() => aparienciaActual.cambiar('tema', tema.id), false)}
+                    void acciones.hacer(() => aparienciaActual.cambiar('tema', tema.id))}
                 >
                   <span
                     class="maqueta-tema"
@@ -260,8 +293,7 @@
               aria-checked={elegida}
               disabled={acciones.ocupado}
               style:font-family={`'${f}', system-ui, sans-serif`}
-              onclick={() =>
-                void acciones.hacer(() => aparienciaActual.cambiar('tipografia', f), false)}
+              onclick={() => void acciones.hacer(() => aparienciaActual.cambiar('tipografia', f))}
             >
               <!-- check-i18n: no es texto: el nombre propio de la familia tipográfica. -->
               <strong>{f}</strong>
@@ -280,8 +312,7 @@
                 aria-checked={aparienciaActual.actual.escala === v}
                 class:activa={aparienciaActual.actual.escala === v}
                 disabled={acciones.ocupado}
-                onclick={() =>
-                  void acciones.hacer(() => aparienciaActual.cambiar('escala', v), false)}
+                onclick={() => void acciones.hacer(() => aparienciaActual.cambiar('escala', v))}
                 >{`${v} %`}</button
               >
             {/each}
@@ -300,6 +331,7 @@
             <span>{t.ajustes.pausa}</span>
             <MenuSelector
               controlado
+              deshabilitado={acciones.ocupado}
               valor={borrador.pausaCadaMin}
               ariaLabel={t.ajustes.pausa}
               opciones={intervalos(120)}
@@ -308,6 +340,7 @@
             <span>{t.ajustes.vista}</span>
             <MenuSelector
               controlado
+              deshabilitado={acciones.ocupado}
               valor={borrador.vistaCadaMin}
               ariaLabel={t.ajustes.vista}
               opciones={intervalos(120).filter((o) => o.valor === 0 || o.valor >= 15)}
@@ -316,6 +349,7 @@
             <span>{t.ajustes.agua}</span>
             <MenuSelector
               controlado
+              deshabilitado={acciones.ocupado}
               valor={borrador.aguaCadaMin}
               ariaLabel={t.ajustes.agua}
               opciones={intervalos(120)}
@@ -324,6 +358,7 @@
             <span>{textos.ui.jornadaDesde}</span>
             <input
               type="time"
+              disabled={acciones.ocupado}
               value={hora(borrador.jornadaDesde)}
               aria-label={textos.ui.jornadaDesde}
               onchange={(e) => avisos({ jornadaDesde: minutos(e.currentTarget.value) })}
@@ -331,6 +366,7 @@
             <span>{textos.ui.jornadaHasta}</span>
             <input
               type="time"
+              disabled={acciones.ocupado}
               value={hora(borrador.jornadaHasta)}
               aria-label={textos.ui.jornadaHasta}
               onchange={(e) => avisos({ jornadaHasta: minutos(e.currentTarget.value) })}
@@ -342,7 +378,12 @@
               type="checkbox"
               role="switch"
               checked={borrador.tomas}
-              onchange={(e) => avisos({ tomas: e.currentTarget.checked })}
+              disabled={acciones.ocupado}
+              onchange={(e) => {
+                const activo = e.currentTarget.checked;
+                e.currentTarget.checked = borrador?.tomas ?? false;
+                avisos({ tomas: activo });
+              }}
             />{textos.ui.avisosTomas}</label
           >
           <label class="check"
@@ -350,7 +391,12 @@
               type="checkbox"
               role="switch"
               checked={borrador.seguirEnBandeja}
-              onchange={(e) => avisos({ seguirEnBandeja: e.currentTarget.checked })}
+              disabled={acciones.ocupado}
+              onchange={(e) => {
+                const activo = e.currentTarget.checked;
+                e.currentTarget.checked = borrador?.seguirEnBandeja ?? false;
+                avisos({ seguirEnBandeja: activo });
+              }}
             />{textos.ui.bandeja}</label
           >
           <button
@@ -365,19 +411,24 @@
             type="checkbox"
             role="switch"
             checked={autoinicio}
-            disabled={acciones.ocupado || (gestionada && !autoinicio)}
+            disabled={acciones.ocupado ||
+              inicio.datos === null ||
+              !aplicacion.datos ||
+              (gestionada && !autoinicio)}
             onchange={(e) => {
               const activo = e.currentTarget.checked;
               e.currentTarget.checked = autoinicio;
-              void acciones.hacer(
-                async () => (autoinicio = await ipc.inicioConSistema(activo)),
-                false
-              );
+              void acciones.hacer(async () => (inicio.datos = await ipc.inicioConSistema(activo)));
             }}
           />{textos.ui.inicioSistema}</label
         >
         {#if gestionada}<p class="ayuda">{textos.ui.inicioHub}</p>{/if}
       </section>
+      <EstadoCarga
+        cargando={inicio.cargando}
+        fallo={inicio.fallo}
+        reintentar={() => void consultarInicio()}
+      />
     {:else if seccion === 'copias'}
       {#key reintento}{#await import('#lib/ui/BloqueCopia.svelte') then m}<m.default
           />{:catch}<EstadoCarga
@@ -386,11 +437,19 @@
             reintentar={() => reintento++}
           />{/await}{/key}
     {:else if seccion === 'hub'}
-      {#await import('#lib/ui/escritorio/AccesoHub.svelte') then m}<m.default
-          {gestionada}
-        />{/await}
+      {#if aplicacion.datos}{#await import('#lib/ui/escritorio/AccesoHub.svelte') then m}<m.default
+            {gestionada}
+          />{/await}{/if}
     {:else if seccion === 'permisos'}
-      {#await import('#lib/ui/permisos/SeccionPermisos.svelte') then m}<m.default />{/await}
+      {#key reintento}{#await import('#lib/ui/permisos/SeccionPermisos.svelte')}
+          <EstadoCarga cargando={true} fallo={null} reintentar={() => {}} />
+        {:then m}<m.default />{:catch}
+          <EstadoCarga
+            cargando={false}
+            fallo="COMPONENT_UNAVAILABLE"
+            reintentar={() => reintento++}
+          />
+        {/await}{/key}
     {:else if seccion === 'red'}
       <section>
         <p class="ayuda">{textos.ui.sinTelemetria}</p>
@@ -409,7 +468,7 @@
               onchange={(e) => {
                 const v = e.currentTarget.checked;
                 e.currentTarget.checked = red.datos?.general ?? false;
-                void acciones.hacer(() => politica(null, v), false);
+                void acciones.hacer(() => politica(null, v));
               }}
             />{textos.ui.permitirRed}</label
           >
@@ -422,7 +481,7 @@
               onchange={(e) => {
                 const v = e.currentTarget.checked;
                 e.currentTarget.checked = red.datos?.servicios.includes('openFoodFacts') ?? false;
-                void acciones.hacer(() => politica('openFoodFacts', v), false);
+                void acciones.hacer(() => politica('openFoodFacts', v));
               }}
             />{textos.ui.off}</label
           >
@@ -436,7 +495,7 @@
               onchange={(e) => {
                 const v = e.currentTarget.checked;
                 e.currentTarget.checked = red.datos?.servicios.includes('actualizaciones') ?? false;
-                void acciones.hacer(() => politica('actualizaciones', v), false);
+                void acciones.hacer(() => politica('actualizaciones', v));
               }}
             />{textos.ui.actualizaciones}</label
           >
@@ -472,7 +531,9 @@
       </section>
       <section aria-labelledby="titulo-actualizaciones">
         <h3 id="titulo-actualizaciones">{textos.ui.actualizaciones}</h3>
-        {#if gestionada}<p class="ayuda">{textos.ui.actualizacionesHub}</p>{:else}
+        {#if gestionada}<p class="ayuda">
+            {textos.ui.actualizacionesHub}
+          </p>{:else if aplicacion.datos}
           <button
             type="button"
             class="contorno"
@@ -611,6 +672,9 @@
     color: var(--m3c-on-surface);
     cursor: pointer;
     text-align: left;
+    white-space: normal;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .lenguaje[aria-checked='true'] {
     border-color: var(--m3c-primary);

@@ -10,7 +10,7 @@ import type { Pesaje } from "./Pesaje";
  */
 export type ResumenCuerpo = { ultimo: Pesaje | null, metricas: Metricas | null, 
 /**
- * Pesajes de los últimos 120 días, del más antiguo al más nuevo.
+ * Pesajes de los últimos 180 días (la gráfica ofrece 30, 90 y 180), del más antiguo al más nuevo.
  */
 serie: Array<Pesaje>, historial: Array<Pesaje>, pesoMetaKg: number, pesoInicialKg: number | null, hitos: Array<Hito>, 
 /**

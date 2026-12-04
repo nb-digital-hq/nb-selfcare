@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { onMount, type Snippet } from 'svelte';
+  import { onMount, untrack, type Snippet } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { aparienciaActual } from '#lib/core/apariencia.svelte.ts';
+  import { diaLocal } from '#lib/core/dia.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { resumen, actualizarResumen } from '#lib/core/resumen.svelte.ts';
   import { escuchar, type AvisoEscritorio } from '#lib/core/ipc/index.ts';
@@ -30,6 +31,14 @@
     );
   }
 
+  function alRecuperarFoco() {
+    const actual = resumen.datos;
+    const ahora = new Date();
+    if (actual && (actual.dia !== diaLocal(ahora) || actual.hora !== ahora.getHours())) {
+      cambios.avisar();
+    }
+  }
+
   function alPulsar(e: KeyboardEvent) {
     if (e.key === 'F11') {
       e.preventDefault();
@@ -50,11 +59,13 @@
       rapida = true;
     }
   }
-  let restauraciones = $state(0);
+  $effect(() => {
+    if (cambios.restauraciones) void aparienciaActual.cargar(document.documentElement);
+  });
   let navegacionLista = $state(false);
   $effect(() => {
     void cambios.version;
-    void actualizarResumen();
+    void untrack(actualizarResumen);
   });
   onMount(() => {
     let viva = true;
@@ -68,12 +79,7 @@
         .catch(() => {});
     };
     suscribir<void>('datos:cambio', () => {
-      void Promise.all([
-        actualizarResumen(),
-        aparienciaActual.cargar(document.documentElement)
-      ]).then(() => {
-        if (viva && !resumen.fallo) restauraciones += 1;
-      });
+      cambios.avisar();
     });
     suscribir<AvisoEscritorio>('avisos:aviso', (aviso) => {
       if (aviso.tipo === 'toma') notificar.informacion(textos.ui.tomas);
@@ -120,7 +126,7 @@
 </script>
 
 <svelte:window
-  onfocus={() => cambios.avisar()}
+  onfocus={alRecuperarFoco}
   onkeydown={alPulsar}
   onresize={() => void pantalla.sincronizar()}
   oncontextmenu={(e) => {
@@ -157,7 +163,7 @@
         fallo={resumen.fallo}
         reintentar={() => void actualizarResumen()}
       />
-      {#if resumen.datos?.perfil}{#key restauraciones}{@render children()}{/key}{:else if resumen.datos && !resumen.fallo}{#await import('./Bienvenida.svelte')}
+      {#if resumen.datos?.perfil}{@render children()}{:else if resumen.datos && !resumen.fallo}{#await import('./Bienvenida.svelte')}
           <EstadoCarga cargando={true} fallo={null} reintentar={() => {}} />
         {:then m}<m.default />
         {/await}{/if}
@@ -180,6 +186,7 @@
       'lateral superior'
       'lateral contenido';
     height: 100vh;
+    overflow: hidden;
     background: var(--m3c-surface);
   }
   .lateral-contenedor {
@@ -198,7 +205,7 @@
     flex-direction: column;
     background: var(--m3c-surface-container-low);
     border-radius: var(--ns-radio-xl);
-    margin: 0 var(--ns-espacio-4) var(--ns-espacio-4) 0;
+    margin: 0 var(--ns-espacio-4) var(--ns-espacio-2) 0;
     overflow: hidden;
     position: relative;
   }

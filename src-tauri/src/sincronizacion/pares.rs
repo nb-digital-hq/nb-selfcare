@@ -18,7 +18,7 @@ pub trait AlmacenDePares: Send + Sync {
 pub struct LlaveroDePares;
 impl LlaveroDePares {
     fn entrada() -> ScResult<keyring::v1::Entry> {
-        keyring::v1::Entry::new("org.nbdigital.selfcare.sync", "pares-v1")
+        keyring::v1::Entry::new(&super::identidad::servicio_del_llavero(), "pares-v1")
             .map_err(|_| ScError::ComponentUnavailable)
     }
 }

@@ -1,5 +1,7 @@
 <script lang="ts">
-  import VistaDiferida from '#lib/ui/VistaDiferida.svelte';
+  // Ruta heredada: su contenido vive ahora como subvista de un espacio. Se reemplaza
+  // la entrada del historial para que «Atrás» no vuelva a esta redirección.
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  onMount(() => void goto('/comida?vista=semana', { replace: true }));
 </script>
-
-<VistaDiferida cargar={() => import('#lib/ui/vistas/Semana.svelte')} />

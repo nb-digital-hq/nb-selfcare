@@ -4,6 +4,8 @@
   de «muy duro» a «líquido», con el ideal en el centro. Sin jerga.
 -->
 <script lang="ts">
+  import EstadoVacio from '#lib/ui/EstadoVacio.svelte';
+  import Boton from '#lib/ui/Boton.svelte';
   import * as ipc from '#lib/core/ipc/escritorio.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
@@ -15,12 +17,13 @@
 
   const acciones = new Acciones();
   const lista = new Recurso<ipc.Digestion[]>();
-  let tipo = $state(4);
+  let ultimo = $state<number | null>(null);
   let molestia = $state(1);
   let nota = $state('');
   $effect(() => {
     void cambios.version;
     void lista.cargar(ipc.digestiones);
+    return () => lista.cancelar();
   });
   // Formas propias: de bolitas sueltas (1) a líquido (7).
   const FORMAS = [
@@ -37,19 +40,26 @@
 <section class="panel">
   <h2>{t.digestion.titulo}</h2>
   <p class="ayuda">{t.digestion.sub}</p>
-  <div class="escala" role="radiogroup" aria-label={t.digestion.escala}>
+  <!-- Registro de un toque: cada forma anota al momento con la molestia y la nota de abajo. -->
+  <p class="ayuda">{t.espacios.tocaParaRegistrar}</p>
+  <div class="escala" role="group" aria-label={t.digestion.escala}>
     {#each FORMAS as forma, i (i)}
-      <button
+      <Boton
         type="button"
-        role="radio"
-        aria-checked={tipo === i + 1}
-        class:activo={tipo === i + 1}
-        onclick={() => (tipo = i + 1)}
+        class={ultimo === i + 1 ? 'activo' : ''}
+        aria-label={`${i + 1} · ${t.digestion.tipos[i]}`}
+        disabled={acciones.ocupado}
+        onclick={() =>
+          void acciones.hacer(async () => {
+            await ipc.digestionAnotar(i + 1, molestia, nota.trim() || null);
+            ultimo = i + 1;
+            nota = '';
+          })}
       >
         <svg
           viewBox="0 0 24 24"
-          width="32"
-          height="32"
+          width="30"
+          height="30"
           fill="none"
           stroke="currentColor"
           stroke-width="1.5"
@@ -61,10 +71,10 @@
         </svg>
         <span class="numero tabular">{i + 1}</span>
         <small>{t.digestion.tipos[i]}</small>
-      </button>
+      </Boton>
     {/each}
   </div>
-  <div class="campos">
+  <div class="opciones">
     <div>
       <span class="rotulo">{t.digestion.molestia}</span>
       <Segmentado
@@ -76,51 +86,53 @@
     </div>
     <label>{textos.ui.nota}<input bind:value={nota} maxlength="200" /></label>
   </div>
-  <button
-    type="button"
-    class="primario"
-    disabled={acciones.ocupado}
-    onclick={() =>
-      void acciones.hacer(async () => {
-        await ipc.digestionAnotar(tipo, molestia, nota.trim() || null);
-        nota = '';
-      })}>{textos.comun.registrar}</button
-  >
   <EstadoCarga
     cargando={lista.cargando && !lista.datos}
     fallo={lista.fallo}
     reintentar={() => void lista.cargar(ipc.digestiones)}
   />
-  {#each (lista.datos ?? []).slice(0, 10) as d (d.id)}
-    <div class="fila">
-      <span class="tabular"
-        >{d.dia} · {d.hora} · {t.digestion.tipos[d.tipo - 1]} · {t.digestion.molestiaN(
-          d.molestia
-        )}</span
-      >
-      <BotonEliminar eliminar={() => ipc.digestionBorrar(d.id)} />
-    </div>
-  {/each}
+  {#if lista.datos && !lista.fallo}{#each (lista.datos ?? []).slice(0, 5) as d (d.id)}
+      <div class="fila">
+        <span class="tabular"
+          >{d.dia} · {d.hora} · {t.digestion.tipos[d.tipo - 1]} · {t.digestion.molestiaN(
+            d.molestia
+          )}</span
+        >
+        <BotonEliminar eliminar={() => ipc.digestionBorrar(d.id)} />
+      </div>
+    {:else}<EstadoVacio titulo={textos.comun.vacio} />{/each}{/if}
 </section>
 
 <style>
   .escala {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: var(--sc-espacio-2);
-    margin: var(--sc-espacio-4) 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.2rem), 1fr));
+    gap: var(--sc-espacio-1);
+    margin: var(--sc-espacio-3) 0;
   }
-  .escala button {
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--sc-espacio-3);
+    margin-bottom: var(--sc-espacio-3);
+  }
+  .opciones label {
+    flex: 1 1 10rem;
+  }
+  .escala :global(button) {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--sc-espacio-1);
-    padding: var(--sc-espacio-3) var(--sc-espacio-1);
+    min-width: 0;
+    white-space: normal;
+    padding: var(--sc-espacio-2) 0.125rem;
     border-radius: var(--nb-radio-tarjeta);
     background: var(--m3c-surface-container-high);
     font-weight: 500;
   }
-  .escala button.activo {
+  .escala :global(button.activo) {
     background: var(--m3c-secondary-container);
     color: var(--m3c-on-secondary-container);
   }

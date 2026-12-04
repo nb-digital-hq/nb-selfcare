@@ -23,6 +23,7 @@
 </script>
 
 <script lang="ts">
+  import Boton from './Boton.svelte';
   import Icon from './Icon.svelte';
 
   interface Props {
@@ -67,47 +68,51 @@
   }
 </script>
 
-<button
-  bind:this={boton}
-  type="button"
-  class="disparador {tamano}"
-  aria-label={etiqueta}
-  title={etiqueta}
-  aria-haspopup="menu"
-  aria-expanded={abierto}
-  onclick={() => (abierto ? menu?.hidePopover() : abrir())}
->
-  <Icon nombre="masHorizontal" tamano={tamano === 'grande' ? 22 : 18} />
-</button>
+<div class="menu-acciones">
+  <Boton
+    bind:elemento={boton}
+    type="button"
+    class="disparador {tamano}"
+    aria-label={etiqueta}
+    title={etiqueta}
+    aria-haspopup="menu"
+    aria-expanded={abierto}
+    onclick={() => (abierto ? menu?.hidePopover() : abrir())}
+  >
+    <Icon nombre="masHorizontal" tamano={tamano === 'grande' ? 22 : 18} />
+  </Boton>
 
-<div
-  bind:this={menu}
-  class="menu"
-  popover="auto"
-  role="menu"
-  tabindex="-1"
-  aria-label={etiqueta}
-  onkeydown={alPulsar}
-  ontoggle={(e) => (abierto = e.newState === 'open')}
->
-  {#each acciones as a (a.texto)}
-    {#if a.separada}<hr />{/if}
-    <button
-      type="button"
-      role="menuitem"
-      class="opcion"
-      class:destructiva={a.destructiva}
-      disabled={a.deshabilitada}
-      onclick={() => elegir(a)}
-    >
-      <Icon nombre={a.icono} tamano={18} />
-      <span>{a.texto}</span>
-    </button>
-  {/each}
+  <div
+    bind:this={menu}
+    class="menu"
+    popover="auto"
+    role="menu"
+    tabindex="-1"
+    aria-label={etiqueta}
+    onkeydown={alPulsar}
+    ontoggle={(e) => (abierto = e.newState === 'open')}
+  >
+    {#each acciones as a (a.texto)}
+      {#if a.separada}<hr />{/if}
+      <Boton
+        type="button"
+        role="menuitem"
+        class={['opcion', { destructiva: a.destructiva }]}
+        disabled={a.deshabilitada}
+        onclick={() => elegir(a)}
+      >
+        <Icon nombre={a.icono} tamano={18} />
+        <span>{a.texto}</span>
+      </Boton>
+    {/each}
+  </div>
 </div>
 
 <style>
-  .disparador {
+  .menu-acciones {
+    display: contents;
+  }
+  .menu-acciones :global(.disparador) {
     display: grid;
     flex: 0 0 auto;
     place-items: center;
@@ -122,18 +127,18 @@
       color var(--sc-duracion-corta) var(--sc-curva);
   }
 
-  .disparador.grande {
+  .menu-acciones :global(.disparador.grande) {
     width: 2.75rem;
     height: 2.75rem;
   }
 
-  .disparador.fila {
+  .menu-acciones :global(.disparador.fila) {
     width: 2.125rem;
     height: 2.125rem;
   }
 
-  .disparador:hover,
-  .disparador[aria-expanded='true'] {
+  .menu-acciones :global(.disparador):hover,
+  .menu-acciones :global(.disparador[aria-expanded='true']) {
     background: var(--m3c-surface-container-highest);
     color: var(--m3c-on-surface);
   }
@@ -162,7 +167,7 @@
     border-top: 1px solid var(--m3c-outline-variant);
   }
 
-  .opcion {
+  .menu :global(.opcion) {
     display: flex;
     align-items: center;
     gap: var(--sc-espacio-3);
@@ -177,17 +182,17 @@
     cursor: pointer;
   }
 
-  .opcion:hover:not(:disabled),
-  .opcion:focus-visible {
+  .menu :global(.opcion):hover:not(:disabled),
+  .menu :global(.opcion):focus-visible {
     background: var(--m3c-surface-container-highest);
   }
 
-  .opcion:disabled {
+  .menu :global(.opcion):disabled {
     opacity: 0.38;
     cursor: default;
   }
 
-  .opcion.destructiva {
+  .menu :global(.opcion.destructiva) {
     color: var(--m3c-error);
   }
 </style>

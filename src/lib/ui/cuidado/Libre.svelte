@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Boton from '#lib/ui/Boton.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import { textos } from '#lib/i18n/index.ts';
   import * as ipc from '#lib/core/ipc/index.ts';
@@ -34,8 +35,8 @@
 {#if datos.modulos.includes('substances')}<section class="panel">
     <h2>{textos.ui.consumo}</h2>
     <div class="pie-seccion">
-      <button type="button" class="primario" onclick={() => (cajon0 = true)}
-        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</button
+      <Boton type="button" variante="primario" onclick={() => (cajon0 = true)}
+        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</Boton
       >
     </div>
     {#if cajon0}<Cajon titulo={textos.ui.consumo} icono="mas" oncerrar={() => (cajon0 = false)}
@@ -62,7 +63,7 @@
               /></label
             >
           </div>
-          <button disabled={acciones.ocupado}>{textos.comun.registrar}</button>
+          <Boton type="submit" disabled={acciones.ocupado}>{textos.comun.registrar}</Boton>
         </form></Cajon
       >{/if}
     <p class="ayuda">
@@ -88,17 +89,16 @@
             contador={c}
           />{/await}
         <div class="acciones">
-          <button
+          <Boton
             type="button"
             disabled={acciones.ocupado}
-            onclick={() => void acciones.hacer(() => ipc.libreGanas(c.id))}
-            >{textos.ui.ganas}</button
-          ><button
+            onclick={() => void acciones.hacer(() => ipc.libreGanas(c.id))}>{textos.ui.ganas}</Boton
+          ><Boton
             type="button"
             disabled={acciones.ocupado}
             onclick={() => void acciones.hacer(() => ipc.libreCelebrar(c.id))}
-            >{textos.ui.celebrar}</button
-          ><button type="button" onclick={() => (reiniciar = c.id)}>{textos.ui.reiniciar}</button
+            >{textos.ui.celebrar}</Boton
+          ><Boton type="button" onclick={() => (reiniciar = c.id)}>{textos.ui.reiniciar}</Boton
           ><BotonEliminar
             eliminar={() => ipc.libreQuitar(c.id, true)}
             archivar={() => ipc.libreQuitar(c.id, false)}
@@ -106,8 +106,8 @@
         </div>
       </div>{/each}
     <div class="pie-seccion">
-      <button type="button" class="primario" onclick={() => (cajon1 = true)}
-        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</button
+      <Boton type="button" variante="primario" onclick={() => (cajon1 = true)}
+        ><Icon nombre="mas" tamano={16} />{textos.comun.nuevoRegistro}</Boton
       >
     </div>
     {#if cajon1}<Cajon titulo={textos.ui.libre} icono="mas" oncerrar={() => (cajon1 = false)}
@@ -154,7 +154,7 @@
               /></label
             ><label>{textos.ui.motivo}<input bind:value={motivo} maxlength="300" /></label>
           </div>
-          <button disabled={acciones.ocupado}>{textos.comun.guardar}</button>
+          <Boton type="submit" disabled={acciones.ocupado}>{textos.comun.guardar}</Boton>
         </form></Cajon
       >{/if}
   </section>

@@ -1,18 +1,13 @@
-<script lang="ts" module>
-  import { estadoVistas } from '#lib/core/estadoVistas.svelte.ts';
-  // La pestaña sobrevive a navegar y a cerrar la aplicación (`sc:estado-vistas`).
-  const memoria = {
-    get vista(): string {
-      return estadoVistas.pestanas['semana'] ?? 'plan';
-    },
-    set vista(valor: string) {
-      estadoVistas.recordarPestana('semana', valor);
-    }
-  };
-</script>
-
+<!--
+  @component
+  Plan y compra, dentro del espacio Nutrición: la semana en siete columnas y, debajo,
+  la lista de la compra como tabla por categoría con el precio por kilo en la propia
+  fila y el total estimado vivo al lado.
+-->
 <script lang="ts">
-  import { onDestroy } from 'svelte';
+  import Boton from '#lib/ui/Boton.svelte';
+  import ListaPaginada from '#lib/ui/ListaPaginada.svelte';
+  import { onDestroy, untrack } from 'svelte';
   import * as ipc from '#lib/core/ipc/escritorio.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
@@ -20,7 +15,6 @@
   import { diaLocal, numero } from '#lib/core/dia.ts';
   import { textos, idioma } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
-  import Secciones from '#lib/ui/Secciones.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import Icon from '#lib/ui/Icon.svelte';
   import Cajon from '#lib/ui/Cajon.svelte';
@@ -32,23 +26,54 @@
   const plan = new Recurso<ipc.DiaPlan[]>();
   const lista = new Recurso<ipc.ListaCompra>();
   const catalogo = new Recurso<ipc.RecetaCatalogo[]>();
-  let vista = $state(memoria.vista);
-  $effect(() => {
-    memoria.vista = vista;
-  });
   let referencia = $state(diaLocal());
   let hueco = $state<{ dia: string; momento: string } | null>(null);
   let raciones = $state(1);
   let precios = $state<Record<string, string>>({});
 
-  const cargar = () => {
-    void plan.cargar(() => ipc.planSemana(referencia));
-    void lista.cargar(() => ipc.compraLista(referencia));
-  };
+  let consulta = $state('');
+  let pagina = $state(0);
+  let reintento = $state(0);
   $effect(() => {
     void cambios.version;
+    const fecha = referencia;
+    untrack(() => {
+      void plan.cargar(() => ipc.planSemana(fecha), fecha);
+      void lista.cargar(() => ipc.compraLista(fecha), fecha);
+    });
+    return () => {
+      plan.cancelar();
+      lista.cancelar();
+    };
+  });
+  $effect(() => {
     void referencia;
-    cargar();
+    precios = {};
+    hueco = null;
+  });
+  $effect(() => {
+    const destino = hueco;
+    const busqueda = consulta.trim();
+    void reintento;
+    void cambios.version;
+    if (!destino) return;
+    pagina = 0;
+    const clave = JSON.stringify([destino.momento, busqueda]);
+    void catalogo.cargar(
+      () =>
+        ipc.cocinaRecetas({
+          consulta: busqueda || null,
+          momento: destino.momento,
+          maxMinutos: null,
+          minProteina: null,
+          maxKcal: null,
+          maxDificultad: null,
+          maxCosto: null,
+          porDespensa: true
+        }),
+      clave
+    );
+    return () => catalogo.cancelar();
   });
   onDestroy(() => {
     plan.cancelar();
@@ -59,7 +84,7 @@
   function moverSemana(dias: number) {
     const d = new Date(`${referencia}T12:00:00`);
     d.setDate(d.getDate() + dias);
-    referencia = d.toISOString().slice(0, 10);
+    referencia = diaLocal(d);
   }
   const fechaCorta = (dia: string) =>
     new Intl.DateTimeFormat(idioma(), { weekday: 'short', day: 'numeric' }).format(
@@ -68,21 +93,29 @@
   function elegir(dia: string, momento: string) {
     hueco = { dia, momento };
     raciones = 1;
-    void catalogo.cargar(() =>
-      ipc.cocinaRecetas({
-        consulta: null,
-        momento,
-        maxMinutos: null,
-        minProteina: null,
-        maxKcal: null,
-        maxDificultad: null,
-        maxCosto: null,
-        porDespensa: true
-      })
-    );
+    consulta = '';
   }
   const totalSemana = $derived((plan.datos ?? []).reduce((s, d) => s + d.kcal, 0));
   const porComprar = $derived((lista.datos?.productos ?? []).filter((p) => !p.enDespensa));
+  const productos = $derived(
+    [...(lista.datos?.productos ?? [])].sort(
+      (a, b) => Number(a.comprado || a.enDespensa) - Number(b.comprado || b.enDespensa)
+    )
+  );
+  const pendientes = $derived(porComprar.filter((p) => !p.comprado).length);
+  /** Productos agrupados por categoría, en el orden en que llegan las categorías. */
+  const grupos = $derived(
+    productos.reduce<Record<string, ipc.ListaCompra['productos']>>((g, p) => {
+      (g[p.categoria] ??= []).push(p);
+      return g;
+    }, {})
+  );
+  function guardarPrecio(clave: string, texto: string) {
+    const limpio = texto.trim().replace(',', '.');
+    const valor = limpio === '' ? null : Number(limpio);
+    if (valor !== null && !(valor >= 0 && valor <= 100000)) return;
+    void acciones.hacer(() => ipc.compraPrecio(clave, valor), false);
+  }
   const moneda = (v: number) =>
     new Intl.NumberFormat(idioma(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
       // Sin precios, la suma vacía puede llegar como -0: se muestra 0.
@@ -90,70 +123,58 @@
     );
 </script>
 
-<div class="cabecera-vista">
-  <div>
-    <h1>{textos.nav.semana}</h1>
-  </div>
-  <div class="acciones">
-    <button
+<div class="barra-semana">
+  <div class="navegar-semana">
+    <Boton
       type="button"
+      icono="izquierda"
       aria-label={t.semana.anterior}
       title={t.semana.anterior}
-      onclick={() => moverSemana(-7)}><Icon nombre="izquierda" tamano={18} /></button
-    >
-    <button type="button" onclick={() => (referencia = diaLocal())}>{t.semana.estaSemana}</button>
-    <button
+      onclick={() => moverSemana(-7)}
+    />
+    <input
+      type="date"
+      aria-label={textos.ui.fecha}
+      value={referencia}
+      onchange={(e) => {
+        if (e.currentTarget.value) referencia = e.currentTarget.value;
+      }}
+    />
+    <Boton
       type="button"
+      icono="derecha"
       aria-label={t.semana.siguiente}
       title={t.semana.siguiente}
-      onclick={() => moverSemana(7)}><Icon nombre="derecha" tamano={18} /></button
-    >
-    {#if vista === 'plan'}
-      <button
-        type="button"
-        class="primario"
-        disabled={acciones.ocupado}
-        onclick={() =>
-          void acciones.hacer(async () => {
-            const n = await ipc.planRellenar(referencia);
-            notificar.exito(t.semana.rellenado(n));
-          }, false)}><Icon nombre="mas" tamano={18} />{t.semana.rellenar}</button
-      >
-    {:else}
-      <button
-        type="button"
-        class="primario"
-        disabled={acciones.ocupado || porComprar.length === 0}
-        onclick={() =>
-          void acciones.hacer(async () => {
-            const hecho = await ipc.compraExportar(referencia, {
-              titulo: t.semana.tituloLista(lista.datos?.semana ?? ''),
-              dialogo: t.semana.guardarLista,
-              categorias: { ...t.categorias }
-            });
-            if (hecho) notificar.exito(t.semana.listaGuardada);
-          }, false)}><Icon nombre="telefono" tamano={18} />{t.semana.alMovil}</button
-      >
-    {/if}
+      onclick={() => moverSemana(7)}
+    />
+    <Boton type="button" onclick={() => (referencia = diaLocal())}>{t.semana.estaSemana}</Boton>
   </div>
+  {#if plan.datos}<span class="ayuda tabular">{t.semana.totalSemana(numero(totalSemana))}</span
+    >{/if}
+  <Boton
+    type="button"
+    variante="primario"
+    icono="mas"
+    disabled={acciones.ocupado}
+    onclick={() =>
+      void acciones.hacer(async () => {
+        const n = await ipc.planRellenar(referencia);
+        notificar.exito(t.semana.rellenado(n));
+      }, false)}>{t.semana.rellenar}</Boton
+  >
 </div>
-<Secciones
-  clave="semana"
-  etiqueta={textos.nav.semana}
-  bind:actual={vista}
-  opciones={[
-    { id: 'plan', titulo: t.semana.plan },
-    { id: 'compra', titulo: t.semana.compra }
-  ]}
-/>
 
-{#if vista === 'plan'}
-  <EstadoCarga cargando={plan.cargando && !plan.datos} fallo={plan.fallo} reintentar={cargar} />
+<section class="panel" aria-labelledby="titulo-plan">
+  <h2 id="titulo-plan">{t.semana.plan}</h2>
+  <EstadoCarga
+    cargando={plan.cargando && !plan.datos}
+    fallo={plan.fallo}
+    reintentar={() => void plan.cargar(() => ipc.planSemana(referencia), referencia)}
+  />
   {#if plan.datos}
-    <p class="ayuda">{t.semana.totalSemana(numero(totalSemana))}</p>
     <div class="semana">
       {#each plan.datos as d (d.dia)}
-        <section class="dia" class:hoy={d.dia === diaLocal()}>
+        <section class="dia" class:hoy={d.dia === diaLocal()} aria-label={fechaCorta(d.dia)}>
           <header>
             <strong>{fechaCorta(d.dia)}</strong><span class="tabular"
               >{numero(d.kcal)} {textos.unidades.kcal}</span
@@ -165,19 +186,19 @@
               <div class="comida">
                 <small>{textos.comidas[m]}</small>
                 <span>{c.nombre}</span>
-                <button
+                <Boton
                   type="button"
                   class="quitar"
                   aria-label={t.semana.quitar(c.nombre)}
                   title={t.semana.quitar(c.nombre)}
                   disabled={acciones.ocupado}
                   onclick={() => void acciones.hacer(() => ipc.planQuitar(d.dia, m), false)}
-                  ><Icon nombre="cerrar" tamano={14} /></button
+                  ><Icon nombre="cerrar" tamano={14} /></Boton
                 >
               </div>
             {:else}
-              <button type="button" class="hueco" onclick={() => elegir(d.dia, m)}
-                ><Icon nombre="mas" tamano={14} />{textos.comidas[m]}</button
+              <Boton type="button" class="hueco" onclick={() => elegir(d.dia, m)}
+                ><Icon nombre="mas" tamano={14} />{textos.comidas[m]}</Boton
               >
             {/if}
           {/each}
@@ -185,73 +206,122 @@
       {/each}
     </div>
   {/if}
-{:else}
-  <EstadoCarga cargando={lista.cargando && !lista.datos} fallo={lista.fallo} reintentar={cargar} />
-  {#if lista.datos}
-    {#if lista.datos.productos.length === 0}
-      <EstadoVacio titulo={t.semana.listaVacia} texto={t.semana.listaVaciaSub} icono="compra" />
-    {:else}
-      <div class="compra">
-        <section class="panel">
-          <h2>{t.semana.porComprar(porComprar.length)}</h2>
-          {#each lista.datos.productos as p (p.clave)}
-            <div class="producto" class:en-casa={p.enDespensa}>
-              <label class="check"
-                ><input
-                  type="checkbox"
-                  checked={p.comprado || p.enDespensa}
-                  disabled={p.enDespensa || acciones.ocupado}
-                  onchange={(e) =>
-                    void acciones.hacer(
-                      () =>
-                        ipc.compraMarcar(
-                          lista.datos?.semana ?? '',
-                          p.clave,
-                          e.currentTarget.checked
-                        ),
-                      false
-                    )}
-                /><span>{p.nombre}</span></label
-              >
-              <small class="tabular"
-                >{p.enDespensa
-                  ? t.semana.enCasa
-                  : `${numero(p.gramos)} ${textos.unidades.g}`}</small
-              >
-              <input
-                class="precio tabular"
-                inputmode="decimal"
-                aria-label={t.semana.precioKg(p.nombre)}
-                placeholder={t.semana.precio}
-                value={precios[p.clave] ?? (p.precioKg === null ? '' : String(p.precioKg))}
-                oninput={(e) => (precios[p.clave] = e.currentTarget.value)}
-                onchange={(e) => {
-                  const texto = e.currentTarget.value.trim().replace(',', '.');
-                  const valor = texto === '' ? null : Number(texto);
-                  if (valor !== null && !(valor >= 0)) return;
-                  void acciones.hacer(() => ipc.compraPrecio(p.clave, valor), false);
-                }}
-              />
-            </div>
-          {/each}
-        </section>
-        <aside class="panel totales" aria-label={t.semana.costoEstimado}>
-          <h2>{t.semana.costoEstimado}</h2>
-          <strong class="total tabular">{moneda(lista.datos.total)}</strong>
-          {#each lista.datos.porCategoria as c (c.categoria)}
-            <div class="fila">
-              <span>{t.categorias[c.categoria]}</span><span class="tabular">{moneda(c.costo)}</span>
-            </div>
-          {/each}
-          {#if lista.datos.sinPrecio > 0}
-            <p class="ayuda">{t.semana.sinPrecio(lista.datos.sinPrecio)}</p>
-          {/if}
-          <p class="ayuda">{t.semana.capital}</p>
-        </aside>
-      </div>
+</section>
+
+<div class="compra">
+  <section class="panel" aria-labelledby="titulo-compra">
+    <div class="cabecera-compra">
+      <h2 id="titulo-compra">{t.semana.compra}</h2>
+      {#if lista.datos?.productos.length}<span class="ayuda">{t.semana.porComprar(pendientes)}</span
+        >{/if}
+    </div>
+    <EstadoCarga
+      cargando={lista.cargando && !lista.datos}
+      fallo={lista.fallo}
+      reintentar={() => void lista.cargar(() => ipc.compraLista(referencia), referencia)}
+    />
+    {#if lista.datos}
+      {#if lista.datos.productos.length === 0}
+        <EstadoVacio titulo={t.semana.listaVacia} texto={t.semana.listaVaciaSub} icono="compra" />
+      {:else}
+        <div class="tabla-contenedor">
+          <table class="tabla tabla-compra">
+            <thead>
+              <tr>
+                <th scope="col">{t.espacios.producto}</th>
+                <th scope="col" class="numerica">{t.espacios.cantidad}</th>
+                <th scope="col" class="numerica">{t.semana.precio}</th>
+                <th scope="col" class="numerica">{t.espacios.coste}</th>
+              </tr>
+            </thead>
+            {#each Object.entries(grupos) as [categoria, filas] (categoria)}
+              <tbody>
+                <tr class="grupo">
+                  <th scope="rowgroup" colspan="4"
+                    >{t.categorias[categoria as keyof typeof t.categorias] ?? categoria}</th
+                  >
+                </tr>
+                {#each filas as p (p.clave)}
+                  <tr class:en-casa={p.enDespensa} class:comprado={p.comprado}>
+                    <td>
+                      <label class="check"
+                        ><input
+                          type="checkbox"
+                          checked={p.comprado || p.enDespensa}
+                          disabled={p.enDespensa || acciones.ocupado}
+                          onchange={(e) =>
+                            void acciones.hacer(
+                              () =>
+                                ipc.compraMarcar(
+                                  lista.datos?.semana ?? '',
+                                  p.clave,
+                                  e.currentTarget.checked
+                                ),
+                              false
+                            )}
+                        /><span>{p.nombre}</span></label
+                      >
+                    </td>
+                    <td class="numerica tabular"
+                      >{p.enDespensa
+                        ? t.semana.enCasa
+                        : `${numero(p.gramos)} ${textos.unidades.g}`}</td
+                    >
+                    <td class="numerica">
+                      <input
+                        class="precio tabular"
+                        inputmode="decimal"
+                        aria-label={t.semana.precioKg(p.nombre)}
+                        placeholder={t.semana.precio}
+                        disabled={p.enDespensa}
+                        value={precios[p.clave] ?? (p.precioKg === null ? '' : String(p.precioKg))}
+                        oninput={(e) => (precios[p.clave] = e.currentTarget.value)}
+                        onchange={(e) => guardarPrecio(p.clave, e.currentTarget.value)}
+                      />
+                    </td>
+                    <td class="numerica tabular"
+                      >{p.costo === null || p.enDespensa ? '—' : moneda(p.costo)}</td
+                    >
+                  </tr>
+                {/each}
+              </tbody>
+            {/each}
+          </table>
+        </div>
+      {/if}
     {/if}
+  </section>
+  {#if lista.datos && lista.datos.productos.length > 0}
+    <aside class="panel totales" aria-label={t.semana.costoEstimado}>
+      <h2>{t.semana.costoEstimado}</h2>
+      <strong class="total tabular">{moneda(lista.datos.total)}</strong>
+      {#each lista.datos.porCategoria as c (c.categoria)}
+        <div class="fila">
+          <span>{t.categorias[c.categoria]}</span><span class="tabular">{moneda(c.costo)}</span>
+        </div>
+      {/each}
+      {#if lista.datos.sinPrecio > 0}
+        <p class="ayuda">{t.semana.sinPrecio(lista.datos.sinPrecio)}</p>
+      {/if}
+      <Boton
+        type="button"
+        variante="primario"
+        icono="telefono"
+        disabled={acciones.ocupado || porComprar.length === 0}
+        onclick={() =>
+          void acciones.hacer(async () => {
+            const hecho = await ipc.compraExportar(referencia, {
+              titulo: t.semana.tituloLista(lista.datos?.semana ?? ''),
+              dialogo: t.semana.guardarLista,
+              categorias: { ...t.categorias }
+            });
+            if (hecho) notificar.exito(t.semana.listaGuardada);
+          }, false)}>{t.semana.alMovil}</Boton
+      >
+      <p class="ayuda">{t.semana.capital}</p>
+    </aside>
   {/if}
-{/if}
+</div>
 
 {#if hueco}
   <Cajon
@@ -266,50 +336,79 @@
         bind:valor={raciones}
         opciones={[0.5, 1, 2, 3, 4].map((v) => ({ valor: v, etiqueta: numero(v, 1) }))}
       />
+      <input
+        type="search"
+        bind:value={consulta}
+        maxlength="120"
+        aria-label={t.cocina.buscar}
+        placeholder={t.cocina.buscar}
+      />
       <EstadoCarga
         cargando={catalogo.cargando && !catalogo.datos}
         fallo={catalogo.fallo}
-        reintentar={() => hueco && elegir(hueco.dia, hueco.momento)}
+        reintentar={() => (reintento += 1)}
       />
-      {#each catalogo.datos ?? [] as r (r.id)}
-        <button
-          type="button"
-          class="opcion"
-          disabled={acciones.ocupado}
-          onclick={() =>
-            void acciones.hacer(async () => {
-              if (!hueco) return;
-              await ipc.planPoner(hueco.dia, hueco.momento, r.id, raciones);
-              hueco = null;
-            }, false)}
-          ><strong>{r.nombre}</strong><small class="tabular"
-            >{numero(r.kcal)}
-            {textos.unidades.kcal} · {r.minutos}
-            {textos.unidades.min} · {r.coincidencia}%</small
-          ></button
-        >
-      {/each}
+      <ListaPaginada elementos={catalogo.datos ?? []} limite={8} bind:indice={pagina}>
+        {#snippet contenido(resultados)}
+          {#each resultados as r (r.id)}
+            <Boton
+              type="button"
+              class="opcion"
+              disabled={acciones.ocupado}
+              onclick={() =>
+                void acciones.hacer(async () => {
+                  if (!hueco) return;
+                  await ipc.planPoner(hueco.dia, hueco.momento, r.id, raciones);
+                  hueco = null;
+                }, false)}
+              ><strong>{r.nombre}</strong><small class="tabular"
+                >{numero(r.kcal)}
+                {textos.unidades.kcal} · {r.minutos}
+                {textos.unidades.min} · {r.coincidencia}%</small
+              ></Boton
+            >
+          {/each}
+        {/snippet}
+      </ListaPaginada>
     </div>
   </Cajon>
 {/if}
 
 <style>
+  .barra-semana {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sc-espacio-3);
+    margin-bottom: var(--sc-espacio-4);
+  }
+  .barra-semana > :global(:last-child) {
+    margin-left: auto;
+  }
+  .navegar-semana {
+    display: flex;
+    align-items: center;
+    gap: var(--sc-espacio-2);
+  }
   .semana {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: var(--sc-espacio-2);
   }
+  :global(.carcasa:not([data-ancho='amplio'])) .semana {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
   .dia {
     display: flex;
     flex-direction: column;
-    gap: var(--sc-espacio-2);
-    padding: var(--sc-espacio-3);
+    gap: 0.375rem;
+    padding: var(--sc-espacio-2);
     border-radius: var(--nb-radio-tarjeta);
-    background: var(--m3c-surface-container-high);
+    background: var(--m3c-surface-container-low);
     min-width: 0;
   }
   .dia.hoy {
-    background: color-mix(in srgb, var(--m3c-primary) 10%, var(--m3c-surface-container-high));
+    background: color-mix(in srgb, var(--m3c-primary) 8%, var(--m3c-surface-container-low));
   }
   .dia header {
     display: flex;
@@ -326,10 +425,10 @@
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
-    padding: var(--sc-espacio-2);
+    padding: 0.4rem 0.5rem;
     border-radius: var(--sc-radio-md);
     background: var(--m3c-surface-container);
-    font-size: var(--sc-texto-sm);
+    font-size: var(--sc-texto-xs);
   }
   .comida small {
     color: var(--m3c-on-surface-variant);
@@ -339,7 +438,7 @@
     padding-right: 1.5rem;
     line-height: 1.3;
   }
-  .quitar {
+  .comida :global(.quitar) {
     position: absolute;
     top: 0.25rem;
     right: 0.25rem;
@@ -353,16 +452,17 @@
   }
   /* Huecos: filas de ancho completo con borde discontinuo; el texto nunca se parte
      en dos líneas («Entre comidas»), se recorta con puntos suspensivos. */
-  .hueco {
+  .dia :global(.hueco) {
     width: 100%;
     justify-content: flex-start;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
     border-radius: var(--sc-radio-md);
     display: flex;
     align-items: center;
     gap: var(--sc-espacio-1);
-    min-height: 2.25rem;
+    min-height: 2rem;
     padding: 0 var(--sc-espacio-2);
     background: transparent;
     color: var(--m3c-on-surface-variant);
@@ -376,26 +476,41 @@
     gap: var(--sc-espacio-5);
     align-items: start;
   }
-  .producto {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto 7rem;
-    align-items: center;
+  .cabecera-compra {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     gap: var(--sc-espacio-3);
-    padding: var(--sc-espacio-1) 0;
   }
-  .producto .check {
+  .tabla-compra .numerica {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .tabla-compra .grupo th {
+    padding-top: var(--sc-espacio-4);
+    color: var(--m3c-on-surface-variant);
+    font-size: var(--sc-texto-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .tabla-compra .check {
     margin: 0;
   }
-  .producto.en-casa span {
+  .tabla-compra tr.en-casa span,
+  .tabla-compra tr.comprado span {
     color: var(--m3c-on-surface-variant);
     text-decoration: line-through;
   }
-  .producto small {
-    color: var(--m3c-on-surface-variant);
-  }
   .precio {
-    padding: 0.4rem 0.6rem;
+    width: 6.5rem;
+    padding: 0.3rem 0.5rem;
     text-align: right;
+  }
+  .totales {
+    position: sticky;
+    top: 0;
   }
   .total {
     display: block;
@@ -408,7 +523,7 @@
     flex-direction: column;
     gap: var(--sc-espacio-2);
   }
-  .opcion {
+  .elegir :global(.opcion) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -418,12 +533,9 @@
     background: var(--m3c-surface-container);
     padding: var(--sc-espacio-3) var(--sc-espacio-4);
   }
-  .opcion small {
+  .elegir small {
     color: var(--m3c-on-surface-variant);
     font-weight: 400;
-  }
-  :global(.carcasa:not([data-ancho='amplio'])) .semana {
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
   }
   :global(.carcasa:not([data-ancho='amplio'])) .compra {
     grid-template-columns: 1fr;

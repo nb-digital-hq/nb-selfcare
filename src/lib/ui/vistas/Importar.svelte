@@ -1,46 +1,53 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import * as ipc from '#lib/core/ipc/escritorio.ts';
+  import { elegirParaVista, enOrdenDeImportacion } from '#lib/core/importacion.ts';
   import { Acciones } from '#lib/core/recurso.svelte.ts';
   import { notificar } from '#lib/core/notificaciones.svelte.ts';
   import { numero } from '#lib/core/dia.ts';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
-  import Icon from '#lib/ui/Icon.svelte';
+  import Boton from '#lib/ui/Boton.svelte';
 
   const acciones = new Acciones();
   let vista = $state<ipc.VistaPrevia | null>(null);
+  let cerrada = false;
   onDestroy(() => {
-    if (vista) void ipc.importarDescartar().catch(() => {});
+    cerrada = true;
+    if (vista) void enOrdenDeImportacion(ipc.importarDescartar).catch(() => {});
   });
+
+  async function elegir() {
+    const previa = await elegirParaVista(t.importar.elegir, () => cerrada);
+    if (!cerrada) vista = previa;
+  }
 </script>
 
-<div class="cabecera-vista">
+<div class="cabecera-vista cabecera-importar">
   <div>
-    <h1>{textos.nav.importar}</h1>
+    <h2>{textos.nav.importar}</h2>
     <p class="subtitulo">{t.importar.sub}</p>
   </div>
-  <button
-    type="button"
-    class="primario"
-    disabled={acciones.ocupado}
-    onclick={() =>
-      void acciones.hacer(async () => {
-        vista = await ipc.importarElegir(t.importar.elegir);
-      }, false)}><Icon nombre="importar" tamano={18} />{t.importar.elegir}</button
-  >
+  {#if !vista}
+    <Boton
+      variante="primario"
+      icono="importar"
+      ocupado={acciones.ocupado}
+      onclick={() => void acciones.hacer(elegir, false)}>{t.importar.elegir}</Boton
+    >
+  {/if}
 </div>
 
-<div class="formatos">
-  {#each [t.importar.xml, t.importar.csv, t.importar.json] as f (f.titulo)}
-    <div class="formato tarjeta-dato">
-      <strong>{f.titulo}</strong>
-      <p class="ayuda">{f.texto}</p>
-    </div>
-  {/each}
-</div>
-
-{#if vista}
+{#if !vista}
+  <div class="formatos">
+    {#each [t.importar.xml, t.importar.csv, t.importar.json] as f (f.titulo)}
+      <div class="formato">
+        <strong>{f.titulo}</strong>
+        <p class="ayuda">{f.texto}</p>
+      </div>
+    {/each}
+  </div>
+{:else}
   <section class="panel">
     <h2>{t.importar.previa}</h2>
     <p class="ayuda">{t.importar.formatoLeido(t.importar.formatos[vista.formato])}</p>
@@ -58,25 +65,32 @@
     {#if vista.ignoradas > 0}<p class="ayuda">{t.importar.ignoradas(vista.ignoradas)}</p>{/if}
     {#if vista.recortado}<p class="ayuda">{t.importar.recortado}</p>{/if}
     <div class="acciones">
-      <button
+      <Boton
         type="button"
-        class="primario"
+        variante="primario"
         disabled={acciones.ocupado || vista.nuevas === 0}
         onclick={() =>
           void acciones.hacer(async () => {
-            const n = await ipc.importarConfirmar();
+            let n: number;
+            try {
+              n = await enOrdenDeImportacion(ipc.importarConfirmar);
+            } catch (causa) {
+              // El runtime consume el lote al comenzar la confirmación.
+              vista = null;
+              throw causa;
+            }
             vista = null;
             notificar.exito(t.importar.guardadas(n));
-          }, false)}>{t.importar.confirmar(vista.nuevas)}</button
+          }, false)}>{t.importar.confirmar(vista.nuevas)}</Boton
       >
-      <button
+      <Boton
         type="button"
         disabled={acciones.ocupado}
         onclick={() =>
           void acciones.hacer(async () => {
-            await ipc.importarDescartar();
+            await enOrdenDeImportacion(ipc.importarDescartar);
             vista = null;
-          }, false)}>{textos.comun.cancelar}</button
+          }, false)}>{textos.comun.cancelar}</Boton
       >
     </div>
   </section>
@@ -93,6 +107,6 @@
   .formato {
     padding: var(--sc-espacio-4);
     border-radius: var(--nb-radio-tarjeta);
-    background: var(--m3c-surface-container);
+    background: var(--m3c-surface-container-low);
   }
 </style>

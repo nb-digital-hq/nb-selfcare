@@ -12,6 +12,27 @@ use tokio_rustls::rustls::{
 
 const SERVICIO: &str = "org.nbdigital.selfcare.sync";
 const CUENTA: &str = "identidad-tls-v1";
+
+/// Servicio del llavero para la identidad y los pares del enlace.
+///
+/// Con el perfil de prueba (`NB_SELFCARE_TEST_DIR`) las rutas ya van a un
+/// directorio temporal; el llavero no es una ruta, así que se separa aquí con un
+/// servicio propio de ese directorio. Una prueba nunca lee ni cambia la identidad
+/// ni los teléfonos vinculados de la instalación real.
+pub(crate) fn servicio_del_llavero() -> String {
+    servicio_para(std::env::var_os(crate::paths::TEST_DIR_ENV).as_deref())
+}
+
+fn servicio_para(prueba: Option<&std::ffi::OsStr>) -> String {
+    match prueba {
+        None => SERVICIO.to_owned(),
+        Some(dir) => {
+            let huella = Sha256::digest(dir.as_encoded_bytes());
+            let corta: String = huella[..6].iter().map(|b| format!("{b:02x}")).collect();
+            format!("{SERVICIO}.prueba.{corta}")
+        }
+    }
+}
 const MAX_SECRETO: usize = 16 * 1024;
 
 #[derive(Serialize, Deserialize)]
@@ -35,8 +56,8 @@ impl IdentidadTls {
     /// [`ScError::ComponentUnavailable`] si el llavero no está disponible;
     /// [`ScError::StorageFailure`] si falla la operación o el secreto existente está dañado.
     pub fn cargar_o_crear() -> ScResult<Self> {
-        let entrada =
-            keyring::v1::Entry::new(SERVICIO, CUENTA).map_err(|_| ScError::ComponentUnavailable)?;
+        let entrada = keyring::v1::Entry::new(&servicio_del_llavero(), CUENTA)
+            .map_err(|_| ScError::ComponentUnavailable)?;
         match entrada.get_password() {
             Ok(valor) => Self::desde_secreto(&valor),
             Err(keyring::v1::Error::NoEntry) => {
@@ -130,6 +151,20 @@ impl IdentidadTls {
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    #[test]
+    fn el_perfil_de_prueba_usa_su_propio_servicio_del_llavero() {
+        assert_eq!(servicio_para(None), SERVICIO);
+        let a = servicio_para(Some(std::ffi::OsStr::new("/tmp/prueba-a")));
+        let b = servicio_para(Some(std::ffi::OsStr::new("/tmp/prueba-b")));
+        assert!(a.starts_with("org.nbdigital.selfcare.sync.prueba."));
+        assert_ne!(a, SERVICIO);
+        assert_ne!(a, b);
+        assert_eq!(
+            a,
+            servicio_para(Some(std::ffi::OsStr::new("/tmp/prueba-a")))
+        );
+    }
 
     #[test]
     fn restaurar_el_secreto_conserva_el_pin_y_no_regenera_la_identidad() {

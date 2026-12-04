@@ -1,54 +1,40 @@
-<!--
-  @component
-  Cabecera de identidad del Perfil, la misma que «Tu música» de NB Sound: foto
-  redonda que se cambia con un clic, el nombre editable en grande, un resumen de tus
-  objetivos y fichas con los datos que te definen.
--->
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
+  import Boton from '#lib/ui/Boton.svelte';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { numero } from '#lib/core/dia.ts';
   import * as ipc from '#lib/core/ipc/index.ts';
   import { perfilFoto, perfilFotoPoner } from '#lib/core/ipc/escritorio.ts';
-  import { notificar } from '#lib/core/notificaciones.svelte.ts';
   import { resumen, actualizarResumen } from '#lib/core/resumen.svelte.ts';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
   import Icon from '#lib/ui/Icon.svelte';
 
   const perfil = $derived(resumen.datos?.perfil ?? null);
-  let foto = $state<string | null>(null);
+  const foto = new Recurso<string | null>();
+  const acciones = new Acciones();
   let editando = $state(false);
   let nombreNuevo = $state('');
 
-  const cargarFoto = () =>
-    void perfilFoto()
-      .then((f) => (foto = f))
-      .catch(() => (foto = null));
-  onMount(cargarFoto);
   $effect(() => {
     void cambios.version;
-    cargarFoto();
+    void foto.cargar(perfilFoto);
+    return () => foto.cancelar();
   });
 
   async function cambiarFoto() {
-    try {
-      if (await perfilFotoPoner(t.perfil.cambiarFoto)) cargarFoto();
-    } catch {
-      notificar.error(t.perfil.fotoInvalida);
-    }
+    if (await perfilFotoPoner(t.perfil.cambiarFoto)) await foto.cargar(perfilFoto);
   }
 
-  async function guardarNombre() {
+  function guardarNombre() {
     const limpio = nombreNuevo.trim();
-    editando = false;
-    if (!limpio || limpio === perfil?.nombre) return;
-    try {
-      await ipc.perfilCambiar({ nombre: limpio });
-      await actualizarResumen();
-    } catch {
-      notificar.error(textos.comun.guardar);
-    }
+    if (!limpio) return;
+    void acciones.hacer(async () => {
+      if (limpio !== perfil?.nombre) {
+        await ipc.perfilCambiar({ nombre: limpio });
+        await actualizarResumen();
+      }
+      editando = false;
+    });
   }
 
   function enfocar(nodo: HTMLInputElement) {
@@ -64,10 +50,11 @@
       class="foto"
       title={t.perfil.cambiarFoto}
       aria-label={t.perfil.cambiarFoto}
-      onclick={cambiarFoto}
+      disabled={acciones.ocupado}
+      onclick={() => void acciones.hacer(cambiarFoto, false)}
     >
-      {#if foto}
-        <img src={foto} alt="" draggable="false" />
+      {#if foto.datos}
+        <img src={foto.datos} alt="" draggable="false" />
       {:else}
         <span class="inicial" aria-hidden="true"
           >{perfil.nombre.trim().charAt(0).toUpperCase()}</span
@@ -76,7 +63,6 @@
       <span class="velo" aria-hidden="true"><Icon nombre="editar" tamano={22} /></span>
     </button>
     <div class="datos">
-      <span class="etiqueta">{t.perfil.identidad}</span>
       {#if editando}
         <input
           class="nombre-campo"
@@ -91,8 +77,11 @@
               editando = false;
             }
           }}
-          onblur={() => void guardarNombre()}
         />
+        <Boton ocupado={acciones.ocupado} onclick={guardarNombre}>{textos.comun.guardar}</Boton>
+        <Boton disabled={acciones.ocupado} onclick={() => (editando = false)}
+          >{textos.comun.cancelar}</Boton
+        >
       {:else}
         <h1>
           <button
@@ -109,31 +98,6 @@
           >
         </h1>
       {/if}
-      <p>
-        {t.perfil.resumen
-          .replace('{edad}', String(perfil.edad))
-          .replace('{altura}', numero(perfil.alturaCm))
-          .replace('{meta}', numero(perfil.pesoMetaKg, 1))}
-      </p>
-      <div class="fichas">
-        <span class="ficha acento"
-          ><Icon nombre="metas" tamano={14} />{textos.estilos[
-            perfil.arquetipo as keyof typeof textos.estilos
-          ] ?? perfil.arquetipo}</span
-        >
-        <span class="ficha"
-          ><Icon nombre="comida" tamano={14} />{numero(perfil.aguaMetaMl)}
-          {textos.unidades.ml}</span
-        >
-        <span class="ficha"
-          ><Icon nombre="reloj" tamano={14} />{numero(perfil.suenoMetaH, 1)}
-          {textos.unidades.h}</span
-        >
-        <span class="ficha"
-          ><Icon nombre="cuerpo" tamano={14} />{numero(perfil.pasosMeta)}
-          {t.perfil.pasos}</span
-        >
-      </div>
     </div>
   </header>
 {/if}
@@ -144,7 +108,7 @@
     align-items: center;
     gap: var(--ns-espacio-5);
     margin: calc(-1 * var(--ns-espacio-2)) calc(-1 * var(--ns-espacio-5)) var(--ns-espacio-4);
-    padding: var(--ns-espacio-5);
+    padding: var(--ns-espacio-3) var(--ns-espacio-5);
     /* Acaba en el fondo del lienzo, como la cabecera de «Tu música» de NB Sound. */
     background: linear-gradient(
       180deg,
@@ -157,8 +121,8 @@
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    width: 8rem;
-    height: 8rem;
+    width: 4rem;
+    height: 4rem;
     min-height: 0;
     padding: 0;
     overflow: hidden;
@@ -199,13 +163,7 @@
     gap: var(--ns-espacio-2);
     min-width: 0;
   }
-  .etiqueta {
-    color: var(--m3c-primary);
-    font-size: var(--ns-texto-xs);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
+
   h1 {
     margin: 0;
     font-size: clamp(2rem, 4vw, 3.75rem);
@@ -249,28 +207,5 @@
     font-size: clamp(2rem, 4vw, 3.75rem);
     font-weight: 700;
     line-height: 1.05;
-  }
-  p {
-    margin: 0;
-    color: var(--m3c-on-surface-variant);
-  }
-  .fichas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--ns-espacio-2);
-  }
-  .ficha {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ns-espacio-1);
-    padding: var(--ns-espacio-1) var(--ns-espacio-3);
-    border-radius: var(--ns-radio-pleno);
-    background: var(--m3c-surface-container-high);
-    font-size: var(--ns-texto-sm);
-    font-variant-numeric: tabular-nums;
-  }
-  .ficha.acento {
-    background: var(--m3c-primary);
-    color: var(--m3c-on-primary);
   }
 </style>

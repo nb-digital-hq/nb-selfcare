@@ -51,6 +51,24 @@
   --sc-ancho-riel: 5rem;
   --sc-alto-superior: 4rem;
 
+  /* Colores semánticos funcionales (lectura en un vistazo sobre claros y oscuros). */
+  --sc-ok: light-dark(#0e7c5a, #3dd69b);
+  --sc-ok-fondo: color-mix(in srgb, var(--sc-ok) 14%, transparent);
+  --sc-aviso: light-dark(#a85c00, #f5b942);
+  --sc-aviso-fondo: color-mix(in srgb, var(--sc-aviso) 14%, transparent);
+  --sc-alerta: light-dark(#ba1a1a, #f87171);
+  --sc-alerta-fondo: color-mix(in srgb, var(--sc-alerta) 14%, transparent);
+  --sc-info: light-dark(#0369a1, #38bdf8);
+  --sc-info-fondo: color-mix(in srgb, var(--sc-info) 14%, transparent);
+  --sc-ayuno: light-dark(#6d28d9, #b794f4);
+  --sc-ayuno-fondo: color-mix(in srgb, var(--sc-ayuno) 14%, transparent);
+
+  /* Canales diferenciados para macronutrientes e hidratación. */
+  --sc-proteina: light-dark(#0e7490, #22d3ee);
+  --sc-carbo: light-dark(#b45309, #fbbf24);
+  --sc-grasa: light-dark(#7c3aed, #c084fc);
+  --sc-agua: var(--sc-info);
+
   /*
    * El QR del emparejamiento es la única excepción a "ningún color literal": los
    * lectores de QR esperan módulos oscuros sobre fondo claro, sea cual sea el
@@ -58,6 +76,17 @@
    */
   --sc-qr-tinta: #000000;
   --sc-qr-fondo: #ffffff;
+}
+
+:root[data-paper='true'] {
+  --sc-ok: var(--m3c-on-surface);
+  --sc-aviso: var(--m3c-on-surface);
+  --sc-alerta: var(--m3c-error);
+  --sc-info: var(--m3c-on-surface);
+  --sc-ayuno: var(--m3c-on-surface);
+  --sc-proteina: var(--m3c-on-surface);
+  --sc-carbo: var(--m3c-on-surface-variant);
+  --sc-grasa: var(--m3c-outline);
 }
 
 :root[data-movimiento='reducido'] {
@@ -390,9 +419,10 @@ button:disabled {
 }
 .fila {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sc-espacio-4);
+  gap: var(--sc-espacio-2) var(--sc-espacio-4);
   padding: var(--sc-espacio-3) 0;
 }
 .fila + .fila {
@@ -798,7 +828,7 @@ svg {
   --nb-radio-busqueda: var(--m3-shape-full);
   --nb-radio-segmentado: var(--m3-shape-full);
   --nb-radio-segmento: var(--m3-shape-full);
-  --nb-radio-select: var(--m3-shape-small);
+  --nb-radio-select: var(--m3-shape-full);
   --nb-radio-campo: var(--m3-shape-medium);
   --nb-radio-tarjeta: var(--m3-shape-large);
   --nb-radio-hero: var(--m3-shape-extra-large);
@@ -989,6 +1019,7 @@ button:is(
   .fila,
   .enlace-rutina,
   .marcador,
+  .opcion,
   .muestra-tema,
   .muestra-tipografia,
   .muestra-lenguaje

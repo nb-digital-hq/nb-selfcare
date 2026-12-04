@@ -401,7 +401,7 @@ pub struct Pesaje {
 pub struct ResumenCuerpo {
     pub ultimo: Option<Pesaje>,
     pub metricas: Option<formulas::Metricas>,
-    /// Pesajes de los últimos 120 días, del más antiguo al más nuevo.
+    /// Pesajes de los últimos 180 días (la gráfica ofrece 30, 90 y 180), del más antiguo al más nuevo.
     pub serie: Vec<Pesaje>,
     pub historial: Vec<Pesaje>,
     pub peso_meta_kg: f64,
@@ -451,7 +451,7 @@ pub fn resumen(db: &BaseDeDatos) -> ScResult<ResumenCuerpo> {
     let mut conn = db.conexion()?;
     let tx = db::lectura_coherente(&mut conn)?;
     let fila = perfil::exigir(&tx)?;
-    let desde = fechas::clave(fechas::mas_dias(fechas::hoy(), -120));
+    let desde = fechas::clave(fechas::mas_dias(fechas::hoy(), -180));
     let mut st = tx
         .prepare(
             "SELECT * FROM body_measurements WHERE date_key >= ?1 AND source != 'manual_navy_tape'

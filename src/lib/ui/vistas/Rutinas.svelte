@@ -6,6 +6,9 @@
   import { notificar } from '#lib/core/notificaciones.svelte.ts';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
+  import Boton from '#lib/ui/Boton.svelte';
+  import { busquedaGlobal } from '#lib/core/busqueda.svelte.ts';
+  import ListaPaginada from '#lib/ui/ListaPaginada.svelte';
   import Icon from '#lib/ui/Icon.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import Segmentado from '#lib/ui/Segmentado.svelte';
@@ -16,10 +19,12 @@
 
   const acciones = new Acciones();
   const guardadas = new Recurso<ipc.Rutina[]>();
-  // El catálogo crece con «Ver más» en lugar de una lista con su propia barra.
-  let limite = $state(24);
+  let editor = $state(false);
+  let sesion = $state(0);
+  let pagina = $state(0);
+  let reintento = $state(0);
   const catalogo = new Recurso<ipc.Ejercicio[]>();
-  let consulta = $state('');
+  const consulta = $derived(busquedaGlobal.ejercicios);
   let zona = $state<ipc.Zona | null>(null);
   let soloCasa = $state(true);
   let dia = $state(1);
@@ -28,32 +33,53 @@
   let lugar = $state<'casa' | 'gimnasio'>('casa');
   let bloques = $state<ipc.Bloque[]>([]);
   let nombres = $state<Record<string, string>>({});
-  let analisis = $state<ipc.Analisis | null>(null);
+  const lecturaAnalisis = new Recurso<ipc.Analisis>();
+  const analisis = $derived(lecturaAnalisis.datos);
+  let pendiente = $state(false);
+  let reintentoAnalisis = $state(0);
 
   $effect(() => {
+    if (editor) return;
     void cambios.version;
     void guardadas.cargar(ipc.rutinas);
+    return () => guardadas.cancelar();
   });
   $effect(() => {
+    if (!editor) return;
+    void reintento;
+    pagina = 0;
     const filtro: ipc.FiltroEjercicios = {
       consulta: consulta.trim() || null,
       zona,
       nivel: null,
       soloCasa
     };
-    const espera = setTimeout(() => void catalogo.cargar(() => ipc.ejercicios(filtro)), 150);
-    return () => clearTimeout(espera);
+    void catalogo.cargar(() => ipc.ejercicios(filtro), JSON.stringify(filtro));
+    return () => catalogo.cancelar();
   });
   $effect(() => {
+    const activa = sesion;
     const copia = $state.snapshot(bloques);
-    void ipc
-      .rutinaAnalizar(copia)
-      .then((a) => (analisis = a))
-      .catch(() => (analisis = null));
+    void reintentoAnalisis;
+    const hayBloques = editor && copia.length > 0;
+    pendiente = hayBloques;
+    if (!hayBloques) {
+      lecturaAnalisis.reiniciar();
+      return;
+    }
+    const espera = setTimeout(() => {
+      pendiente = false;
+      void lecturaAnalisis.cargar(() => ipc.rutinaAnalizar(copia), activa);
+    }, 150);
+    return () => {
+      clearTimeout(espera);
+      lecturaAnalisis.cancelar();
+    };
   });
   onDestroy(() => {
     guardadas.cancelar();
     catalogo.cancelar();
+    lecturaAnalisis.cancelar();
   });
 
   function anadir(e: ipc.Ejercicio) {
@@ -67,14 +93,32 @@
       descansoS: 60
     });
   }
+  function prepararEditor() {
+    sesion += 1;
+    lecturaAnalisis.reiniciar();
+    editor = true;
+    dia = 1;
+    zona = null;
+  }
+  function cerrarEditor() {
+    sesion += 1;
+    lecturaAnalisis.reiniciar();
+    editor = false;
+  }
   function editar(r: ipc.Rutina) {
+    prepararEditor();
     editando = r.id;
     nombre = r.nombre;
     lugar = r.lugar === 'gimnasio' ? 'gimnasio' : 'casa';
+    soloCasa = lugar === 'casa';
+    dia = r.bloques[0]?.bloque.dia ?? 1;
     bloques = r.bloques.map((b) => ({ ...b.bloque }));
     for (const b of r.bloques) nombres[b.bloque.ejercicio] = b.nombre;
   }
   function nueva() {
+    prepararEditor();
+    lugar = 'casa';
+    soloCasa = true;
     editando = null;
     nombre = '';
     bloques = [];
@@ -95,302 +139,377 @@
   );
 </script>
 
-<div class="cabecera-vista">
-  <div>
-    <h1>{textos.nav.rutinas}</h1>
-  </div>
-  <button type="button" onclick={nueva}><Icon nombre="mas" tamano={18} />{t.rutinas.nueva}</button>
-</div>
-
-<div class="rutinas">
-  <div class="columna">
-    <section class="panel constructor">
-      <div class="campos">
-        <label
-          >{t.rutinas.nombre}<input
-            bind:value={nombre}
-            maxlength="60"
-            placeholder={t.rutinas.nombreEjemplo}
-          /></label
-        >
-        <div class="lugar">
-          <span class="rotulo">{t.rutinas.lugar}</span>
-          <Segmentado
-            etiqueta={t.rutinas.lugar}
-            valor={lugar}
-            opciones={[
-              { valor: 'casa', etiqueta: t.rutinas.casa },
-              { valor: 'gimnasio', etiqueta: t.rutinas.gimnasio }
-            ]}
-            onchange={(v) => {
-              lugar = v;
-              soloCasa = v === 'casa';
-            }}
-          />
-        </div>
-      </div>
+{#if editor}
+  <div class="estudio">
+    <section class="panel constructor" aria-label={t.rutinas.nueva}>
+      <!-- Volver vive dentro del constructor: una fila suelta sobre el estudio dejaba un hueco
+           ancho sin contenido encima de las tres columnas. -->
+      <Boton
+        icono="izquierda"
+        class="volver"
+        etiqueta={t.rutinas.guardadas}
+        disabled={acciones.ocupado}
+        onclick={cerrarEditor}
+      />
+      <label
+        >{t.rutinas.nombre}<input
+          bind:value={nombre}
+          maxlength="60"
+          placeholder={t.rutinas.nombreEjemplo}
+        /></label
+      >
       <div class="lugar">
-        <span class="rotulo">{t.rutinas.anadirAl}</span>
+        <span class="rotulo">{t.rutinas.lugar}</span>
         <Segmentado
-          etiqueta={t.rutinas.anadirAl}
-          valor={dia}
-          opciones={diasSemana}
-          onchange={(v) => (dia = v)}
+          etiqueta={t.rutinas.lugar}
+          valor={lugar}
+          opciones={[
+            { valor: 'casa', etiqueta: t.rutinas.casa },
+            { valor: 'gimnasio', etiqueta: t.rutinas.gimnasio }
+          ]}
+          onchange={(v) => {
+            lugar = v;
+            soloCasa = v === 'casa';
+          }}
         />
       </div>
-      {#if bloques.length === 0}
-        <EstadoVacio titulo={t.rutinas.vacia} texto={t.rutinas.vaciaSub} icono="pesa" />
-      {:else}
+      <div class="dias" role="group" aria-label={textos.ui.diaActivo}>
         {#each diasSemana as d (d.valor)}
-          {@const delDia = bloques.filter((b) => b.dia === d.valor)}
-          {#if delDia.length}
-            <h3>
-              {d.etiqueta}<small class="tabular"
-                >{t.rutinas.minutos(analisis?.minutosPorDia[d.valor - 1] ?? 0)}</small
-              >
-            </h3>
-            {#each delDia as b (b)}
-              <div class="bloque">
-                <span class="nombre">{nombres[b.ejercicio] ?? b.ejercicio}</span>
-                <MenuSelector
-                  compacto
-                  ariaLabel={t.rutinas.series}
-                  bind:valor={b.series}
-                  opciones={[1, 2, 3, 4, 5].map((v) => ({
-                    valor: v,
-                    etiqueta: t.rutinas.nSeries(v)
-                  }))}
-                />
-                <MenuSelector
-                  compacto
-                  ariaLabel={t.rutinas.repeticiones}
-                  bind:valor={b.repeticiones}
-                  opciones={[1, 5, 8, 10, 12, 15, 20, 30].map((v) => ({
-                    valor: v,
-                    etiqueta: t.rutinas.nRepeticiones(v)
-                  }))}
-                />
-                <MenuSelector
-                  compacto
-                  ariaLabel={t.rutinas.descanso}
-                  bind:valor={b.descansoS}
-                  opciones={[0, 30, 45, 60, 90, 120].map((v) => ({
-                    valor: v,
-                    etiqueta: t.rutinas.nDescanso(v)
-                  }))}
-                />
-                <button
-                  type="button"
-                  class="quitar"
-                  aria-label={textos.comun.quitar}
-                  title={textos.comun.quitar}
-                  onclick={() => (bloques = bloques.filter((x) => x !== b))}
-                  ><Icon nombre="cerrar" tamano={16} /></button
-                >
-              </div>
-            {/each}
-          {/if}
+          {@const cuantos = bloques.filter((b) => b.dia === d.valor).length}
+          <Boton
+            class={dia === d.valor ? 'dia activo' : 'dia'}
+            aria-pressed={dia === d.valor}
+            onclick={() => (dia = d.valor)}
+            >{d.etiqueta}{#if cuantos}<span class="cuenta tabular">{cuantos}</span>{/if}</Boton
+          >
         {/each}
+      </div>
+      {#each bloques.filter((b) => b.dia === dia) as b (b)}
+        <div class="bloque">
+          <div class="bloque-cabecera">
+            <strong>{nombres[b.ejercicio] ?? b.ejercicio}</strong>
+            <Boton
+              icono="cerrar"
+              aria-label={textos.comun.quitar}
+              title={textos.comun.quitar}
+              onclick={() => (bloques = bloques.filter((x) => x !== b))}
+            />
+          </div>
+          <div class="parametros">
+            <MenuSelector
+              compacto
+              ariaLabel={t.rutinas.series}
+              bind:valor={b.series}
+              opciones={[1, 2, 3, 4, 5].map((v) => ({
+                valor: v,
+                etiqueta: t.rutinas.nSeries(v)
+              }))}
+            />
+            <MenuSelector
+              compacto
+              ariaLabel={t.rutinas.repeticiones}
+              bind:valor={b.repeticiones}
+              opciones={[1, 5, 8, 10, 12, 15, 20, 30].map((v) => ({
+                valor: v,
+                etiqueta: t.rutinas.nRepeticiones(v)
+              }))}
+            />
+            <MenuSelector
+              compacto
+              ariaLabel={t.rutinas.descanso}
+              bind:valor={b.descansoS}
+              opciones={[0, 30, 45, 60, 90, 120].map((v) => ({
+                valor: v,
+                etiqueta: t.rutinas.nDescanso(v)
+              }))}
+            />
+          </div>
+        </div>
+      {:else}
+        <EstadoVacio titulo={t.rutinas.vacia} texto={t.espacios.rutinaVaciaSub} icono="pesa" />
+      {/each}
+      {#if analisis}
+        <p class="ayuda">{t.rutinas.minutos(analisis.minutosPorDia[dia - 1] ?? 0)}</p>
       {/if}
       <div class="acciones">
-        <button
+        <Boton
           type="button"
-          class="primario"
+          variante="primario"
           disabled={acciones.ocupado || !nombre.trim() || bloques.length === 0}
           onclick={() =>
             void acciones.hacer(async () => {
               editando = await ipc.rutinaGuardar(editando, nombre, lugar, $state.snapshot(bloques));
-            })}>{t.rutinas.guardar}</button
+            })}>{t.rutinas.guardar}</Boton
         >
         {#if editando !== null}
           {@const id = editando}
-          <button
+          <Boton
             type="button"
+            icono="telefono"
             disabled={acciones.ocupado}
             onclick={() =>
               void acciones.hacer(async () => {
                 await ipc.rutinaAlMovil(id);
                 notificar.exito(t.rutinas.enviada);
-              }, false)}><Icon nombre="telefono" tamano={18} />{t.rutinas.alMovil}</button
+              }, false)}>{t.rutinas.alMovil}</Boton
           >
-          <button
+          <Boton
             type="button"
+            icono="exportar"
             disabled={acciones.ocupado}
             onclick={() =>
               void acciones.hacer(async () => {
                 if (await ipc.rutinaExportar(id, t.rutinas.guardarArchivo))
                   notificar.exito(t.rutinas.archivoGuardado);
-              }, false)}><Icon nombre="exportar" tamano={18} />{t.rutinas.exportar}</button
+              }, false)}>{t.rutinas.exportar}</Boton
           >
         {/if}
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel catalogo" aria-labelledby="titulo-catalogo">
       <div class="cabecera-panel">
-        <h2>{zona ? t.rutinas.ejerciciosDe(nombresZona[zona]) : t.rutinas.ejercicios}</h2>
-        <label class="buscar"
-          ><Icon nombre="buscar" tamano={18} /><input
-            type="search"
-            bind:value={consulta}
-            maxlength="80"
-            placeholder={t.rutinas.buscar}
-            aria-label={t.rutinas.buscar}
-          /></label
-        >
+        <h2 id="titulo-catalogo">
+          {zona ? t.rutinas.ejerciciosDe(nombresZona[zona]) : t.rutinas.ejercicios}
+        </h2>
+        {#if zona}<Boton class="chip activo" icono="cerrar" onclick={() => (zona = null)}
+            >{nombresZona[zona]}</Boton
+          >{/if}
       </div>
+      <p class="ayuda">
+        {consulta.trim() ? t.espacios.resultadosDe(consulta.trim()) : t.espacios.buscaArriba}
+      </p>
       <EstadoCarga
         cargando={catalogo.cargando && !catalogo.datos}
         fallo={catalogo.fallo}
-        reintentar={() => (consulta = consulta.trim())}
+        reintentar={() => (reintento += 1)}
       />
-      <div class="ejercicios">
-        {#each (catalogo.datos ?? []).slice(0, limite) as e (e.id)}
-          <button type="button" class="ejercicio" onclick={() => anadir(e)}>
-            <span class="nombre">{e.nombre}</span>
-            <small
-              >{e.zonas.map((z) => nombresZona[z]).join(' · ')} · {t.niveles[
-                e.nivel as keyof typeof t.niveles
-              ] ?? e.nivel}</small
-            >
-            <span class="mas"><Icon nombre="mas" tamano={16} /></span>
-          </button>
-        {/each}
-      </div>
-      {#if (catalogo.datos?.length ?? 0) > limite}
-        <div class="pie-seccion">
-          <button type="button" class="contorno" onclick={() => (limite += 24)}
-            >{t.rutinas.verMas}</button
-          >
-        </div>
-      {/if}
+      <ListaPaginada elementos={catalogo.datos ?? []} limite={10} bind:indice={pagina}>
+        {#snippet contenido(resultados)}
+          <div class="ejercicios">
+            {#each resultados as e (e.id)}
+              <Boton
+                type="button"
+                class="ejercicio"
+                disabled={bloques.length >= 60}
+                aria-label={t.espacios.anadirEjercicio(e.nombre)}
+                onclick={() => anadir(e)}
+              >
+                <span class="nombre">{e.nombre}</span>
+                <small
+                  >{e.zonas.map((z) => nombresZona[z]).join(' · ')} · {t.niveles[
+                    e.nivel as keyof typeof t.niveles
+                  ] ?? e.nivel}</small
+                >
+                <span class="mas"><Icon nombre="mas" tamano={16} /></span>
+              </Boton>
+            {/each}
+          </div>
+        {/snippet}
+      </ListaPaginada>
       <p class="ayuda">{t.rutinas.fuente}</p>
     </section>
+
+    <aside class="panel equilibrio" aria-labelledby="titulo-equilibrio">
+      <h2 id="titulo-equilibrio">{t.rutinas.equilibrio}</h2>
+      <p class="ayuda">{t.espacios.tocaMusculo}</p>
+      <MapaCorporal
+        etiqueta={t.rutinas.mapa}
+        nombres={nombresZona}
+        {intensidad}
+        seleccion={zona}
+        onelegir={(z) => (zona = zona === z ? null : z)}
+      />
+      {#if pendiente || lecturaAnalisis.cargando}<p class="ayuda" role="status">
+          {textos.ui.actualizandoAnalisis}
+        </p>{/if}
+      <EstadoCarga
+        cargando={false}
+        fallo={lecturaAnalisis.fallo}
+        reintentar={() => (reintentoAnalisis += 1)}
+      />
+      {#if analisis}
+        {@const total = Math.max(1, analisis.empuje + analisis.tiron)}
+        <div class="balanza" aria-label={t.rutinas.empujeTiron(analisis.empuje, analisis.tiron)}>
+          <div class="balanza-pista">
+            <span class="empuje" style:width={`${(analisis.empuje / total) * 100}%`}></span>
+          </div>
+          <div class="balanza-leyenda tabular">
+            <span>{t.espacios.empuje} · {analisis.empuje}</span>
+            <span>{t.espacios.tiron} · {analisis.tiron}</span>
+          </div>
+        </div>
+        {#each analisis.avisos as a (a)}
+          <p class="aviso">
+            <Icon nombre="informacion" tamano={16} />{t.avisosRutina[
+              a as keyof typeof t.avisosRutina
+            ]}
+          </p>
+        {/each}
+      {:else}
+        <p class="ayuda">{t.rutinas.vaciaSub}</p>
+      {/if}
+    </aside>
   </div>
-
-  <aside class="panel equilibrio" aria-label={t.rutinas.equilibrio}>
-    <h2>{t.rutinas.equilibrio}</h2>
-    <MapaCorporal
-      etiqueta={t.rutinas.mapa}
-      nombres={nombresZona}
-      {intensidad}
-      seleccion={zona}
-      onelegir={(z) => (zona = zona === z ? null : z)}
-    />
-    {#if analisis}
-      <p class="ayuda tabular">{t.rutinas.empujeTiron(analisis.empuje, analisis.tiron)}</p>
-      {#each analisis.avisos as a (a)}
-        <p class="aviso">
-          <Icon nombre="informacion" tamano={16} />{t.avisosRutina[
-            a as keyof typeof t.avisosRutina
-          ]}
-        </p>
-      {/each}
-    {/if}
-  </aside>
-</div>
-
-<section class="panel">
-  <h2>{t.rutinas.guardadas}</h2>
-  <EstadoCarga
-    cargando={guardadas.cargando && !guardadas.datos}
-    fallo={guardadas.fallo}
-    reintentar={() => void guardadas.cargar(ipc.rutinas)}
-  />
-  {#each guardadas.datos ?? [] as r (r.id)}
-    <div class="fila">
-      <button type="button" class="enlace-rutina" onclick={() => editar(r)}>
-        <strong>{r.nombre}</strong>
-        <small class="tabular"
-          >{t.rutinas.resumen(
-            r.bloques.length,
-            r.analisis.minutosPorDia.filter((m) => m > 0).length
-          )}</small
-        >
-      </button>
-      <BotonEliminar eliminar={() => ipc.rutinaBorrar(r.id)} />
+{:else}
+  <section class="panel">
+    <div class="cabecera-panel">
+      <h2>{t.rutinas.guardadas}</h2>
+      <Boton variante="primario" icono="mas" etiqueta={t.rutinas.nueva} onclick={nueva} />
     </div>
-  {:else}
-    <p class="ayuda">{t.rutinas.ningunaGuardada}</p>
-  {/each}
-</section>
+    <EstadoCarga
+      cargando={guardadas.cargando && !guardadas.datos}
+      fallo={guardadas.fallo}
+      reintentar={() => void guardadas.cargar(ipc.rutinas)}
+    />
+    {#each guardadas.datos ?? [] as r (r.id)}
+      <div class="fila">
+        <Boton type="button" class="enlace-rutina" onclick={() => editar(r)}>
+          <strong>{r.nombre}</strong>
+          <small class="tabular"
+            >{t.rutinas.resumen(
+              r.bloques.length,
+              r.analisis.minutosPorDia.filter((m) => m > 0).length
+            )}</small
+          >
+        </Boton>
+        <BotonEliminar eliminar={() => ipc.rutinaBorrar(r.id)} />
+      </div>
+    {:else}
+      <p class="ayuda">{t.rutinas.ningunaGuardada}</p>
+    {/each}
+  </section>
+{/if}
 
 <style>
-  /* Constructor y catálogo en la columna principal; el equilibrio acompaña fijo a
-     la derecha, sin dejar huecos bajo el constructor. */
-  .columna {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ns-espacio-4);
+  .constructor :global(.volver) {
+    align-self: flex-start;
+  }
+  .estudio {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.25fr) minmax(15rem, 0.9fr);
+    gap: var(--sc-espacio-4);
+    align-items: start;
+  }
+  .estudio > :global(.panel) {
+    margin-bottom: 0;
     min-width: 0;
   }
-  .columna :global(.panel) {
-    margin-bottom: 0;
-  }
-  .equilibrio {
-    position: sticky;
-    top: 0;
-  }
-  .rutinas {
-    display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 1fr);
-    align-items: start;
-    gap: var(--sc-espacio-5);
-    align-items: start;
+  .constructor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sc-espacio-3);
   }
   .lugar {
     display: flex;
     flex-direction: column;
     gap: var(--sc-espacio-2);
-    margin-bottom: var(--sc-espacio-4);
   }
   .rotulo {
     font-size: var(--sc-texto-sm);
   }
-  h3 {
-    display: flex;
-    justify-content: space-between;
-    margin: var(--sc-espacio-4) 0 var(--sc-espacio-2);
+  .dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.25rem;
   }
-  h3 small {
-    color: var(--m3c-on-surface-variant);
-    font-weight: 500;
+  .dias :global(.dia) {
+    position: relative;
+    min-height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--m3c-outline-variant);
+    border-radius: var(--sc-radio-md);
+    background: transparent;
+    font-size: var(--sc-texto-xs);
+    font-weight: 600;
+  }
+  /* El día elegido usa el acento: con el fondo tonal se confundía con la tarjeta. */
+  .dias :global(.dia.activo) {
+    border-color: var(--m3c-primary);
+    background: var(--m3c-primary);
+    color: var(--m3c-on-primary);
+  }
+  .dias :global(.dia.activo .cuenta) {
+    background: var(--m3c-on-primary);
+    color: var(--m3c-primary);
+  }
+  .cuenta {
+    position: absolute;
+    top: -0.35rem;
+    right: -0.2rem;
+    min-width: 1rem;
+    padding: 0 0.2rem;
+    border-radius: var(--sc-radio-pleno);
+    background: var(--m3c-primary);
+    color: var(--m3c-on-primary);
+    font-size: var(--sc-texto-xs);
+    line-height: 1rem;
   }
   .bloque {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto auto auto;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
     gap: var(--sc-espacio-2);
-    padding: var(--sc-espacio-2) 0;
+    padding: var(--sc-espacio-3);
+    border-radius: var(--sc-radio-md);
+    background: var(--m3c-surface-container);
+    overflow-wrap: anywhere;
   }
-  .bloque .nombre {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .bloque-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sc-espacio-2);
   }
-  .quitar {
-    width: 2.25rem;
-    min-height: 2.25rem;
+  .bloque-cabecera :global(button) {
+    min-height: 1.75rem;
+    width: 1.75rem;
     padding: 0;
     display: grid;
     place-items: center;
+    border: none;
     background: transparent;
   }
-  .equilibrio {
+  .parametros {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sc-espacio-1);
+  }
+  .equilibrio {
+    position: sticky;
+    top: 0;
+  }
+  .equilibrio h2 {
+    margin-top: 0;
+  }
+  .balanza {
+    margin-top: var(--sc-espacio-3);
+  }
+  .balanza-pista {
+    height: 0.5rem;
+    border-radius: var(--sc-radio-pleno);
+    background: var(--sc-info);
+    overflow: hidden;
+  }
+  .empuje {
+    display: block;
+    height: 100%;
+    background: var(--sc-ok);
+  }
+  .balanza-leyenda {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--sc-espacio-1);
+    font-size: var(--sc-texto-xs);
+    color: var(--m3c-on-surface-variant);
   }
   .aviso {
     display: flex;
     gap: var(--sc-espacio-2);
     align-items: flex-start;
-    align-self: stretch;
     margin: var(--sc-espacio-2) 0 0;
     padding: var(--sc-espacio-3);
     border-radius: var(--sc-radio-md);
-    background: color-mix(in srgb, var(--sc-advertencia, var(--m3c-tertiary)) 14%, transparent);
+    background: color-mix(in srgb, var(--sc-aviso) 14%, transparent);
     font-size: var(--sc-texto-sm);
   }
   .aviso :global(svg) {
@@ -403,31 +522,27 @@
     justify-content: space-between;
     gap: var(--sc-espacio-3);
     flex-wrap: wrap;
-    margin-bottom: var(--sc-espacio-3);
   }
   .cabecera-panel h2 {
     margin: 0;
   }
-  .buscar {
-    flex-direction: row;
+  .cabecera-panel :global(.chip) {
+    display: inline-flex;
     align-items: center;
-    gap: var(--sc-espacio-2);
-    min-height: 2.5rem;
-    padding: 0 var(--sc-espacio-3);
-    border-radius: var(--nb-radio-busqueda);
-    background: var(--m3c-surface-container-high);
-  }
-  .buscar input {
-    border: 0;
-    background: transparent;
-    padding: 0;
+    gap: var(--sc-espacio-1);
+    min-height: 2rem;
+    border: none;
+    border-radius: var(--sc-radio-pleno);
+    background: var(--m3c-secondary-container);
+    color: var(--m3c-on-secondary-container);
   }
   .ejercicios {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
     gap: var(--sc-espacio-2);
+    margin-bottom: var(--sc-espacio-2);
   }
-  .ejercicio {
+  .ejercicios :global(.ejercicio) {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -438,7 +553,7 @@
     background: var(--m3c-surface-container);
     text-align: left;
   }
-  .ejercicio small {
+  .ejercicios small {
     color: var(--m3c-on-surface-variant);
     font-weight: 400;
   }
@@ -447,20 +562,29 @@
     right: var(--sc-espacio-3);
     top: 50%;
     translate: 0 -50%;
-    color: var(--m3c-primary);
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--sc-radio-pleno);
+    background: var(--m3c-primary-container);
+    color: var(--m3c-on-primary-container);
   }
-  .enlace-rutina {
+  .fila :global(.enlace-rutina) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     background: transparent;
     text-align: left;
   }
-  .enlace-rutina small {
+  .fila small {
     color: var(--m3c-on-surface-variant);
     font-weight: 400;
   }
-  :global(.carcasa:not([data-ancho='amplio'])) .rutinas {
+  :global(.carcasa:not([data-ancho='amplio'])) .estudio {
     grid-template-columns: 1fr;
+  }
+  :global(.carcasa:not([data-ancho='amplio'])) .equilibrio {
+    position: static;
   }
 </style>

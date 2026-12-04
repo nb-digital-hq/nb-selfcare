@@ -5,6 +5,8 @@
   viaja con la sincronización).
 -->
 <script lang="ts">
+  import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
+  import Boton from '#lib/ui/Boton.svelte';
   import * as ipc from '#lib/core/ipc/escritorio.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
@@ -18,11 +20,14 @@
   const acciones = new Acciones();
   const protocolo = new Recurso<ipc.Protocolo>();
   let borrador = $state<ipc.Protocolo | null>(null);
+  async function cargar() {
+    await protocolo.cargar(ipc.protocolo);
+    if (protocolo.datos && !protocolo.fallo) borrador = structuredClone(protocolo.datos);
+  }
   $effect(() => {
     void cambios.version;
-    void protocolo.cargar(ipc.protocolo).then(() => {
-      if (protocolo.datos) borrador = structuredClone(protocolo.datos);
-    });
+    void cargar();
+    return () => protocolo.cancelar();
   });
   const actual = $derived(FASES.findLastIndex((h) => horas >= h));
   const dias = $derived(
@@ -62,7 +67,12 @@
   {#if horas >= 18}<p class="ayuda">{t.ayuno.romperLargo}</p>{/if}
 </section>
 
-{#if borrador}
+<EstadoCarga
+  cargando={protocolo.cargando}
+  fallo={protocolo.fallo}
+  reintentar={() => void cargar()}
+/>
+{#if borrador && !protocolo.fallo}
   {@const p = borrador}
   <section class="panel">
     <h2>{t.ayuno.protocolo}</h2>
@@ -71,13 +81,12 @@
       <span class="rotulo">{t.ayuno.diasAyuno}</span>
       <div class="dias">
         {#each dias as { d, etiqueta } (d)}
-          <button
+          <Boton
             type="button"
-            class:activo={p.diasAyuno.includes(d)}
+            class={p.diasAyuno.includes(d) ? 'activo' : ''}
             aria-pressed={p.diasAyuno.includes(d)}
             disabled={acciones.ocupado}
-            onclick={() => guardar({ ...p, diasAyuno: alternar(p.diasAyuno, d) })}
-            >{etiqueta}</button
+            onclick={() => guardar({ ...p, diasAyuno: alternar(p.diasAyuno, d) })}>{etiqueta}</Boton
           >
         {/each}
       </div>
@@ -95,13 +104,13 @@
       <span class="rotulo">{t.ayuno.diasEntreno}</span>
       <div class="dias">
         {#each dias as { d, etiqueta } (d)}
-          <button
+          <Boton
             type="button"
-            class:activo={p.diasEntreno.includes(d)}
+            class={p.diasEntreno.includes(d) ? 'activo' : ''}
             aria-pressed={p.diasEntreno.includes(d)}
             disabled={acciones.ocupado}
             onclick={() => guardar({ ...p, diasEntreno: alternar(p.diasEntreno, d) })}
-            >{etiqueta}</button
+            >{etiqueta}</Boton
           >
         {/each}
       </div>
@@ -169,11 +178,11 @@
     flex-wrap: wrap;
     gap: var(--sc-espacio-1);
   }
-  .dias button {
+  .dias :global(button) {
     min-width: 3rem;
     background: var(--m3c-surface-container-high);
   }
-  .dias button.activo {
+  .dias :global(button.activo) {
     background: var(--m3c-secondary-container);
     color: var(--m3c-on-secondary-container);
   }

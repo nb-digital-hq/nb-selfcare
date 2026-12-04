@@ -6,7 +6,8 @@
     etiqueta,
     unidad = '',
     texto,
-    animar = true
+    animar = true,
+    tono = 'primario'
   }: {
     valor: number;
     maximo?: number;
@@ -14,19 +15,22 @@
     unidad?: string;
     texto?: string;
     animar?: boolean;
+    tono?: 'primario' | 'ok' | 'aviso' | 'alerta' | 'info' | 'ayuno';
   } = $props();
+  const contenido = $derived(texto ?? numero(valor));
   const proporcion = $derived(Math.min(1, Math.max(0, valor / Math.max(1, maximo))));
 </script>
 
 <div
   class="anillo"
+  data-tono={tono}
   class:sinAnimacion={!animar}
   role="progressbar"
   aria-label={etiqueta}
   aria-valuemin="0"
   aria-valuemax={Math.max(1, maximo)}
   aria-valuenow={Math.min(Math.max(1, maximo), Math.max(0, valor))}
-  aria-valuetext={`${texto ?? numero(valor)} ${unidad}`}
+  aria-valuetext={`${contenido} ${unidad}`}
 >
   <svg viewBox="0 0 120 120" aria-hidden="true"
     ><circle class="pista" cx="60" cy="60" r="51" /><circle
@@ -39,8 +43,10 @@
       stroke-dashoffset={100 - proporcion * 100}
     /></svg
   >
-  <div>
-    <strong>{texto ?? numero(valor)}</strong>{#if unidad}<span>{unidad}</span>{/if}
+  <!-- Un valor de cinco o más caracteres («1,209», «14:30:01») reduce la cifra para no
+       salirse del anillo; el tamaño sigue la escala, así que el ajuste de letra sigue valiendo. -->
+  <div class:largo={contenido.length >= 5}>
+    <strong>{contenido}</strong>{#if unidad}<span>{unidad}</span>{/if}
   </div>
 </div>
 
@@ -51,6 +57,21 @@
     aspect-ratio: 1;
     flex-shrink: 0;
     color: var(--m3c-primary);
+  }
+  .anillo[data-tono='ok'] {
+    color: var(--sc-ok);
+  }
+  .anillo[data-tono='aviso'] {
+    color: var(--sc-aviso);
+  }
+  .anillo[data-tono='alerta'] {
+    color: var(--sc-alerta);
+  }
+  .anillo[data-tono='info'] {
+    color: var(--sc-info);
+  }
+  .anillo[data-tono='ayuno'] {
+    color: var(--sc-ayuno);
   }
   svg {
     display: block;
@@ -85,6 +106,9 @@
     font-weight: 650;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
+  }
+  .largo strong {
+    font-size: calc(var(--anillo-texto, var(--sc-texto-2xl)) * 0.78);
   }
   span {
     font-size: var(--sc-texto-xs);

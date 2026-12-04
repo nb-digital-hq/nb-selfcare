@@ -6,6 +6,7 @@ export interface Destino {
   readonly ruta: string;
   readonly etiqueta: string;
   readonly icono: NombreDeIcono;
+  readonly rutasHijas?: readonly string[];
 }
 
 export interface Seccion {
@@ -18,7 +19,8 @@ function destino(
   id: string,
   ruta: string,
   clave: keyof typeof textos.nav,
-  icono: NombreDeIcono
+  icono: NombreDeIcono,
+  rutasHijas?: readonly string[]
 ): Destino {
   return {
     id,
@@ -26,14 +28,14 @@ function destino(
     get etiqueta() {
       return String(textos.nav[clave]);
     },
-    icono
+    icono,
+    rutasHijas
   };
 }
 
 /**
- * La barra lateral en tres grupos (ADR-007): lo de cada día, lo que se planifica
- * con calma en pantalla grande y lo que ayuda a entender. Perfil y Ajustes van
- * al pie, fuera de los grupos.
+ * Los cinco espacios de trabajo principales agrupados en dos bloques, con
+ * Perfil y Ajustes anclados al pie (nivel escritorio NB Sound / NB Books).
  */
 export const SECCIONES: readonly Seccion[] = [
   {
@@ -43,21 +45,9 @@ export const SECCIONES: readonly Seccion[] = [
     },
     destinos: [
       destino('hoy', '/', 'hoy', 'inicio'),
-      destino('comida', '/comida', 'comida', 'comida'),
-      destino('cuerpo', '/cuerpo', 'cuerpo', 'cuerpo'),
-      destino('cuidado', '/cuidado', 'cuidado', 'cuidado'),
-      destino('ayuno', '/ayuno', 'ayuno', 'reloj')
-    ]
-  },
-  {
-    id: 'planifica',
-    get etiqueta() {
-      return textos.nav.planifica;
-    },
-    destinos: [
-      destino('cocina', '/cocina', 'cocina', 'cocina'),
-      destino('semana', '/semana', 'semana', 'plan'),
-      destino('rutinas', '/rutinas', 'rutinas', 'pesa')
+      destino('comida', '/comida', 'nutricion', 'comida', ['/cocina', '/semana']),
+      destino('cuerpo', '/cuerpo', 'cuerpo', 'cuerpo', ['/rutinas', '/ayuno']),
+      destino('cuidado', '/cuidado', 'salud', 'cuidado', ['/carpeta'])
     ]
   },
   {
@@ -65,22 +55,21 @@ export const SECCIONES: readonly Seccion[] = [
     get etiqueta() {
       return textos.nav.entiende;
     },
-    destinos: [
-      destino('causas', '/causas', 'causas', 'bombilla'),
-      destino('carpeta', '/carpeta', 'carpeta', 'carpetaMedica'),
-      destino('aprender', '/aprender', 'aprender', 'aprender')
-    ]
+    destinos: [destino('causas', '/causas', 'analisis', 'tablero', ['/aprender'])]
   }
 ];
 
-export const PERFIL: Destino = destino('perfil', '/perfil', 'perfil', 'cuenta');
+export const PERFIL: Destino = destino('perfil', '/perfil', 'perfil', 'cuenta', ['/importar']);
 export const AJUSTES: Destino = destino('ajustes', '/ajustes', 'ajustes', 'ajustes');
 
-/**
- * Destinos sin entrada en la barra lateral, para que quepa sin desplazarse: el
- * importador se abre desde Causa y efecto y desde Ajustes → Copias.
- */
+/** Rutas internas o heredadas válidas fuera de la barra lateral principal. */
 export const SECUNDARIOS: readonly Destino[] = [
+  destino('cocina', '/cocina', 'cocina', 'cocina'),
+  destino('semana', '/semana', 'semana', 'plan'),
+  destino('rutinas', '/rutinas', 'rutinas', 'pesa'),
+  destino('ayuno', '/ayuno', 'ayuno', 'reloj'),
+  destino('carpeta', '/carpeta', 'carpeta', 'carpetaMedica'),
+  destino('aprender', '/aprender', 'aprender', 'aprender'),
   destino('importar', '/importar', 'importar', 'importar')
 ];
 
@@ -94,7 +83,8 @@ export const DESTINOS: readonly Destino[] = [
 
 export function estaActivo(destino: Destino, ruta: string): boolean {
   if (destino.ruta === '/') return ruta === '/' || ruta === '';
-  return ruta === destino.ruta || ruta.startsWith(`${destino.ruta}/`);
+  if (ruta === destino.ruta || ruta.startsWith(`${destino.ruta}/`)) return true;
+  return (destino.rutasHijas ?? []).some((hija) => ruta === hija || ruta.startsWith(`${hija}/`));
 }
 
 /** Solo se restaura una ruta propia conocida; nunca URLs ni rutas arbitrarias. */

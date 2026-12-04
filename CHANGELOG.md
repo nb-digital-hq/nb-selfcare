@@ -9,30 +9,26 @@ First release of NB SelfCare.
 
 ### Added
 
-- Twelve views grouped in the sidebar as Your day (Today, Food, Body, Care, Fasting), Plan (Kitchen, Week and
-  groceries, Workouts) and Understand (Why do I feel this way?, Health folder, Learn), plus Profile and Settings.
-  The top bar carries food search, the Devices drawer and quick meal logging from any view.
-- Today: readiness of the day, energy ring and goals, what was logged today on both devices, the week at a glance
-  with the last 30 days, journal, rest and caffeine.
-- Food: offline catalog, nutrients and minerals, a deterministic parser in Spanish, English and Portuguese,
-  combinations, recipes by servings, water and barcodes with Open Food Facts under consent.
-- Body: weight, trend, tape measure, false-gain detector, intermediate goals and activity blocks.
-- Care: treatments and doses without rewards, habits, guided active breaks, 20-20-20 eye rest, breathing and pelvic
-  floor sessions with a countdown ring and desktop reminders, vital signs, digestion, check-ups, and counters to
-  quit habits.
-- Fasting with protocols, phases, safety checks, timer and history.
-- Kitchen: recipes with per-serving figures and protein bar, filters by time of day, time, protein, difficulty and
-  budget, and "What's in the fridge", which tells you what you can cook today and what is missing.
-- Week and groceries: a weekly meal plan that fills the gaps and a shopping list that adds up repeated ingredients
-  and subtracts what you already have.
-- Workouts: a weekly routine builder for home or gym with a body balance map that warns about neglected areas.
-- Why do I feel this way?: plain-language patterns from your own records, a caffeine curve against bedtime, a
-  "what if I change this?" estimator and a printable life summary.
-- Health folder: lab results with their history and orientative ranges, questions for the next appointment and a
-  printable consultation sheet.
-- Learn: posture keys and starter exercises by body area, and the basics of what you eat.
-- Profile: photo and editable name, your week against the previous one, trends of up to 180 days, correctable
-  history from any source, adaptive goals, health settings, manual macros, optional cycle and weekly plan.
+- Five core workspaces grouped cleanly in the sidebar as Your day (Today, Nutrition, Body, Health) and Understand
+  (Insights), plus Profile and Settings at the foot. Contextual search adapts to food, recipes or exercises from the
+  top bar, alongside the Devices drawer and quick meal logging from any view.
+- Today: 2-column command board with semantic daily readiness ring and inline factor breakdown, energy ring with macro
+  bars, quick actions (including quick weigh-in, journal and rest), live timeline of today's records and header
+  fasting pill.
+- Nutrition: tabs for Diary, Nutrition (nutrients, suggested menu and remaining gaps), Kitchen (recipes by servings,
+  filters and "What you have at home" side panel) and Plan & groceries (weekly 7-column planner with automatic gap
+  filling and inline priced grocery list).
+- Body: tabs for Weight & measurements (interactive chart against goal and trend, tape measure, false-gain detector and
+  activity blocks), Routines (weekly Studio with side-by-side blocks, inline exercise catalog and interactive
+  push/pull anatomical map) and Fasting (protocols, phases, safety checks, live timer and history).
+- Health: tabs for Daily care (treatments and doses without rewards, habits, guided breaks, 20-20-20 eye rest,
+  breathing, pelvic floor sessions, vital signs, digestion Bristol scale and quit counters) and Health folder (lab
+  results with orientative range bars, questions and consultation sheet PDF).
+- Insights: tabs for Patterns & simulators (plain-language findings, sleep-vs-caffeine patterns, caffeine decay curve
+  and what-if estimator + life summary PDF), Trends & history (week-over-week comparison, 180-day charts, full filterable
+  history and journal) and Body & food guide (anatomical posture map + starter exercises + nutrition basics).
+- Profile: identity banner with custom photo, editable targets, health settings, manual macros, optional cycle, weekly
+  reference plan and History importer (XML/CSV/JSON with preview and deduplication).
 - Live sync with NB SelfCare Mobile over the local network: pairing by QR code or text, TLS with a pinned
   certificate, revocable credentials in the keyring, stable identities, changes captured in the same transaction and
   desktop review of simultaneous changes. Both devices share the same data schema. Settings > Permissions checks

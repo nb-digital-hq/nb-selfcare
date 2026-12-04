@@ -9,6 +9,7 @@
   iconos, con la etiqueta como nombre accesible y en el `title`.
 -->
 <script lang="ts">
+  import Boton from './Boton.svelte';
   import { page } from '$app/state';
   import { aparienciaActual } from '#lib/core/apariencia.svelte.ts';
   import { AJUSTES, estaActivo, PERFIL, SECCIONES, type Destino } from '#lib/core/navegacion.ts';
@@ -61,7 +62,7 @@
     </ul>
     <div class="pie-colapso">
       {#if !estrecha}
-        <button
+        <Boton
           type="button"
           class="boton-colapso"
           onclick={() => aparienciaActual.alternarBarraLateral()}
@@ -74,9 +75,9 @@
           <span class="etiqueta">
             {esCompacta ? textos.nav.expandirLateral : textos.nav.colapsarLateral}
           </span>
-        </button>
+        </Boton>
       {/if}
-      <button
+      <Boton
         type="button"
         class="boton-colapso boton-pantalla"
         onclick={() => void pantalla.alternar()}
@@ -92,22 +93,16 @@
             tamano={20}
           />
         </span>
-      </button>
+      </Boton>
     </div>
   </div>
 </nav>
 
 <style>
-  /* Trece destinos caben sin desplazar en una ventana de 820 px: cada fila mide
-     2.5rem en lugar de los 2.75rem de NB Sound (que solo tiene ocho). */
-  .lateral .destino {
-    min-height: 2.375rem;
-  }
+  /* Los cinco espacios principales + pie caben cómodamente con la altura nativa de 2.75rem. */
   .lateral .rotulo {
     margin-bottom: var(--ns-espacio-1);
   }
-  /* Con trece destinos (más que NB Sound) solo se desplazan los grupos: la marca y
-     el pie quedan fijos y no aparece barra de desplazamiento en la carcasa. */
   .grupos {
     display: flex;
     flex: 1 1 auto;
@@ -234,7 +229,7 @@
     border-top: 1px solid var(--m3c-outline-variant);
   }
 
-  .boton-colapso {
+  .lateral :global(.boton-colapso) {
     display: flex;
     flex: 1;
     min-width: 0;
@@ -254,14 +249,14 @@
       color var(--ns-duracion-corta) var(--ns-curva);
   }
 
-  .boton-pantalla {
+  .lateral :global(.boton-pantalla) {
     flex: 0 0 auto;
     justify-content: center;
     width: 2.75rem;
     padding: 0;
   }
 
-  .boton-colapso:hover {
+  .lateral :global(.boton-colapso):hover {
     background: var(--m3c-surface-container-high);
     color: var(--m3c-on-surface);
   }
@@ -288,7 +283,7 @@
     }
 
     .destino,
-    .boton-colapso {
+    :global(.boton-colapso) {
       position: relative;
       justify-content: center;
       width: 2.75rem;

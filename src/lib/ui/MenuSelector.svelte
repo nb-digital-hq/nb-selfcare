@@ -4,6 +4,7 @@
   Reemplaza el elemento nativo <select> con un botón interactivo y un menú flotante accesible.
 -->
 <script lang="ts" generics="T extends string | number">
+  import { colocarMenu } from './posicion-menu';
   import { tick } from 'svelte';
   import Icon from '#lib/ui/Icon.svelte';
   import type { NombreDeIcono } from '#lib/ui/iconos.ts';
@@ -56,38 +57,59 @@
 
   const opcionSeleccionada = $derived(opciones.find((o) => o.valor === valor) ?? opciones[0]);
 
-  /**
-   * El menú va en la capa superior (popover) y se coloca midiendo la ventana: si
-   * no cabe debajo y hay más sitio arriba, se voltea; si se sale por la derecha,
-   * se alinea al borde; y su altura se acota con desplazamiento interno.
-   */
+  function colocar() {
+    const menu = popoverRef?.querySelector<HTMLElement>('.menu-opciones');
+    if (!menu || !botonRef || !popoverRef) return;
+    colocarMenu(botonRef.getBoundingClientRect(), menu, popoverRef, window);
+  }
+
+  $effect(() => {
+    if (!abierto) return;
+    colocar();
+    window.addEventListener('resize', colocar);
+    window.addEventListener('scroll', colocar, true);
+    return () => {
+      window.removeEventListener('resize', colocar);
+      window.removeEventListener('scroll', colocar, true);
+    };
+  });
+
   async function alternar() {
     if (deshabilitado || !popoverRef || !botonRef) return;
     if (abierto) {
       popoverRef.hidePopover();
       return;
     }
-    const margen = 8;
-    const r = botonRef.getBoundingClientRect();
-    popoverRef.style.left = `${Math.max(margen, r.left)}px`;
-    popoverRef.style.top = `${r.bottom + 4}px`;
-    popoverRef.showPopover();
+    abierto = true;
     await tick();
-    const menu = popoverRef.querySelector<HTMLElement>('.menu-opciones');
-    if (!menu) return;
-    const anchoMenu = menu.offsetWidth || 180;
-    const altoMenu = menu.offsetHeight || 220;
-    const abajo = window.innerHeight - r.bottom - margen;
-    const arriba = r.top - margen;
-    if (altoMenu > abajo && arriba > abajo) {
-      popoverRef.style.top = `${Math.max(margen, r.top - Math.min(altoMenu, arriba) - 4)}px`;
-      menu.style.maxHeight = `${Math.max(120, arriba - 4)}px`;
-    } else {
-      menu.style.maxHeight = `${Math.max(120, Math.min(320, abajo - 4))}px`;
+    if (!abierto || !popoverRef?.isConnected) return;
+    popoverRef.showPopover();
+    colocar();
+    const opcion =
+      popoverRef.querySelector<HTMLButtonElement>('.opcion.activa, .opcion:only-child') ??
+      popoverRef.querySelector<HTMLButtonElement>('.opcion');
+    opcion?.focus();
+  }
+
+  function navegar(e: KeyboardEvent) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      popoverRef?.hidePopover();
+      botonRef?.focus();
+      return;
     }
-    if (r.left + anchoMenu > window.innerWidth - margen) {
-      popoverRef.style.left = `${Math.max(margen, Math.min(r.right - anchoMenu, window.innerWidth - anchoMenu - margen))}px`;
-    }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const botones = Array.from(popoverRef?.querySelectorAll<HTMLButtonElement>('.opcion') ?? []);
+    const indice = botones.findIndex((boton) => boton === document.activeElement);
+    const destino =
+      e.key === 'Home'
+        ? 0
+        : e.key === 'End'
+          ? botones.length - 1
+          : Math.max(0, Math.min(botones.length - 1, indice + (e.key === 'ArrowDown' ? 1 : -1)));
+    e.preventDefault();
+    botones[destino]?.focus();
   }
 
   function seleccionar(op: Opcion) {
@@ -101,12 +123,7 @@
   function alPulsarTecla(e: KeyboardEvent) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      const idx = opciones.findIndex((o) => o.valor === valor);
-      const siguiente =
-        e.key === 'ArrowDown' ? Math.min(opciones.length - 1, idx + 1) : Math.max(0, idx - 1);
-      if (opciones[siguiente]) {
-        seleccionar(opciones[siguiente]);
-      }
+      void alternar();
     }
   }
 </script>
@@ -140,7 +157,13 @@
     ontoggle={(e) => (abierto = e.newState === 'open')}
   >
     {#if abierto}
-      <div class="menu-opciones" role="listbox" tabindex="-1">
+      <div
+        class="menu-opciones"
+        role="listbox"
+        tabindex="-1"
+        aria-label={ariaLabel ?? rotulo ?? prefijo}
+        onkeydown={navegar}
+      >
         {#each opciones as op (op.valor)}
           {@const esActivo = op.valor === valor}
           <button
@@ -262,7 +285,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--sc-espacio-1);
-    min-width: 11rem;
+    min-width: min(11rem, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
     max-height: 20rem;
     overflow-x: hidden;
     overflow-y: auto;
@@ -323,7 +347,8 @@
 
   .etiqueta-opcion {
     flex: 1;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .marca-check {

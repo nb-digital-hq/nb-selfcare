@@ -35,19 +35,12 @@ anywhere unless you switch on a specific service. It is part of the NB Digital s
 
 | Area | What you get |
 |---|---|
-| **Today** | Readiness, energy and goals, what was logged today on either device, the week at a glance and quick entry with Ctrl + K |
-| **Food** | Offline catalogue, nutrients, suggested daily menu, weekly calorie bank, vitamins and processing level, meals typed in plain words, combinations, recipes by servings and barcode lookup with consent |
-| **Body** | Weight, trend, the 13 body composition readings of a smart scale, tape measurements and activity blocks |
-| **Care** | Treatments and doses (never rewarded), habits, guided breaks and 20-20-20 eye rest, vital signs, symptoms, check-ups and quit counters |
-| **Fasting** | Protocols, safety checks, timer, phases, gentle guide to break the fast, weekly plan and history |
-| **Kitchen** | Recipe catalogue with numbers per serving, "what's in the fridge" ranking and a large step-by-step cooking mode with parallel timers |
-| **Week and groceries** | Weekly meal plan and an automatic shopping list with estimated cost, ready to take to the phone |
-| **Workouts** | Weekly routines from a public-domain catalogue of more than 800 exercises, with a body map that flags imbalances |
-| **Understand** | Plain-language cause and effect from your own records, caffeine curve, a simple simulator and a life summary PDF |
-| **Health folder** | Lab results with guide ranges, questions for your appointment and a one-page PDF for the doctor |
-| **Learn** | Posture tips by body area and no-hype food facts |
-| **Import** | Standard health XML exports, activity CSV and generic JSON, with preview and no duplicates |
-| **Profile** | Your week against the previous one, trends up to 180 days, descriptive patterns, a correctable history, goals, cycle tracking and a printable summary |
+| **Today** | Daily readiness ring with inline sleep/pulse/activity factors, energy ring with macro bars, quick actions, live timeline and Ctrl + K quick entry |
+| **Nutrition** | Four integrated tabs: daily food diary, offline nutrients & minerals (with natural-language parser and consent-based barcode lookup), Kitchen recipe catalogue (step-by-step cooking mode with timers + "What you have at home") and Plan & groceries (7-column planner + priced shopping list) |
+| **Body** | Weight, interactive goal-vs-trend chart, smart-scale composition readings, tape measurements, activity blocks, weekly workout Studio with push/pull anatomical map, and fasting timer/phases |
+| **Health** | Daily care (treatments and doses never rewarded, habits, guided breaks, 20-20-20 eye rest, vital signs, digestion Bristol scale and quit counters) and Health folder (lab results with orientative bars, questions and consultation sheet PDF) |
+| **Insights** | Patterns & simulators (plain-language findings, caffeine curve, "what if" estimator and life summary PDF), Trends & history (week-over-week comparison, 180-day trends, history and journal), and Body & food guide |
+| **Profile** | Identity banner with custom photo, editable targets, health settings, manual macros, optional cycle, weekly reference plan and History importer (XML/CSV/JSON with preview and no duplicates) |
 | **Devices** | Live sync with NB SelfCare Mobile over your local network: QR pairing, pinned certificate, review of simultaneous edits and a firewall check in Settings > Permissions |
 | **Interface** | Spanish, English and Portuguese, switched instantly; the 100 suite themes including Paper Mode, three interface styles, five typefaces and interface scaling |
 

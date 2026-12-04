@@ -44,6 +44,10 @@ niega a continuar sobre datos que no sean de QA.
 | `materiales.mjs` | Capturas y vídeo de la documentación |
 | `paquete-linux.sh` | El `.tar.gz` instalado en Ubuntu 22.04: arranque, copias, restauración e inicio con el sistema |
 
+Los recorridos que usan diálogos nativos funcionan sobre X11 con `xdotool`. Se pasa el PID de la aplicación
+aislada en `NB_QA_PID` y, si difiere del predeterminado, el puerto del inspector en `NB_QA_INSPECTOR_PORT`. Las
+capturas y mediciones se guardan en `test-results/`, que no se versiona.
+
 El aislamiento de datos no aísla la configuración de inicio con el sistema: esas pruebas se ejecutan dentro del
 contenedor de `paquete-linux.sh`, nunca sobre la sesión normal.
 

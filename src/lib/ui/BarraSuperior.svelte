@@ -5,18 +5,49 @@
   en NB Sound) y una única acción primaria «+ Registrar comida» (cajón de registro).
 -->
 <script lang="ts">
+  import Boton from './Boton.svelte';
   import { goto } from '$app/navigation';
-  import { buscarAlimentos } from '#lib/core/busqueda.svelte.ts';
+  import { page } from '$app/state';
+  import {
+    buscarAlimentos,
+    busquedaGlobal,
+    escribirAlimentos,
+    fijarBusquedaContextual
+  } from '#lib/core/busqueda.svelte.ts';
+  import { alcanceDeBusqueda } from '#lib/core/subvista.ts';
+  import { estadoVistas } from '#lib/core/estadoVistas.svelte.ts';
   import { textos } from '#lib/i18n/index.ts';
   import Icon from './Icon.svelte';
   import { cajones } from '#lib/core/cajones.svelte.ts';
 
   let { onregistrar, registrando = false }: { onregistrar: () => void; registrando?: boolean } =
     $props();
-  let consulta = $state('');
   let ancho = $state(0);
   /** Los botones llevan su nombre solo si la búsqueda sigue teniendo sitio. */
   const conNombres = $derived(ancho === 0 || ancho >= 816);
+  const contexto = $derived(
+    alcanceDeBusqueda(page.url.pathname, page.url.searchParams.get('vista'), estadoVistas.pestanas)
+  );
+  // Un solo campo para todo el espacio: en Nutrición el catálogo lee esta misma
+  // consulta en vivo, así que ninguna vista necesita un segundo buscador.
+  const valorCampo = $derived(
+    contexto === 'recetas'
+      ? busquedaGlobal.recetas
+      : contexto === 'ejercicios'
+        ? busquedaGlobal.ejercicios
+        : busquedaGlobal.consulta
+  );
+  const etiquetaPlaceholder = $derived(
+    contexto === 'recetas'
+      ? textos.ui.buscarRecetas
+      : contexto === 'ejercicios'
+        ? textos.ui.buscarEjercicios
+        : textos.ui.buscarSuite
+  );
+  function alEscribir(valor: string) {
+    if (contexto === 'alimentos') escribirAlimentos(valor);
+    else fijarBusquedaContextual(contexto, valor);
+  }
 </script>
 
 <header class="superior" class:solo-iconos={!conNombres} bind:clientWidth={ancho}>
@@ -25,38 +56,40 @@
       class="caja"
       onsubmit={(e) => {
         e.preventDefault();
-        if (buscarAlimentos(consulta)) void goto('/comida');
+        if (contexto === 'alimentos' && buscarAlimentos(busquedaGlobal.consulta)) {
+          void goto('/comida?vista=catalogo');
+        }
       }}
     >
       <span class="icono-buscar"><Icon nombre="buscar" tamano={20} /></span>
       <input
         type="search"
-        bind:value={consulta}
+        value={valorCampo}
+        oninput={(e) => alEscribir(e.currentTarget.value)}
         maxlength="120"
         autocomplete="off"
         spellcheck="false"
-        placeholder={textos.ui.buscarSuite}
-        aria-label={textos.ui.buscarSuite}
+        placeholder={etiquetaPlaceholder}
+        aria-label={etiquetaPlaceholder}
       />
-      {#if consulta}
-        <button
+      {#if valorCampo}
+        <Boton
           type="button"
           class="boton-borrar"
           aria-label={textos.comun.cerrar}
           title={textos.comun.cerrar}
-          onclick={() => (consulta = '')}
+          onclick={() => alEscribir('')}
         >
           <Icon nombre="cerrar" tamano={16} />
-        </button>
+        </Boton>
       {/if}
     </form>
   </search>
 
   <div class="acciones">
-    <button
+    <Boton
       type="button"
       class="boton-dispositivos"
-      class:activo={cajones.dispositivos}
       aria-label={textos.ui.dispositivos}
       title={textos.ui.dispositivos}
       aria-expanded={cajones.dispositivos}
@@ -64,11 +97,11 @@
     >
       <Icon nombre="telefono" tamano={18} />
       <span class="texto-dispositivos">{textos.ui.dispositivos}</span>
-    </button>
-    <button
+    </Boton>
+    <Boton
       type="button"
+      variante="primario"
       class="boton-anadir"
-      class:activo={registrando}
       aria-label={textos.ui.registroRapido}
       title={textos.ui.registroRapido}
       aria-expanded={registrando}
@@ -76,7 +109,7 @@
     >
       <Icon nombre="mas" tamano={20} />
       <span class="texto-anadir">{textos.ui.registroRapido}</span>
-    </button>
+    </Boton>
   </div>
 </header>
 
@@ -166,13 +199,15 @@
     color: var(--m3c-on-surface-variant);
   }
 
-  .boton-borrar {
+  .superior :global(button.boton-borrar) {
     display: grid;
     place-items: center;
     width: 1.75rem;
+    min-height: 1.75rem;
     height: 1.75rem;
     padding: 0;
     border: none;
+    box-shadow: none;
     border-radius: var(--ns-radio-pleno);
     background: transparent;
     color: var(--m3c-on-surface-variant);
@@ -183,7 +218,7 @@
       color var(--ns-duracion-corta) var(--ns-curva);
   }
 
-  .boton-borrar:hover {
+  .superior :global(.boton-borrar):hover {
     background: var(--m3c-surface-container-highest);
     color: var(--m3c-on-surface);
   }
@@ -196,7 +231,7 @@
     gap: var(--ns-espacio-2);
   }
 
-  .boton-dispositivos {
+  .superior :global(.boton-dispositivos) {
     display: inline-flex;
     align-items: center;
     gap: var(--ns-espacio-2);
@@ -217,12 +252,11 @@
       color var(--ns-duracion-corta) var(--ns-curva);
   }
 
-  .boton-dispositivos:hover {
+  .superior :global(.boton-dispositivos):hover {
     background: var(--m3c-surface-container-high);
   }
 
-  .boton-dispositivos.activo,
-  .boton-dispositivos[aria-expanded='true'] {
+  .superior :global(.boton-dispositivos[aria-expanded='true']) {
     background: var(--m3c-secondary-container);
     color: var(--m3c-on-secondary-container);
     border-color: var(--m3c-primary);
@@ -232,13 +266,13 @@
     display: none;
   }
 
-  .solo-iconos :is(.boton-dispositivos, .boton-anadir) {
+  .superior.solo-iconos :global(:is(.boton-dispositivos, .boton-anadir)) {
     width: 2.75rem;
     padding: 0;
     justify-content: center;
   }
 
-  .boton-anadir {
+  .superior :global(.boton-anadir) {
     display: inline-flex;
     align-items: center;
     gap: var(--ns-espacio-2);
@@ -258,12 +292,11 @@
       color var(--ns-duracion-corta) var(--ns-curva);
   }
 
-  .boton-anadir:hover {
+  .superior :global(.boton-anadir):hover {
     background: var(--m3c-primary-dim, var(--m3c-primary));
   }
 
-  .boton-anadir.activo,
-  .boton-anadir[aria-expanded='true'] {
+  .superior :global(.boton-anadir[aria-expanded='true']) {
     background: var(--m3c-primary-container);
     color: var(--m3c-on-primary-container);
   }

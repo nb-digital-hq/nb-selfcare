@@ -9,7 +9,7 @@ try {
  const resultado=await i.evaluar(`(async()=>{
   const pausa=ms=>new Promise(r=>setTimeout(r,ms));
   const cuadros=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  const rutas=['/comida','/cuerpo','/cuidado','/ayuno','/cocina','/perfil','/ajustes','/'];
+  const rutas=['/comida','/cuerpo','/cuidado','/causas','/perfil','/ajustes','/'];
   const navegacion=[];
   for(let vuelta=0;vuelta<3;vuelta++)for(const ruta of rutas){
    const inicio=performance.now();document.querySelector('nav a[href="'+ruta+'"]').click();
@@ -28,9 +28,9 @@ try {
   }
   return {navegacion,busqueda};
  })()`);
- assert.equal(resultado.navegacion.length,24);
+ assert.equal(resultado.navegacion.length,21);
  const percentil=(valores,p)=>{const ordenados=[...valores].sort((a,b)=>a-b);return Number(ordenados[Math.ceil(p*ordenados.length)-1].toFixed(1));};
- const resumen={entorno:'Linux, webview de desarrollo embebido, datos sintéticos pequeños, caché caliente',navegacion:{muestras:24,p50ms:percentil(resultado.navegacion.map(v=>v.ms),.5),p95ms:percentil(resultado.navegacion.map(v=>v.ms),.95)},busqueda:{muestras:30,p50ms:percentil(resultado.busqueda,.5),p95ms:percentil(resultado.busqueda,.95)}};
+ const resumen={entorno:'Linux, webview de desarrollo embebido, datos sintéticos pequeños, caché caliente',navegacion:{muestras:21,p50ms:percentil(resultado.navegacion.map(v=>v.ms),.5),p95ms:percentil(resultado.navegacion.map(v=>v.ms),.95)},busqueda:{muestras:30,p50ms:percentil(resultado.busqueda,.5),p95ms:percentil(resultado.busqueda,.95)}};
  mkdirSync('test-results/rendimiento',{recursive:true});
  writeFileSync('test-results/rendimiento/resultado.json',JSON.stringify({resumen,...resultado},null,2)+'\n');
  console.log(JSON.stringify(resumen,null,2));

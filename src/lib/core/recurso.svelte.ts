@@ -1,3 +1,4 @@
+import { untrack } from 'svelte';
 import { mensajeError } from '#lib/i18n/errores.ts';
 import { textos } from '#lib/i18n/index.ts';
 import { aScError } from './ipc/index';
@@ -10,7 +11,28 @@ export class Recurso<T> {
   actualizadoEn = $state(0);
   fallo = $state<string | null>(null);
   #pedido = 0;
-  async cargar(lectura: () => Promise<T>): Promise<void> {
+  #clave: string | number | undefined;
+  #pendiente: Promise<void> | undefined;
+
+  cargar(lectura: () => Promise<T>, clave?: string | number): Promise<void> {
+    if (
+      clave !== undefined &&
+      clave === this.#clave &&
+      this.#pendiente &&
+      untrack(() => this.cargando)
+    ) {
+      return this.#pendiente;
+    }
+    if (clave !== this.#clave) {
+      this.datos = null;
+      this.actualizadoEn = 0;
+    }
+    this.#clave = clave;
+    this.#pendiente = this.#leer(lectura);
+    return this.#pendiente;
+  }
+
+  async #leer(lectura: () => Promise<T>): Promise<void> {
     const pedido = ++this.#pedido;
     this.cargando = true;
     this.fallo = null;
@@ -26,8 +48,18 @@ export class Recurso<T> {
       if (pedido === this.#pedido) this.cargando = false;
     }
   }
+  reiniciar(): void {
+    this.cancelar();
+    this.#clave = undefined;
+    this.datos = null;
+    this.actualizadoEn = 0;
+    this.fallo = null;
+  }
+
   cancelar(): void {
     this.#pedido += 1;
+    this.#pendiente = undefined;
+    this.cargando = false;
   }
 }
 

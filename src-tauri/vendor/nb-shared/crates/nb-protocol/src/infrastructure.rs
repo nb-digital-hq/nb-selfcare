@@ -1,4 +1,4 @@
-//! Contratos H5 v1. Secretos redaccionados; administración solo por canal privado.
+//! Contratos v1 de recursos compartidos. Secretos redaccionados; administración solo por canal privado.
 use crate::attachment::PrivatePath;
 use serde::{Deserialize, Serialize};
 use zeroize::Zeroizing;
@@ -13,7 +13,7 @@ impl std::fmt::Debug for Secret {
 }
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
-/// Operaciones administrativas H5; las apps consumidoras no reciben este canal.
+/// Operaciones administrativas de recursos compartidos; las apps consumidoras no reciben este canal.
 pub enum Command {
     Status,
     ModelsImport {
@@ -87,7 +87,7 @@ impl std::fmt::Debug for Command {
 }
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
-/// Resultados H5; una frase solo se devuelve a la operación explícita de revelado.
+/// Resultados de recursos compartidos; una frase solo se devuelve a la operación explícita de revelado.
 pub enum Reply {
     State {
         models: ModelsStatus,
@@ -213,7 +213,7 @@ pub struct Queued {
 }
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
-/// Estado local de token y cola; H5 mantiene los conectores desconectados.
+/// Estado local de token y cola; la versión 1.0 no incluye conectores remotos.
 pub struct PortsStatus {
     pub remote_configured: bool,
     pub token_present: bool,

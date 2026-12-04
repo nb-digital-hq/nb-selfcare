@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Boton from '#lib/ui/Boton.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import { textos } from '#lib/i18n/index.ts';
   import { perfilBienvenida, type Bienvenida } from '#lib/core/ipc/index.ts';
@@ -114,7 +115,9 @@
         .hipoglucemiantes}</label
     >
     <p class="ayuda">{textos.comun.estimacion}</p>
-    <button class="primario" disabled={acciones.ocupado}>{textos.ui.crearPerfil}</button>
+    <Boton type="submit" variante="primario" disabled={acciones.ocupado}
+      >{textos.ui.crearPerfil}</Boton
+    >
   </form>
   <p class="ayuda vincular">{textos.ui.vincularAlEmpezar}</p>
   {#await import('./BloqueTelefono.svelte') then modulo}<modulo.default />{/await}

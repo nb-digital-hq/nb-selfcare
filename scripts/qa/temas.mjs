@@ -20,10 +20,10 @@ async function hasta(expresion) {
 }
 async function elegir(tema) {
   await hasta(
-    `document.querySelectorAll('button.muestra-tema').length===100&&!document.querySelector('button.muestra-tema:disabled')`
+    `document.querySelectorAll('.temas button.tema').length===100&&!document.querySelector('.temas button.tema:disabled')`
   );
   await i.evaluar(
-    `(()=>{const b=[...document.querySelectorAll('button.muestra-tema')].find(e=>e.querySelector('.nombre-tema').textContent.trim()===${JSON.stringify(tema.nombre)});if(!b)throw new Error('Tema ausente');b.click();})()`
+    `(()=>{const b=[...document.querySelectorAll('.temas button.tema')].find(e=>e.querySelector('.nombre-tema').textContent.trim()===${JSON.stringify(tema.nombre)});if(!b)throw new Error('Tema ausente');b.click();})()`
   );
   await hasta(
     `getComputedStyle(document.documentElement).getPropertyValue('--m3c-surface').trim()===${JSON.stringify(tema.colores.fondo)}`

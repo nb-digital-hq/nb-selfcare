@@ -83,7 +83,7 @@ emite `datos:cambio` sin contenido para invalidar las lecturas de las vistas. Es
 
 Las pruebas del puente verifican los nombres de argumentos, la serialización JSON del perfil y la normalización
 de errores. Las pruebas de Rust comprueban la lógica de dominio y la restauración de una copia móvil de prueba.
-La interfaz tiene los ocho destinos de autocuidado y pasa tipos, lint y sus pruebas. Los controles estáticos
+La interfaz tiene los cinco espacios de autocuidado con sus subvistas y pasa tipos, lint y sus pruebas. Los controles estáticos
 comprueban la conexión de los 83 comandos. El recorrido funcional en el runtime y los paquetes necesitan su
 propia evidencia; el producto no se declara publicado por tener esas comprobaciones correctas.
 

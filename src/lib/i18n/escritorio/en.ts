@@ -32,7 +32,7 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     tiempo: 'Time',
     hasta: (m: number) => `Up to ${m} min`,
     cualquiera: 'Any',
-    proteina: 'Protein per serving',
+    proteina: 'Protein',
     alMenos: (g: number) => `At least ${g} g`,
     dificultad: 'Difficulty',
     facil: 'Easy',
@@ -102,8 +102,8 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     casa: 'At home',
     gimnasio: 'At the gym',
     anadirAl: 'Add exercises to',
-    vacia: 'Your workout is empty.',
-    vaciaSub: 'Pick a day and tap exercises in the list below to add them.',
+    vacia: 'There are no exercises for this day.',
+    vaciaSub: 'Open the catalog to add exercises to the selected day.',
     minutos: (m: number) => `about ${m} min`,
     series: 'Sets',
     nSeries: (n: number) => (n === 1 ? '1 set' : `${n} sets`),
@@ -277,6 +277,7 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     sinRango: 'No range'
   },
   aprender: {
+    sinEjercicios: 'There are no recommended exercises for this area.',
     sub: 'The basics, no hype: how to move with good posture and what is true about what you eat.',
     cuerpo: 'Your body',
     comida: 'Your food',
@@ -594,9 +595,9 @@ export const enEscritorio: Forma<TextosEscritorio> = {
   },
   lenguajes: {
     // Los mismos nombres que NB Sound, NB Hub y NB Books.
-    material: { nombre: 'Material', texto: 'Pills, floating canvas and tonal surfaces.' },
-    cupertino: { nombre: 'Cupertino', texto: 'Floating sidebar and grouped cards.' },
-    fluent: { nombre: 'Fluent', texto: 'Seamless background, crisp lines and accent bar.' }
+    material: { nombre: 'NB Tonal', texto: 'Pills, floating canvas and tonal surfaces.' },
+    cupertino: { nombre: 'NB Floating', texto: 'Floating sidebar and grouped cards.' },
+    fluent: { nombre: 'NB Linear', texto: 'Seamless background, crisp lines and accent bar.' }
   },
   gruposTemas: {
     nb_selfcare: 'NB SelfCare',
@@ -663,5 +664,57 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     permitirSolicitudes: 'Accept requests again',
     sinHub: 'Without NB Hub, NB SelfCare works the same and offline.',
     fallo: 'The NB Hub permission could not be confirmed.'
+  },
+  espacios: {
+    diario: 'Log',
+    diaAnterior: 'Previous day',
+    diaSiguiente: 'Next day',
+    anadirA: (momento: string) => `Add to ${momento}`,
+    anadiendoA: (momento: string) => `Whatever you pick is logged to ${momento}.`,
+    volverAlDiario: 'Back to the log',
+    hidratacion: 'Hydration',
+    micronutrientes: 'Micronutrients',
+    masMl: (ml: number) => `+${ml} ml`,
+    verNutricion: 'See full nutrition',
+    resultadosDe: (consulta: string) => `Results for “${consulta}”`,
+    escribeArriba:
+      'Type in the top bar to search the catalogue. Below, your favourites and recent foods.',
+    otrasFormas: 'Other ways to log',
+    filtros: 'Filters',
+    limpiarFiltros: 'Clear filters',
+    ordenarPorCasa: 'Show first what I can make with what I have',
+    categoria: 'Category',
+    pasos: 'Steps',
+    producto: 'Item',
+    cantidad: 'Amount',
+    coste: 'Cost',
+    bloquesComposicion: { masa: 'Mass', grasa: 'Fat', metabolismo: 'Metabolism' },
+    cambio30: (kg: string) => `${kg} kg in 30 days`,
+    empezoHace: (minutos: number) =>
+      `Started ${Math.floor(minutos / 60)} h ${minutos % 60} min ago.`,
+    rutinaVaciaSub: 'Add exercises from the catalogue in the middle with a single click.',
+    buscaArriba: 'Search in the top bar or tap a muscle on the map to filter.',
+    anadirEjercicio: (nombre: string) => `Add ${nombre} to the selected day`,
+    tocaMusculo: 'Tap a muscle to filter the catalogue; tap it again to clear the filter.',
+    empuje: 'Push',
+    tiron: 'Pull',
+    diasConDatos: 'Days with data',
+    diarioPersonal: 'Journal',
+    planYCompra: 'Plan & groceries',
+    pesoYMedidas: 'Weight & body',
+    cuidadosDiarios: 'Daily care',
+    carpetaYBienestar: 'Health folder & wellbeing',
+    patrones: 'Patterns & simulators',
+    tendencias: 'Trends & history',
+    guia: 'Body & food guide',
+    fasesDelAyuno: 'Metabolic phases',
+    faseActual: 'Current phase',
+    sinCambiosReceta: 'Pick a recipe from the grid to view its ingredients and steps.',
+    tocaParaRegistrar: 'Tap any visual shape below to log right away.',
+    verMasDias: 'Range',
+    diasCount: (n: number) => `${n} d`,
+    sinResultadosMomento: 'Nothing logged for this meal yet.',
+    panelCocina: 'Recipe detail',
+    cerrarPanel: 'Close panel'
   }
 };

@@ -32,7 +32,7 @@ export const ptEscritorio: Forma<TextosEscritorio> = {
     tiempo: 'Tempo',
     hasta: (m: number) => `Até ${m} min`,
     cualquiera: 'Qualquer',
-    proteina: 'Proteína por porção',
+    proteina: 'Proteína',
     alMenos: (g: number) => `Pelo menos ${g} g`,
     dificultad: 'Dificuldade',
     facil: 'Fácil',
@@ -106,8 +106,8 @@ export const ptEscritorio: Forma<TextosEscritorio> = {
     casa: 'Em casa',
     gimnasio: 'Na academia',
     anadirAl: 'Adicionar exercícios a',
-    vacia: 'Seu treino está vazio.',
-    vaciaSub: 'Escolha um dia e toque nos exercícios da lista abaixo para adicioná-los.',
+    vacia: 'Não há exercícios para este dia.',
+    vaciaSub: 'Abra o catálogo para adicionar exercícios ao dia selecionado.',
     minutos: (m: number) => `cerca de ${m} min`,
     series: 'Séries',
     nSeries: (n: number) => (n === 1 ? '1 série' : `${n} séries`),
@@ -279,6 +279,7 @@ export const ptEscritorio: Forma<TextosEscritorio> = {
     sinRango: 'Sem faixa'
   },
   aprender: {
+    sinEjercicios: 'Não há exercícios recomendados para esta região.',
     sub: 'O básico, sem enrolação: como se mexer com boa postura e o que é verdade sobre o que você come.',
     cuerpo: 'Seu corpo',
     comida: 'Sua comida',
@@ -597,9 +598,9 @@ export const ptEscritorio: Forma<TextosEscritorio> = {
   },
   lenguajes: {
     // Los mismos nombres que NB Sound, NB Hub y NB Books.
-    material: { nombre: 'Material', texto: 'Pílulas, tela flutuante e superfícies tonais.' },
-    cupertino: { nombre: 'Cupertino', texto: 'Barra lateral flutuante e cartões agrupados.' },
-    fluent: { nombre: 'Fluent', texto: 'Fundo contínuo, traços retos e barra de destaque.' }
+    material: { nombre: 'NB Tonal', texto: 'Pílulas, tela flutuante e superfícies tonais.' },
+    cupertino: { nombre: 'NB Flutuante', texto: 'Barra lateral flutuante e cartões agrupados.' },
+    fluent: { nombre: 'NB Linear', texto: 'Fundo contínuo, traços retos e barra de destaque.' }
   },
   gruposTemas: {
     nb_selfcare: 'NB SelfCare',
@@ -665,5 +666,57 @@ export const ptEscritorio: Forma<TextosEscritorio> = {
     permitirSolicitudes: 'Voltar a aceitar pedidos',
     sinHub: 'Sem o NB Hub, o NB SelfCare funciona igual e sem conexão.',
     fallo: 'Não foi possível confirmar a permissão do NB Hub.'
+  },
+  espacios: {
+    diario: 'Diário',
+    diaAnterior: 'Dia anterior',
+    diaSiguiente: 'Dia seguinte',
+    anadirA: (momento: string) => `Adicionar a ${momento}`,
+    anadiendoA: (momento: string) => `O que escolher é registrado em ${momento}.`,
+    volverAlDiario: 'Voltar ao diário',
+    hidratacion: 'Hidratação',
+    micronutrientes: 'Micronutrientes',
+    masMl: (ml: number) => `+${ml} ml`,
+    verNutricion: 'Ver a nutrição completa',
+    resultadosDe: (consulta: string) => `Resultados de “${consulta}”`,
+    escribeArriba:
+      'Digite na barra superior para buscar no catálogo. Abaixo, seus favoritos e o mais recente.',
+    otrasFormas: 'Outras formas de registrar',
+    filtros: 'Filtros',
+    limpiarFiltros: 'Limpar filtros',
+    ordenarPorCasa: 'Primeiro o que posso preparar com o que tenho',
+    categoria: 'Categoria',
+    pasos: 'Passos',
+    producto: 'Produto',
+    cantidad: 'Quantidade',
+    coste: 'Custo',
+    bloquesComposicion: { masa: 'Massa', grasa: 'Gordura', metabolismo: 'Metabolismo' },
+    cambio30: (kg: string) => `${kg} kg em 30 dias`,
+    empezoHace: (minutos: number) =>
+      `Começou há ${Math.floor(minutos / 60)} h ${minutos % 60} min.`,
+    rutinaVaciaSub: 'Adicione exercícios do catálogo central com um só clique.',
+    buscaArriba: 'Busque na barra superior ou toque num músculo do mapa para filtrar.',
+    anadirEjercicio: (nombre: string) => `Adicionar ${nombre} ao dia escolhido`,
+    tocaMusculo: 'Toque num músculo para filtrar o catálogo; toque de novo para limpar o filtro.',
+    empuje: 'Empurrar',
+    tiron: 'Puxar',
+    diasConDatos: 'Dias com dados',
+    diarioPersonal: 'Diário',
+    planYCompra: 'Plano e compras',
+    pesoYMedidas: 'Peso e medidas',
+    cuidadosDiarios: 'Cuidados diários',
+    carpetaYBienestar: 'Pasta de saúde e bem-estar',
+    patrones: 'Padrões e simuladores',
+    tendencias: 'Tendências e histórico',
+    guia: 'Guia do corpo e comida',
+    fasesDelAyuno: 'Fases metabólicas',
+    faseActual: 'Fase atual',
+    sinCambiosReceta: 'Escolha uma receita da grade para ver seus ingredientes e passos.',
+    tocaParaRegistrar: 'Toque em qualquer forma abaixo para registrar na hora.',
+    verMasDias: 'Período',
+    diasCount: (n: number) => `${n} d`,
+    sinResultadosMomento: 'Nada registrado neste momento.',
+    panelCocina: 'Detalhe e cozinha',
+    cerrarPanel: 'Fechar painel'
   }
 };

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte';
+  import Boton from './Boton.svelte';
+  import { onDestroy, tick, untrack } from 'svelte';
   import { textos, idioma } from '#lib/i18n/index.ts';
   import { textosExtra } from '#lib/i18n/sincronizacion.ts';
   const extra = $derived(textosExtra());
@@ -15,6 +16,10 @@
   const acciones = new Acciones();
   const estado = new Recurso<ipc.EstadoEnlace>();
   const conflictos = new Recurso<ipc.Conflicto[]>();
+  const idRevision = $props.id();
+  let revisando = $state(false);
+  let botonInvitar = $state<HTMLButtonElement>();
+  let desmontado = false;
   let invitacion = $state<ipc.InvitacionEnlace | null>(null);
   let caduca = $state(0);
   let revocando = $state<ipc.ParEnlazado | null>(null);
@@ -22,20 +27,28 @@
   let dialogoQr: HTMLDialogElement | undefined = $state();
 
   function cerrarInvitacion() {
+    if (!invitacion) return;
     invitacion = null;
     if (reloj) clearInterval(reloj);
+    reloj = undefined;
     if (dialogoQr?.open) dialogoQr.close();
+    botonInvitar?.focus();
   }
 
-  const cargar = () => {
-    void estado.cargar(ipc.enlaceEstado);
-    void conflictos.cargar(ipc.sincronizacionConflictos);
-  };
+  const cargar = () => void estado.cargar(ipc.enlaceEstado);
+  const cargarConflictos = () => void conflictos.cargar(ipc.sincronizacionConflictos);
   $effect(() => {
     void cambios.version;
-    cargar();
+    untrack(cargar);
+  });
+  $effect(() => {
+    if (!revisando) return;
+    void cambios.version;
+    untrack(cargarConflictos);
+    return () => conflictos.cancelar();
   });
   onDestroy(() => {
+    desmontado = true;
     estado.cancelar();
     conflictos.cancelar();
     if (reloj) clearInterval(reloj);
@@ -56,8 +69,12 @@
 
   async function invitar() {
     await acciones.hacer(async () => {
-      invitacion = await ipc.enlaceInvitar();
+      const nueva = await ipc.enlaceInvitar();
+      if (desmontado) return;
+      invitacion = nueva;
       caduca = invitacion.caducaEnSegundos;
+      await tick();
+      if (desmontado) return;
       if (dialogoQr && !dialogoQr.open) dialogoQr.showModal();
       if (reloj) clearInterval(reloj);
       reloj = setInterval(() => {
@@ -79,8 +96,8 @@
   teléfonos con «Desvincular» y el botón que abre el código de vinculación.
 -->
 <div class="grupos">
-  <section class="grupo" aria-labelledby="titulo-telefonos">
-    <h3 id="titulo-telefonos" class="titulo-grupo">
+  <section class="grupo" aria-labelledby={idRevision + '-telefonos'}>
+    <h3 id={idRevision + '-telefonos'} class="titulo-grupo">
       <Icon nombre="telefono" tamano={20} />{extra.enlace.telefonos}
     </h3>
     <EstadoCarga
@@ -109,7 +126,9 @@
           checked={e.activo}
           disabled={acciones.ocupado}
           onchange={(ev) => {
-            const activar = ev.currentTarget.checked;
+            const control = ev.currentTarget;
+            const activar = control.checked;
+            control.checked = e.activo;
             void acciones.hacer(async () => {
               if (!activar) cerrarInvitacion();
               await ipc.enlaceActivar(activar);
@@ -121,6 +140,16 @@
       </label>
       {#if e.activo}<AvisoCortafuegos />{/if}
 
+      <Boton
+        bind:elemento={botonInvitar}
+        class="boton"
+        variante="primario"
+        deshabilitado={!e.activo}
+        ocupado={acciones.ocupado}
+        onclick={invitar}
+        icono="mas"
+        etiqueta={extra.enlace.vincular}
+      />
       {#if e.pares.length === 0}
         <p>{extra.enlace.sinTelefonos}</p>
       {:else}
@@ -132,34 +161,41 @@
                 <strong>{extra.enlace.telefono.replace('{alias}', par.alias)}</strong>
                 <small>{cuando(par.ultima)}</small>
               </span>
-              <button
+              <Boton
                 type="button"
                 class="boton"
                 disabled={acciones.ocupado}
-                onclick={() => (revocando = par)}>{extra.enlace.revocar}</button
+                onclick={() => (revocando = par)}>{extra.enlace.revocar}</Boton
               >
             </li>
           {/each}
         </ul>
       {/if}
-      <button
-        type="button"
-        class="boton principal"
-        disabled={acciones.ocupado || !e.activo}
-        onclick={invitar}
+      <Boton
+        aria-expanded={revisando}
+        aria-controls={revisando ? idRevision : undefined}
+        onclick={() => (revisando = !revisando)}
       >
-        <Icon nombre="mas" tamano={18} />
-        {extra.enlace.vincular}
-      </button>
+        {extra.enlace.revisar}{#if e.porRevisar > 0}
+          ({e.porRevisar}){/if}
+      </Boton>
     {/if}
   </section>
 </div>
 
-{#if conflictos.datos && conflictos.datos.length > 0}
-  <section class="panel" aria-labelledby="titulo-conflictos">
-    <h2 id="titulo-conflictos">{extra.enlace.revisar}</h2>
-    <p class="ayuda">{extra.enlace.revisarAyuda}</p>
-    {#each conflictos.datos as c (c.nodo + c.operacion)}
+{#if revisando}
+  <section id={idRevision} class="panel" aria-labelledby={idRevision + '-conflictos'}>
+    <h2 id={idRevision + '-conflictos'}>{extra.enlace.revisar}</h2>
+    <EstadoCarga
+      cargando={conflictos.cargando}
+      fallo={conflictos.fallo}
+      reintentar={cargarConflictos}
+    />
+    {#if conflictos.datos?.length}<p class="ayuda">{extra.enlace.revisarAyuda}</p>
+    {:else if conflictos.datos && !conflictos.cargando && !conflictos.fallo}
+      <p>{extra.enlace.sinConflictos}</p>
+    {/if}
+    {#each conflictos.datos ?? [] as c (c.nodo + c.operacion)}
       <article class="conflicto">
         <h3>{etiquetaEntidad(c.entidad)}</h3>
         {#if c.borradoAqui}<p class="ayuda">{extra.enlace.borradoAqui}</p>{/if}
@@ -185,20 +221,20 @@
           </table>
         {/if}
         <div class="acciones">
-          <button
+          <Boton
             type="button"
-            class="contorno"
+            variante="contorno"
             disabled={acciones.ocupado}
             onclick={() =>
               void acciones.hacer(() => ipc.sincronizacionResolver(c.nodo, c.operacion, false))}
-            >{extra.enlace.usarEste}</button
-          ><button
+            >{extra.enlace.usarEste}</Boton
+          ><Boton
             type="button"
-            class="primario"
+            variante="primario"
             disabled={acciones.ocupado}
             onclick={() =>
               void acciones.hacer(() => ipc.sincronizacionResolver(c.nodo, c.operacion, true))}
-            >{extra.enlace.usarTelefono}</button
+            >{extra.enlace.usarTelefono}</Boton
           >
         </div>
       </article>
@@ -209,17 +245,17 @@
 <dialog
   bind:this={dialogoQr}
   class="dialogo-qr"
-  aria-labelledby="titulo-qr"
+  aria-labelledby={invitacion ? idRevision + '-qr' : undefined}
   onclose={cerrarInvitacion}
 >
   {#if invitacion}
     <header class="cabecera-dialogo">
-      <h2 id="titulo-qr">{extra.enlace.vincular}</h2>
-      <button
+      <h2 id={idRevision + '-qr'}>{extra.enlace.vincular}</h2>
+      <Boton
         type="button"
         class="cerrar"
         aria-label={textos.comun.cerrar}
-        onclick={() => dialogoQr?.close()}><Icon nombre="cerrar" tamano={18} /></button
+        onclick={() => dialogoQr?.close()}><Icon nombre="cerrar" tamano={18} /></Boton
       >
     </header>
     <svg
@@ -240,11 +276,11 @@
     <p class="ayuda">{extra.enlace.sinCamara}</p>
     <div class="codigo">
       <code aria-label={extra.enlace.codigoTexto}>{invitacion.texto}</code>
-      <button
+      <Boton
         type="button"
-        class="contorno"
+        variante="contorno"
         onclick={() => void navigator.clipboard?.writeText(invitacion?.texto ?? '')}
-        >{extra.enlace.copiarCodigo}</button
+        >{extra.enlace.copiarCodigo}</Boton
       >
     </div>
     <p class="ayuda caduca" aria-live="polite">
@@ -255,17 +291,19 @@
 
 <DialogoConfirmar
   abierto={revocando !== null}
-  titulo={extra.enlace.revocar}
+  titulo={revocando
+    ? extra.enlace.telefono.replace('{alias}', revocando.alias)
+    : extra.enlace.revocar}
   mensaje={extra.enlace.revocarConfirmar}
   textoConfirmar={extra.enlace.revocar}
   destructivo
   ocupado={acciones.ocupado}
   onconfirmar={() => {
     const par = revocando;
-    revocando = null;
     if (par)
       void acciones.hacer(async () => {
         await ipc.enlaceRevocar(par.nodo);
+        revocando = null;
         cargar();
       });
   }}
@@ -299,6 +337,7 @@
     color: var(--m3c-primary);
   }
   .ajuste {
+    flex-direction: row;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -356,29 +395,8 @@
     color: var(--m3c-on-surface-variant);
     font-size: var(--ns-texto-xs);
   }
-  .boton {
-    display: inline-flex;
+  .grupos :global(.boton) {
     align-self: flex-start;
-    align-items: center;
-    gap: var(--ns-espacio-2);
-    height: 2.5rem;
-    padding: 0 var(--ns-espacio-4);
-    border: 1px solid var(--m3c-outline-variant);
-    border-radius: var(--ns-radio-pleno);
-    background: none;
-    color: var(--m3c-on-surface);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .boton.principal {
-    border-color: var(--m3c-primary);
-    background: var(--m3c-primary);
-    color: var(--m3c-on-primary);
-  }
-  .boton:disabled {
-    opacity: 0.5;
-    cursor: default;
   }
   .conflicto {
     padding: var(--sc-espacio-3) var(--sc-espacio-4);
@@ -422,7 +440,7 @@
   .cabecera-dialogo h2 {
     margin: 0;
   }
-  .cerrar {
+  .cabecera-dialogo :global(.cerrar) {
     width: 2.5rem;
     padding: 0;
     border: none;

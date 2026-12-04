@@ -2,15 +2,15 @@
 
 > **Estado:** Aplicable.
 
-El presupuesto automatizado de arranque de interfaz (`check-paquete`) mide 248,6 KB de un máximo de 250 KB; las
+El presupuesto automatizado de arranque de interfaz (`check-paquete`) mide 198,7 KB de un máximo de 250 KB; las
 vistas contextuales se cargan diferidas. Esta cifra mide JavaScript inicial, no memoria residente ni tiempo de arranque.
 
 La medición local del webview Linux de desarrollo con recursos embebidos y datos sintéticos pequeños dio:
 
 | Operación caliente | Muestras | Mediana | Percentil 95 |
 |---|---|---|---|
-| Navegación entre los ocho destinos, espera de datos y dos cuadros | 24 | 83 ms | 84 ms |
-| Búsqueda local de arroz, límite de 20 resultados, ida y vuelta IPC | 30 | 2 ms | 4 ms |
+| Navegación entre los cinco espacios y sus vistas, espera de datos y dos cuadros | 21 | 190 ms | 249 ms |
+| Búsqueda local de arroz, límite de 20 resultados, ida y vuelta IPC | 30 | 3 ms | 22 ms |
 
 Se reproduce con `node scripts/qa/rendimiento.mjs` sobre la aplicación de QA aislada descrita en
 [pruebas](../developer/testing.md). Guarda las muestras en `test-results/rendimiento/`, excluido del repositorio.

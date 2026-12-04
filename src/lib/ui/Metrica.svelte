@@ -9,14 +9,31 @@
     titulo,
     valor,
     meta,
-    unidad = ''
-  }: { titulo: string; valor: number | null; meta?: number; unidad?: string } = $props();
+    unidad = '',
+    tono = 'primario'
+  }: {
+    titulo: string;
+    valor: number | null;
+    meta?: number;
+    unidad?: string;
+    tono?:
+      | 'primario'
+      | 'ok'
+      | 'aviso'
+      | 'alerta'
+      | 'info'
+      | 'ayuno'
+      | 'proteina'
+      | 'carbo'
+      | 'grasa'
+      | 'agua';
+  } = $props();
   const proporcion = $derived(
     meta !== undefined && meta > 0 ? Math.max(0, Math.min(1, (valor ?? 0) / meta)) * 100 : null
   );
 </script>
 
-<div class="metrica tarjeta-dato">
+<div class="metrica tarjeta-dato" data-tono={tono}>
   <span class="etiqueta">{titulo}</span>
   <div class="cifra-fila">
     <strong>{numero(valor, 1)}</strong>{#if unidad}<small>{unidad}</small>{/if}
@@ -79,7 +96,34 @@
   .relleno {
     height: 100%;
     border-radius: var(--sc-radio-pleno);
-    background: var(--m3c-primary);
+    background: var(--metrica-acento, var(--m3c-primary));
+  }
+  .metrica[data-tono='ok'] {
+    --metrica-acento: var(--sc-ok);
+  }
+  .metrica[data-tono='aviso'] {
+    --metrica-acento: var(--sc-aviso);
+  }
+  .metrica[data-tono='alerta'] {
+    --metrica-acento: var(--sc-alerta);
+  }
+  .metrica[data-tono='info'] {
+    --metrica-acento: var(--sc-info);
+  }
+  .metrica[data-tono='ayuno'] {
+    --metrica-acento: var(--sc-ayuno);
+  }
+  .metrica[data-tono='proteina'] {
+    --metrica-acento: var(--sc-proteina);
+  }
+  .metrica[data-tono='carbo'] {
+    --metrica-acento: var(--sc-carbo);
+  }
+  .metrica[data-tono='grasa'] {
+    --metrica-acento: var(--sc-grasa);
+  }
+  .metrica[data-tono='agua'] {
+    --metrica-acento: var(--sc-agua);
   }
   .meta {
     font-variant-numeric: tabular-nums;

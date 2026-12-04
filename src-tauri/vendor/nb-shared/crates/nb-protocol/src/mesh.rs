@@ -45,18 +45,8 @@ impl std::fmt::Debug for MeshCommand {
 #[serde(deny_unknown_fields)]
 /// Permiso Mesh limitado a una aplicación y una capacidad concretas.
 pub struct Scope {
-    #[serde(deserialize_with = "legacy_app")]
     pub app: String,
     pub capability: String,
-}
-/// Los peers guardados antes del renombre declaran `nb.hub`; se leen como `nb.hub`.
-fn legacy_app<'de, D: serde::Deserializer<'de>>(d: D) -> std::result::Result<String, D::Error> {
-    let app = String::deserialize(d)?;
-    Ok(if app == "nb.launcher" {
-        "nb.hub".into()
-    } else {
-        app
-    })
 }
 impl Scope {
     /// Ámbito mínimo implementado: presencia de NB Hub, sin datos de otras apps.

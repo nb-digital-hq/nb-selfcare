@@ -8,6 +8,7 @@
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { diaLocal, numero } from '#lib/core/dia.ts';
+  import { tituloMovimiento, valorMovimiento } from '#lib/core/movimiento.ts';
   import EstadoCarga from '../EstadoCarga.svelte';
   import DialogoConfirmar from '../DialogoConfirmar.svelte';
   import Linea from './Linea.svelte';
@@ -264,8 +265,8 @@
               <tr>
                 <td>{m.dia} {hora(m.instante)}</td>
                 <td>{e[m.tipo]}</td>
-                <td>{m.titulo}</td>
-                <td>{numero(m.valor, 1)}{m.detalle ? ` · ${m.detalle}` : ''}</td>
+                <td>{tituloMovimiento(m)}</td>
+                <td>{valorMovimiento(m)}</td>
                 <td
                   ><button
                     type="button"

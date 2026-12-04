@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import Boton from './Boton.svelte';
   import { textos } from '#lib/i18n/index.ts';
   import { textosExtra } from '#lib/i18n/sincronizacion.ts';
   import * as ipc from '#lib/core/ipc/index.ts';
@@ -58,8 +58,6 @@
     return () => clearTimeout(espera);
   });
   const total = $derived(propuestas.reduce((s, p) => s + p.kcal, 0));
-  let campo: HTMLInputElement | undefined = $state();
-  onMount(() => campo?.focus());
   async function guardar() {
     const actual = tipo;
     if (!actual) return;
@@ -93,7 +91,7 @@
       <label class="campo-frase">
         <span class="sr-only">{t.titulo}</span>
         <input
-          bind:this={campo}
+          data-foco-inicial
           bind:value={texto}
           maxlength="200"
           placeholder={t.marcador}
@@ -105,7 +103,7 @@
         <span>{modo === 'agua' ? textos.ui.agua : textos.ui.peso}</span>
         <span class="con-unidad">
           <input
-            bind:this={campo}
+            data-foco-inicial
             bind:value={cantidad}
             inputmode="decimal"
             maxlength="7"
@@ -117,11 +115,11 @@
     {/if}
     {#if tipo?.clase === 'comida'}
       <div class="momentos" role="group" aria-label={textos.ui.momento}>
-        {#each Object.entries(textos.comidas) as [clave, nombre]}<button
+        {#each Object.entries(textos.comidas) as [clave, nombre]}<Boton
             type="button"
-            class:seleccionado={comida === clave}
+            class={comida === clave ? 'seleccionado' : undefined}
             aria-pressed={comida === clave}
-            onclick={() => (comida = clave as keyof typeof textos.comidas)}>{nombre}</button
+            onclick={() => (comida = clave as keyof typeof textos.comidas)}>{nombre}</Boton
           >{/each}
       </div>
       <ul class="propuestas" aria-live="polite">
@@ -147,8 +145,10 @@
       {#if tipo?.clase === 'comida' && total > 0}<strong
           >{numero(total)} {textos.unidades.kcal}</strong
         >{/if}
-      <button type="button" class="contorno" onclick={oncerrar}>{textos.comun.cancelar}</button>
-      <button class="primario" disabled={!tipo || acciones.ocupado}>{t.guardar}</button>
+      <Boton type="button" variante="contorno" onclick={oncerrar}>{textos.comun.cancelar}</Boton>
+      <Boton type="submit" variante="primario" deshabilitado={!tipo} ocupado={acciones.ocupado}
+        >{t.guardar}</Boton
+      >
     </footer>
   </form>
 </Cajon>
@@ -182,7 +182,7 @@
     flex-wrap: wrap;
     gap: var(--sc-espacio-2);
   }
-  .momentos button.seleccionado {
+  .momentos :global(.seleccionado) {
     border-color: transparent;
     background: var(--m3c-secondary-container);
     color: var(--m3c-on-secondary-container);

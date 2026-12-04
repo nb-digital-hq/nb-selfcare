@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Boton from '#lib/ui/Boton.svelte';
   import { onDestroy } from 'svelte';
   import { textos } from '#lib/i18n/index.ts';
   import { textosExtra } from '#lib/i18n/sincronizacion.ts';
@@ -41,7 +42,7 @@
     <label
       >{t.raciones}<input type="number" bind:value={raciones} min="1" max="50" required /></label
     >
-    <button disabled={acciones.ocupado}>{t.crear}</button>
+    <Boton type="submit" disabled={acciones.ocupado}>{t.crear}</Boton>
   </form>
 </section>
 <section class="panel">
@@ -76,13 +77,13 @@
         /></label
       >
       <div class="acciones">
-        <button
+        <Boton
           type="button"
-          class="primario"
+          variante="primario"
           disabled={acciones.ocupado || dia !== diaLocal()}
           onclick={() =>
             void acciones.hacer(() => ipc.recetaRegistrar(r.id, porciones[r.id] ?? 1, comida))}
-          >{t.registrar}</button
+          >{t.registrar}</Boton
         ><BotonEliminar eliminar={() => ipc.recetaBorrar(r.id)} />
       </div>
     </article>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Boton from '#lib/ui/Boton.svelte';
   import { onDestroy } from 'svelte';
   import { textos } from '#lib/i18n/index.ts';
   import { sesionCompletar } from '#lib/core/ipc/index.ts';
@@ -62,8 +63,8 @@
     </div>
   </div>
   <p class="ayuda">{guia}</p>
-  {#if inicio === null}<button type="button" class="primario" onclick={empezar}
-      ><Icon nombre="temporizador" tamano={18} />{textos.comun.iniciar}</button
+  {#if inicio === null}<Boton type="button" onclick={empezar}
+      ><Icon nombre="temporizador" tamano={18} />{textos.comun.iniciar}</Boton
     >{:else}<div class="reloj" role="timer" aria-label={textos.ui.restante}>
       <Anillo
         valor={transcurrido}
@@ -76,7 +77,7 @@
     {#if tipo === 'respiracion' && transcurrido < duracion}<p>
         {transcurrido % 10 < 4 ? textos.ui.inhalar : textos.ui.exhalar}
       </p>{/if}{#if transcurrido >= duracion}<p>{textos.ui.sesionCompleta}</p>
-      <button
+      <Boton
         type="button"
         disabled={acciones.ocupado}
         onclick={() =>
@@ -98,26 +99,29 @@
             );
             inicio = null;
             transcurrido = 0;
-          })}>{textos.comun.guardar}</button
-      >{/if}<button
+          })}>{textos.comun.guardar}</Boton
+      >{/if}<Boton
       type="button"
       onclick={() => {
         terminarReloj();
         inicio = null;
-      }}>{textos.comun.cancelar}</button
+      }}>{textos.comun.cancelar}</Boton
     >{/if}
 </div>
 
 <style>
   .guia {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--sc-espacio-3);
     padding: var(--sc-espacio-5);
-    border-radius: var(--nb-radio-tarjeta, var(--sc-radio-md));
-    background: var(--m3c-surface-container-high);
+    border-bottom: 1px solid var(--m3c-outline-variant);
     transition: background var(--sc-duracion-media) var(--sc-curva);
+  }
+  .guia > p {
+    flex: 1 1 14rem;
+    margin: 0;
   }
   .guia.activa {
     background: color-mix(
@@ -137,8 +141,8 @@
     width: 2.75rem;
     height: 2.75rem;
     border-radius: var(--sc-radio-pleno);
-    background: var(--m3c-primary-container);
-    color: var(--m3c-on-primary-container);
+    background: var(--m3c-surface-container-highest);
+    color: var(--m3c-primary);
   }
   .duracion {
     display: inline-flex;

@@ -7,12 +7,16 @@
   import { diaLocal, numero } from '#lib/core/dia.ts';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
+  import Boton from '#lib/ui/Boton.svelte';
   import Icon from '#lib/ui/Icon.svelte';
   import Cajon from '#lib/ui/Cajon.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import EstadoVacio from '#lib/ui/EstadoVacio.svelte';
   import BotonEliminar from '#lib/ui/BotonEliminar.svelte';
+  import Segmentado from '#lib/ui/Segmentado.svelte';
+  import { bienestarGuardar } from '#lib/core/ipc/index.ts';
+  import { rangoVisual } from '#lib/core/rango.ts';
 
   const acciones = new Acciones();
   const recurso = new Recurso<ipc.Carpeta>();
@@ -25,8 +29,13 @@
     referenciaVault: null
   });
   let valorTexto = $state('');
+  let anotandoPregunta = $state(false);
   let pregunta = $state('');
   let seleccion = $state<string | null>(null);
+  /** WHO-5: cinco preguntas de 0 (nunca) a 5 (todo el tiempo). */
+  let respuestas = $state([3, 3, 3, 3, 3]);
+  const tonoPosicion = (p: string) =>
+    p === 'dentro' ? 'ok' : p === 'sinRango' ? 'neutro' : 'alerta';
 
   $effect(() => {
     void cambios.version;
@@ -77,24 +86,11 @@
   }
 </script>
 
-<div class="cabecera-vista">
-  <div>
-    <h1>{textos.nav.carpeta}</h1>
-  </div>
-  <div class="acciones">
-    <button type="button" onclick={() => (anotando = true)}
-      ><Icon nombre="mas" tamano={18} />{t.carpeta.anotar}</button
-    >
-    <button
-      type="button"
-      class="primario"
-      disabled={acciones.ocupado}
-      onclick={() => void acciones.hacer(hoja, false)}
-      ><Icon nombre="pdf" tamano={18} />{t.carpeta.hoja}</button
-    >
-  </div>
+<div class="barra-carpeta">
+  <p class="ayuda"><Icon nombre="informacion" tamano={16} />{t.comun.noEsDiagnostico}</p>
+  <Boton variante="primario" icono="mas" onclick={() => (anotando = true)}>{t.carpeta.anotar}</Boton
+  >
 </div>
-<p class="ayuda">{t.comun.noEsDiagnostico}</p>
 
 <EstadoCarga
   cargando={recurso.cargando && !recurso.datos}
@@ -112,10 +108,12 @@
         {@const ultimo = lista[0]}
         {@const m = marcador(clave)}
         {#if ultimo}
+          {@const barra = rangoVisual(ultimo.valor, m?.minimo ?? null, m?.maximo ?? null)}
           <button
             type="button"
             class="marcador"
             class:abierto={seleccion === clave}
+            aria-expanded={seleccion === clave}
             onclick={() => (seleccion = seleccion === clave ? null : clave)}
           >
             <span class="textos"
@@ -123,9 +121,23 @@
               ></span
             >
             <span class="valor tabular">{numero(ultimo.valor, 1)} {m?.unidad ?? ''}</span>
-            <span class="posicion" data-posicion={ultimo.posicion}
+            <span class="posicion" data-tono={tonoPosicion(ultimo.posicion)}
               >{t.posiciones[ultimo.posicion as keyof typeof t.posiciones]}</span
             >
+            {#if barra}
+              <span class="barra-rango" aria-hidden="true">
+                <span
+                  class="franja"
+                  style:left={`${barra.desde}%`}
+                  style:width={`${Math.max(1, barra.hasta - barra.desde)}%`}
+                ></span>
+                <span
+                  class="punto"
+                  data-tono={tonoPosicion(ultimo.posicion)}
+                  style:left={`${barra.valor}%`}
+                ></span>
+              </span>
+            {/if}
           </button>
           {#if seleccion === clave}
             <div class="historico">
@@ -146,45 +158,104 @@
         {/if}
       {/each}
     </section>
-    <aside class="panel" aria-label={t.carpeta.preguntas}>
-      <h2>{t.carpeta.preguntas}</h2>
-      <p class="ayuda">{t.carpeta.preguntasSub}</p>
-      <form
-        class="pregunta"
-        onsubmit={(e) => {
-          e.preventDefault();
-          void acciones.hacer(async () => {
-            await ipc.preguntaAnotar(pregunta);
-            pregunta = '';
-          }, false);
-        }}
-      >
-        <input
-          bind:value={pregunta}
-          maxlength="300"
-          required
-          placeholder={t.carpeta.preguntaEjemplo}
-          aria-label={t.carpeta.preguntas}
-        />
-        <button type="submit" disabled={acciones.ocupado || !pregunta.trim()}
-          >{textos.comun.registrar}</button
-        >
-      </form>
-      {#each recurso.datos.preguntas as p (p.id)}
-        <div class="fila">
-          <label class="check"
-            ><input
-              type="checkbox"
-              checked={p.resuelta}
-              onchange={(e) =>
-                void acciones.hacer(() => ipc.preguntaEstado(p.id, e.currentTarget.checked), false)}
-            /><span class:resuelta={p.resuelta}>{p.texto}</span></label
+    <div class="lateral">
+      <aside class="panel" aria-label={t.carpeta.preguntas}>
+        <h2>{t.carpeta.preguntas}</h2>
+        <p class="ayuda">{t.carpeta.preguntasSub}</p>
+        <div class="acciones">
+          <Boton icono="mas" onclick={() => (anotandoPregunta = true)}
+            >{textos.comun.registrar}</Boton
           >
-          <BotonEliminar eliminar={() => ipc.preguntaEstado(p.id, null)} />
+          <Boton
+            variante="primario"
+            icono="pdf"
+            disabled={acciones.ocupado}
+            onclick={() => void acciones.hacer(hoja, false)}>{t.carpeta.hoja}</Boton
+          >
         </div>
-      {/each}
-    </aside>
+        {#each recurso.datos.preguntas as p (p.id)}
+          <div class="fila">
+            <label class="check"
+              ><input
+                type="checkbox"
+                checked={p.resuelta}
+                disabled={acciones.ocupado}
+                onchange={(e) => {
+                  const resuelta = e.currentTarget.checked;
+                  e.currentTarget.checked = p.resuelta;
+                  void acciones.hacer(() => ipc.preguntaEstado(p.id, resuelta));
+                }}
+              /><span class:resuelta={p.resuelta}>{p.texto}</span></label
+            >
+            <BotonEliminar eliminar={() => ipc.preguntaEstado(p.id, null)} />
+          </div>
+        {:else}
+          <p class="ayuda">{t.carpeta.sinPreguntas}</p>
+        {/each}
+      </aside>
+      <section class="panel bienestar" aria-labelledby="titulo-bienestar">
+        <h2 id="titulo-bienestar">{textos.ui.bienestar}</h2>
+        <p class="ayuda">{textos.ui.bienestarAyuda}</p>
+        <form
+          onsubmit={(e) => {
+            e.preventDefault();
+            void acciones.hacer(() => bienestarGuardar([...respuestas]));
+          }}
+        >
+          {#each respuestas as respuesta, i (i)}
+            {@const pregunta =
+              textos.ui[
+                `bienestar${i + 1}` as
+                  'bienestar1' | 'bienestar2' | 'bienestar3' | 'bienestar4' | 'bienestar5'
+              ]}
+            <div class="pregunta-bienestar">
+              <span>{pregunta}</span>
+              <Segmentado
+                etiqueta={pregunta}
+                valor={respuesta}
+                opciones={[0, 1, 2, 3, 4, 5].map((v) => ({ valor: v, etiqueta: String(v) }))}
+                onchange={(v) => (respuestas[i] = v)}
+              />
+            </div>
+          {/each}
+          <Boton type="submit" variante="primario" disabled={acciones.ocupado}
+            >{textos.comun.guardar}</Boton
+          >
+        </form>
+      </section>
+    </div>
   </div>
+{/if}
+
+{#if anotandoPregunta}
+  <Cajon
+    titulo={t.carpeta.preguntas}
+    icono="carpetaMedica"
+    oncerrar={() => (anotandoPregunta = false)}
+  >
+    <form
+      class="pregunta"
+      onsubmit={(e) => {
+        e.preventDefault();
+        void acciones.hacer(async () => {
+          await ipc.preguntaAnotar(pregunta);
+          pregunta = '';
+          anotandoPregunta = false;
+        }, false);
+      }}
+    >
+      <textarea
+        rows="3"
+        bind:value={pregunta}
+        maxlength="300"
+        required
+        placeholder={t.carpeta.preguntaEjemplo}
+        aria-label={t.carpeta.preguntas}></textarea>
+      <Boton variante="primario" type="submit" disabled={acciones.ocupado || !pregunta.trim()}
+        >{textos.comun.registrar}</Boton
+      >
+    </form>
+  </Cajon>
 {/if}
 
 {#if anotando && recurso.datos}
@@ -194,7 +265,7 @@
       onsubmit={(e) => {
         e.preventDefault();
         const valor = Number(valorTexto.replace(',', '.'));
-        if (!(valor >= 0)) return;
+        if (!valorTexto.trim() || !Number.isFinite(valor) || valor < 0) return;
         void acciones.hacer(async () => {
           await ipc.analiticaAnotar({ ...$state.snapshot(nuevo), valor });
           valorTexto = '';
@@ -245,18 +316,81 @@
           maxlength="300"
         /></label
       >
-      <button class="primario" disabled={acciones.ocupado}>{textos.comun.guardar}</button>
+      <Boton type="submit" variante="primario" disabled={acciones.ocupado}
+        >{textos.comun.guardar}</Boton
+      >
     </form>
   </Cajon>
 {/if}
 
 <style>
+  .barra-carpeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sc-espacio-3);
+    margin-bottom: var(--sc-espacio-4);
+  }
+  .barra-carpeta > :global(button) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .barra-carpeta p {
+    display: flex;
+    align-items: center;
+    gap: var(--sc-espacio-2);
+    margin: 0;
+  }
   .carpeta {
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 1fr);
-    gap: var(--sc-espacio-5);
-    /* Las dos columnas miden lo mismo: sin huecos bajo la tarjeta más corta. */
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 1fr);
+    gap: var(--sc-espacio-4);
+    align-items: start;
+  }
+  .lateral {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sc-espacio-4);
+  }
+  .lateral :global(.panel) {
+    margin-bottom: 0;
+  }
+  .barra-rango {
+    position: relative;
+    grid-column: 1 / -1;
+    height: 0.5rem;
+    border-radius: var(--sc-radio-pleno);
+    background: color-mix(in srgb, var(--m3c-on-surface) 8%, transparent);
+  }
+  .franja {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: var(--sc-radio-pleno);
+    background: color-mix(in srgb, var(--sc-ok) 35%, transparent);
+  }
+  .punto {
+    position: absolute;
+    top: 50%;
+    width: 0.875rem;
+    height: 0.875rem;
+    translate: -50% -50%;
+    border: 2px solid var(--m3c-surface-container-low);
+    border-radius: var(--sc-radio-pleno);
+    background: var(--m3c-on-surface-variant);
+  }
+  .punto[data-tono='ok'] {
+    background: var(--sc-ok);
+  }
+  .punto[data-tono='alerta'] {
+    background: var(--sc-alerta);
+  }
+  .pregunta-bienestar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sc-espacio-2);
+    margin-bottom: var(--sc-espacio-3);
+    font-size: var(--sc-texto-sm);
   }
   .carpeta > :global(.panel) {
     margin-bottom: 0;
@@ -265,8 +399,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
-    gap: var(--sc-espacio-3);
+    gap: var(--sc-espacio-2) var(--sc-espacio-3);
     width: 100%;
+    margin-bottom: var(--sc-espacio-2);
     padding: var(--sc-espacio-3);
     border-radius: var(--sc-radio-md);
     background: transparent;
@@ -296,27 +431,32 @@
     font-size: var(--sc-texto-xs);
     font-weight: 700;
   }
-  .posicion[data-posicion='dentro'] {
-    background: color-mix(in srgb, var(--sc-exito, var(--m3c-primary)) 18%, transparent);
+  .posicion[data-tono='ok'] {
+    background: color-mix(in srgb, var(--sc-ok) 20%, transparent);
   }
-  .posicion[data-posicion='encima'],
-  .posicion[data-posicion='debajo'] {
-    background: color-mix(in srgb, var(--sc-advertencia, var(--m3c-error)) 22%, transparent);
+  .posicion[data-tono='alerta'] {
+    background: color-mix(in srgb, var(--sc-alerta) 18%, transparent);
   }
   .historico {
     padding: 0 var(--sc-espacio-3) var(--sc-espacio-3);
   }
   .historico .fila {
     display: grid;
-    grid-template-columns: 7rem 7rem 1fr auto;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    overflow-wrap: anywhere;
   }
   .pregunta {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--sc-espacio-2);
     margin-bottom: var(--sc-espacio-3);
   }
-  .pregunta input {
-    flex: 1;
+  .pregunta textarea {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .pregunta :global(button) {
+    margin-left: auto;
   }
   .resuelta {
     text-decoration: line-through;

@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
   import { textos } from '#lib/i18n/index.ts';
+  import Boton from './Boton.svelte';
   import Icon from './Icon.svelte';
 
   interface Props {
@@ -75,26 +76,18 @@
     <p class="mensaje">{mensaje}</p>
 
     <div class="acciones">
-      <button
-        type="button"
-        bind:this={botonCancelar}
-        class="boton cancelar"
-        disabled={ocupado}
+      <Boton
+        bind:elemento={botonCancelar}
+        deshabilitado={ocupado}
+        etiqueta={textos.comun.cancelar}
         onclick={oncerrar}
-      >
-        {textos.comun.cancelar}
-      </button>
-      <button
-        type="button"
-        class="boton confirmar"
-        class:destructivo
-        disabled={ocupado}
-        onclick={() => {
-          onconfirmar();
-        }}
-      >
-        {textoConfirmar ?? (destructivo ? textos.comun.borrar : textos.comun.guardar)}
-      </button>
+      />
+      <Boton
+        variante={destructivo ? 'peligro' : 'primario'}
+        {ocupado}
+        etiqueta={textoConfirmar ?? (destructivo ? textos.comun.borrar : textos.comun.guardar)}
+        onclick={onconfirmar}
+      />
     </div>
   </div>
 </dialog>
@@ -163,38 +156,5 @@
     justify-content: flex-end;
     gap: var(--sc-espacio-2);
     margin-top: var(--sc-espacio-2);
-  }
-
-  .boton {
-    height: 2.5rem;
-    padding: 0 var(--sc-espacio-4);
-    border: 1px solid var(--m3c-outline-variant);
-    border-radius: var(--sc-radio-pleno);
-    background: none;
-    color: var(--m3c-on-surface);
-    font: inherit;
-    font-size: var(--sc-texto-sm);
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .boton.cancelar:hover {
-    background: var(--m3c-surface-container-highest);
-  }
-
-  .boton.confirmar {
-    border-color: var(--m3c-primary);
-    background: var(--m3c-primary);
-    color: var(--m3c-on-primary);
-  }
-
-  .boton.confirmar:hover {
-    filter: brightness(1.08);
-  }
-
-  .boton.confirmar.destructivo {
-    border-color: var(--m3c-error);
-    background: var(--m3c-error);
-    color: var(--m3c-on-error);
   }
 </style>

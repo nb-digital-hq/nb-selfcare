@@ -2,4 +2,4 @@
   import VistaDiferida from '#lib/ui/VistaDiferida.svelte';
 </script>
 
-<VistaDiferida cargar={() => import('#lib/ui/vistas/Causas.svelte')} />
+<VistaDiferida cargar={() => import('#lib/ui/vistas/Analisis.svelte')} />

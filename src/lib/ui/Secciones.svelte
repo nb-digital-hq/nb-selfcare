@@ -21,7 +21,9 @@
     const opcion = opciones[siguiente];
     if (!opcion) return;
     actual = opcion.id;
-    document.getElementById(`${clave}-${actual}`)?.focus();
+    // Se enfoca la opción elegida, no `actual`: cuando la pestaña vive en la dirección, el
+    // valor enlazado no cambia hasta que termina la navegación y el foco se quedaba atrás.
+    document.getElementById(`${clave}-${opcion.id}`)?.focus();
   }
 </script>
 

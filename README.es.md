@@ -27,19 +27,12 @@ Digital.
 
 | Área | Qué tienes |
 |---|---|
-| **Hoy** | Disposición, energía y objetivos, lo registrado hoy en cualquiera de los dos equipos, la semana de un vistazo y registro rápido con Ctrl + K |
-| **Comida** | Catálogo sin conexión, nutrientes, comidas escritas con tus palabras, combinaciones, recetas por raciones y código de barras con consentimiento |
-| **Cuerpo** | Peso, tendencia, cinta métrica y bloques de actividad |
-| **Cuidado** | Tratamientos y tomas (nunca premiadas), hábitos, pausas guiadas y descanso visual 20-20-20, signos vitales, síntomas, chequeos y contadores para dejar hábitos |
-| **Ayuno** | Protocolos, comprobaciones de seguridad, cronómetro e historial |
-| **Cocina** | Catálogo de recetas con cifras por ración, «Qué hay en la nevera» y modo cocina paso a paso con temporizadores paralelos |
-| **Semana y compra** | Plan semanal de comidas y lista de la compra automática con costo estimado, lista para llevar al teléfono |
-| **Rutinas** | Rutinas semanales con un catálogo de dominio público de más de 800 ejercicios y un mapa corporal que avisa de desequilibrios |
-| **Entiende** | Causa y efecto en lenguaje sencillo con tus registros, curva de cafeína, simulador y resumen de vida en PDF |
-| **Carpeta médica** | Análisis con rangos orientativos, preguntas para la consulta y hoja de una página en PDF |
-| **Aprender** | Claves de postura por zona del cuerpo y fichas de alimentos sin mitos |
-| **Importar** | Exportaciones XML estándar de salud, CSV de actividad y JSON genérico, con vista previa y sin duplicados |
-| **Perfil** | Tu semana frente a la anterior, tendencias de hasta 180 días, patrones descriptivos, historial corregible, objetivos, ciclo y resumen imprimible |
+| **Hoy** | Disposición del día con desglose de sueño/pulso/actividad, anillo de energía con barras de macros, acciones rápidas, línea temporal de hoy y registro rápido con Ctrl + K |
+| **Nutrición** | Cuatro pestañas integradas: diario de comidas, nutrientes y menú sugerido (con lector en lenguaje natural y código de barras bajo consentimiento), Cocina paso a paso con temporizadores y despensa, y Plan semanal con lista de compra |
+| **Cuerpo** | Peso con gráfica interactiva frente a meta, composición corporal, cinta métrica, bloques de actividad, estudio semanal de rutinas con mapa anatómico de empuje/tirón y cronómetro/fases de ayuno |
+| **Salud** | Cuidados diarios (tratamientos y tomas nunca premiadas, hábitos, pausas guiadas, descanso visual 20-20-20, signos vitales, escala digestiva y contadores para dejar hábitos) y Carpeta médica y bienestar (análisis, preguntas y hoja PDF) |
+| **Análisis** | Patrones y simuladores (hallazgos cotidianos, curva de cafeína, simulador y resumen de vida en PDF), Tendencias e historial (comparativa semanal, series a 180 días, historial y diario) y Guía del cuerpo y comida |
+| **Perfil** | Identidad con foto editable, objetivos, salud y dispositivos, macros manuales, ciclo opcional, plan de referencia e Importador de historial (XML/CSV/JSON sin duplicados) |
 | **Dispositivos** | Sincronización en vivo con NB SelfCare Mobile por la red local: vinculación con QR, certificado fijado, revisión de cambios simultáneos y comprobación del cortafuegos en Ajustes > Permisos |
 | **Interfaz** | Español, inglés y portugués, con cambio al momento; los 100 temas de la suite con Modo Papel, tres estilos de interfaz, cinco tipografías y escala de la interfaz |
 

@@ -5,6 +5,8 @@
   de la aplicación y se muestra como `data:` URL. No viaja al teléfono.
 -->
 <script lang="ts">
+  import { onDestroy } from 'svelte';
+  import Boton from '#lib/ui/Boton.svelte';
   import * as ipc from '#lib/core/ipc/escritorio.ts';
   import { Acciones } from '#lib/core/recurso.svelte.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
@@ -13,6 +15,11 @@
   let { entrada, tiene }: { entrada: number; tiene: boolean } = $props();
   const acciones = new Acciones();
   let imagen = $state<string | null>(null);
+  let cerrada = false;
+  onDestroy(() => {
+    cerrada = true;
+    imagen = null;
+  });
 </script>
 
 <div class="foto">
@@ -21,17 +28,17 @@
   {/if}
   <div class="acciones">
     {#if tiene}
-      <button
+      <Boton
         type="button"
         class="discreto"
         disabled={acciones.ocupado}
         onclick={() =>
           void acciones.hacer(async () => {
-            imagen = imagen ? null : await ipc.diarioFoto(entrada);
-          }, false)}
-        ><Icon nombre="foto" tamano={16} />{imagen ? t.foto.ocultar : t.foto.ver}</button
+            const foto = imagen ? null : await ipc.diarioFoto(entrada);
+            if (!cerrada) imagen = foto;
+          }, false)}><Icon nombre="foto" tamano={16} />{imagen ? t.foto.ocultar : t.foto.ver}</Boton
       >
-      <button
+      <Boton
         type="button"
         class="discreto"
         disabled={acciones.ocupado}
@@ -39,16 +46,16 @@
           void acciones.hacer(async () => {
             await ipc.diarioFotoQuitar(entrada);
             imagen = null;
-          })}>{t.foto.quitar}</button
+          })}>{t.foto.quitar}</Boton
       >
     {:else}
-      <button
+      <Boton
         type="button"
         class="discreto"
         disabled={acciones.ocupado}
         onclick={() =>
           void acciones.hacer(() => ipc.diarioFotoPoner(entrada, t.foto.elegir), false)}
-        ><Icon nombre="foto" tamano={16} />{t.foto.anadir}</button
+        ><Icon nombre="foto" tamano={16} />{t.foto.anadir}</Boton
       >
     {/if}
   </div>
@@ -63,7 +70,7 @@
     border-radius: var(--sc-radio-md);
     object-fit: cover;
   }
-  .discreto {
+  :global(.discreto) {
     display: inline-flex;
     align-items: center;
     gap: var(--sc-espacio-1);

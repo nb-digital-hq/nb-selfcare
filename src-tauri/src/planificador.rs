@@ -176,19 +176,26 @@ pub fn rellenar(db: &BaseDeDatos, lunes: chrono::NaiveDate) -> ScResult<u32> {
         crate::perfil::exigir(&conn)?;
         crate::comida::metas_del_dia(&conn, &fechas::clave(fechas::hoy()))?
     };
+    // Lo que ya está en la semana cuenta para la variedad, sea del usuario o de este relleno.
+    let mut usos: std::collections::HashMap<String, u32> = std::collections::HashMap::new();
+    for c in actual.iter().flat_map(|d| &d.comidas) {
+        *usos.entry(c.receta.clone()).or_default() += 1;
+    }
     let mut puestos = 0;
     for (n, dia) in actual.iter().enumerate() {
-        let menu = cocina::elegir_menu(
+        let menu = cocina::elegir_menu_variado(
             &todas,
             metas.kcal as f64,
             metas.proteina_g,
             u64::try_from(n * 5 + 1).unwrap_or(1),
+            &|id| usos.get(id).copied().unwrap_or(0),
         );
         for r in menu.iter().filter(|r| r.momento != "snack") {
             if dia.comidas.iter().any(|c| c.momento == r.momento) {
                 continue;
             }
             poner(db, &dia.dia, &r.momento, &r.id, 1.0)?;
+            *usos.entry(r.id.clone()).or_default() += 1;
             puestos += 1;
         }
     }
@@ -459,5 +466,26 @@ mod tests {
         );
         marcar_comprado(&db, "2026-03-02", "Garlic", true).unwrap();
         quitar(&db, "2026-03-02", "lunch").unwrap();
+    }
+
+    #[test]
+    fn completar_huecos_no_repite_el_mismo_menu_toda_la_semana() {
+        let db = base_con_perfil();
+        let lunes = lunes_de(Some("2026-03-02")).unwrap();
+        rellenar(&db, lunes).unwrap();
+        let p = plan(&db, lunes).unwrap();
+        for momento in ["breakfast", "lunch", "dinner"] {
+            let distintas: std::collections::HashSet<&str> = p
+                .iter()
+                .flat_map(|d| d.comidas.iter())
+                .filter(|c| c.momento == momento)
+                .map(|c| c.receta.as_str())
+                .collect();
+            assert!(
+                distintas.len() >= 3,
+                "{momento}: solo {} recetas distintas en siete días",
+                distintas.len()
+            );
+        }
     }
 }
