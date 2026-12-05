@@ -1,0 +1,407 @@
+//! Runtime de NB SelfCare.
+//!
+//! Contratos: docs/adr/README.md. Cada dominio vive en su módulo, y los comandos
+//! del puente están en [`comandos`]: ninguno es síncrono, porque en Tauri un
+//! comando sin `async` corre en el hilo de la ventana y la congela mientras dura
+//! (lo vigila `scripts/check-comandos.mjs`).
+
+pub mod autorizacion_hub;
+pub mod avisos;
+pub mod ayuno;
+pub mod bandeja;
+pub mod capacidades_compartidas;
+pub mod carpeta;
+pub mod causas;
+pub mod cocina;
+pub mod comandos;
+pub mod comida;
+pub mod copia;
+pub mod cortafuegos;
+pub mod cuerpo;
+pub mod cuidado;
+pub mod db;
+pub mod diario;
+pub mod enlace_hub;
+pub mod error;
+pub mod evolucion;
+pub mod fechas;
+pub mod formulas;
+pub mod frecuencia_compartida;
+pub mod hoy;
+pub mod hub;
+pub mod idioma;
+pub mod importador;
+pub mod net;
+pub mod nibi;
+pub mod paridad;
+pub mod paths;
+pub mod pdf;
+pub mod perfil;
+pub mod planificador;
+pub mod preferencias;
+pub mod recetas;
+pub mod rutinas;
+pub mod sincronizacion;
+pub mod telemetry;
+pub mod texto;
+pub mod ventana;
+
+use std::sync::{Arc, Mutex};
+
+use crate::db::BaseDeDatos;
+use crate::net::Red;
+use crate::paths::Rutas;
+
+/// Estado compartido del runtime.
+pub struct Estado {
+    pub rutas: Rutas,
+    pub red: Arc<Red>,
+    pub db: BaseDeDatos,
+    pub avisos: avisos::Servicio,
+    /// La copia elegida para restaurar: la ruta se queda en el proceso y no
+    /// cruza el puente (ADR-004).
+    pub copia_elegida: Mutex<Option<std::path::PathBuf>>,
+    /// El lote leído por el importador, a la espera de confirmación. Como la
+    /// copia elegida, la ruta del archivo nunca cruza el puente.
+    pub importacion: Mutex<Option<importador::Lote>>,
+    /// Conexión local con SelfCare Mobile (ADR-014).
+    pub enlace: Arc<sincronizacion::enlace::Enlace>,
+    /// Enlace local con NB Hub y sus permisos (ADR-015). Sin Hub la
+    /// aplicación funciona igual: solo deja de anunciarse.
+    pub enlace_hub: Arc<enlace_hub::Servicio>,
+    /// La frecuencia de la copia automática, el único recurso que se comparte.
+    pub frecuencia_copia: Option<frecuencia_compartida::RecursoFrecuencia>,
+}
+
+/// Muestra un aviso del sistema. Si el escritorio no tiene servicio de
+/// notificaciones, queda en el registro sin contenido.
+fn notificar(app: &tauri::AppHandle, titulo: &str, cuerpo: &str) {
+    use tauri_plugin_notification::NotificationExt;
+    if app
+        .notification()
+        .builder()
+        .title(titulo)
+        .body(cuerpo)
+        .show()
+        .is_err()
+    {
+        tracing::info!("el sistema no mostró el aviso");
+    }
+}
+
+/// Arranca la aplicación.
+///
+/// # Panics
+///
+/// Si el sistema no ofrece un directorio de datos donde escribir, o si la base de
+/// datos no se puede abrir: sin ellos no hay nada que mostrar, y seguir sería
+/// peor que detenerse con un mensaje.
+pub fn run() {
+    let rutas = Rutas::resolver().expect("el sistema no ofrece un directorio de datos utilizable");
+    let _registro = telemetry::init(&rutas.registros);
+    tracing::info!(version = env!("CARGO_PKG_VERSION"), "arranca NB SelfCare");
+
+    let db = BaseDeDatos::abrir(&rutas.base_de_datos()).expect("no se pudo abrir la base de datos");
+    // Antes de crear la bandeja o sembrar nada: lo que el runtime nombra sale ya
+    // en el idioma de la interfaz.
+    if let Err(error) = preferencias::cargar_idioma(&db) {
+        tracing::warn!(
+            codigo = error.code(),
+            "no se pudo leer el idioma; queda el de fábrica"
+        );
+    }
+    if let Err(error) = comida::sembrar(&db) {
+        tracing::error!(
+            codigo = error.code(),
+            "no se pudo sembrar el catálogo de alimentos"
+        );
+    }
+    let frecuencia_copia = match frecuencia_compartida::nuevo(&db) {
+        Ok(recurso) => Some(recurso),
+        Err(error) => {
+            tracing::warn!(
+                codigo = error.code(),
+                "la frecuencia compartida no está disponible"
+            );
+            None
+        }
+    };
+    let servicio_hub = enlace_hub::Servicio::nuevo();
+    if let Some(recurso) = &frecuencia_copia {
+        match servicio_hub
+            .preparar(&rutas, recurso)
+            .and_then(|()| servicio_hub.bloqueo_heredado())
+        {
+            Ok(bloqueo) => {
+                frecuencia_compartida::iniciar_enlace_si_se_pidio(recurso.clone(), bloqueo);
+            }
+            Err(error) => tracing::warn!(
+                codigo = error.code(),
+                "la política local impide el enlace heredado"
+            ),
+        }
+    }
+    let frecuencia_para_ventana = frecuencia_copia.clone();
+    let hub_setup = Arc::clone(&servicio_hub);
+    let rutas_hub = rutas.clone();
+    let red = Arc::new(Red::new(preferencias::politica(&db)));
+    let servicio_avisos = avisos::Servicio::default();
+    let estado = Estado {
+        rutas: rutas.clone(),
+        red,
+        db: db.clone(),
+        avisos: servicio_avisos.clone(),
+        copia_elegida: Mutex::new(None),
+        importacion: Mutex::new(None),
+        enlace: Arc::new(sincronizacion::enlace::Enlace::default()),
+        enlace_hub: Arc::clone(&servicio_hub),
+        frecuencia_copia,
+    };
+
+    let constructor = tauri::Builder::default();
+    // Primero: abrir la aplicación otra vez trae al frente la que ya está. Con un
+    // perfil de prueba aislado (`NB_SELFCARE_TEST_DIR`) no se participa: la copia
+    // de prueba no debe cederle el control a la sesión real del usuario.
+    let constructor = if std::env::var_os(paths::TEST_DIR_ENV).is_some() {
+        constructor
+    } else {
+        constructor.plugin(tauri_plugin_single_instance::init(|app, _, _| {
+            bandeja::mostrar(app)
+        }))
+    };
+    let aplicacion = constructor
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            Some(vec!["--en-segundo-plano"]),
+        ))
+        .plugin(net::plugin_de_actualizaciones())
+        .manage(estado)
+        .setup(move |app| {
+            if let Some(recurso) = frecuencia_para_ventana {
+                hub_setup.iniciar(app.handle().clone(), rutas_hub, recurso.clone());
+                frecuencia_compartida::escuchar(app.handle().clone(), recurso);
+            }
+            crate::ventana::programar_red_de_seguridad(app.handle().clone());
+            bandeja::poner(app.handle(), servicio_avisos.clone());
+            // Abierta al iniciar sesión: se queda en la bandeja sin ventana.
+            if std::env::args().any(|a| a == "--en-segundo-plano") {
+                crate::ventana::no_mostrar_al_arrancar();
+            }
+            let app_avisos = app.handle().clone();
+            servicio_avisos.arrancar(db.clone(), move |aviso, titulo, cuerpo| {
+                use tauri::Emitter;
+                notificar(&app_avisos, &titulo, &cuerpo);
+                let _ = app_avisos.emit("avisos:aviso", aviso);
+            });
+            // El enlace con el teléfono se reabre solo si la persona ya lo permitió.
+            {
+                use tauri::Manager;
+                let app_enlace = app.handle().clone();
+                tauri::async_runtime::spawn(async move {
+                    let e = app_enlace.state::<Estado>();
+                    let _ = comandos::abrir_enlace(&app_enlace, &e).await;
+                });
+            }
+            let (d, r) = (db.clone(), rutas.clone());
+            let _ = std::thread::Builder::new()
+                .name("copia-automatica".into())
+                .spawn(move || {
+                    // Al abrir, la aplicación ya lee: la copia espera a que eso pase.
+                    std::thread::sleep(std::time::Duration::from_secs(90));
+                    loop {
+                        if let Err(error) = copia::automatica_si_toca(&d, &r) {
+                            tracing::warn!(
+                                codigo = error.code(),
+                                "no se pudo hacer la copia automática"
+                            );
+                        }
+                        std::thread::sleep(std::time::Duration::from_secs(6 * 3600));
+                    }
+                });
+            Ok(())
+        })
+        // Con "Seguir en la bandeja", cerrar la ventana la esconde: los avisos
+        // siguen llegando. Si no, cerrar es salir.
+        .on_window_event(move |ventana, evento| {
+            use tauri::Manager;
+            if ventana.label() != "main" {
+                return;
+            }
+            if let tauri::WindowEvent::CloseRequested { api, .. } = evento {
+                let seguir = ventana
+                    .app_handle()
+                    .try_state::<Estado>()
+                    .and_then(|e| preferencias::avisos(&e.db).ok())
+                    .is_some_and(|a| a.seguir_en_bandeja);
+                if seguir && ventana.app_handle().tray_by_id("nb-selfcare").is_some() {
+                    api.prevent_close();
+                    let _ = ventana.hide();
+                } else {
+                    ventana.app_handle().exit(0);
+                }
+            }
+        })
+        .invoke_handler(tauri::generate_handler![
+            comandos::salud,
+            comandos::registrar_ventana_no_visible,
+            comandos::arranque_en_segundo_plano,
+            comandos::apariencia,
+            comandos::guardar_preferencia,
+            comandos::avisos_ajustes,
+            comandos::guardar_avisos,
+            comandos::avisos_posponer,
+            comandos::politica_red,
+            comandos::cambiar_politica_red,
+            comandos::inicio_con_sistema,
+            comandos::actualizacion_buscar,
+            comandos::actualizacion_instalar,
+            comandos::hoy,
+            comandos::perfil_bienvenida,
+            comandos::perfil_cambiar,
+            comandos::comida_dia,
+            comandos::comida_buscar,
+            comandos::comida_alimento,
+            comandos::comida_registrar,
+            comandos::comida_proponer,
+            comandos::comida_registrar_frase,
+            comandos::comida_repetir_ayer,
+            comandos::comida_borrar,
+            comandos::comida_favorito,
+            comandos::comida_crear,
+            comandos::comida_beber,
+            comandos::comida_borrar_vaso,
+            comandos::comida_combos,
+            comandos::comida_guardar_combo,
+            comandos::comida_registrar_combo,
+            comandos::comida_borrar_combo,
+            comandos::comida_codigo,
+            comandos::cuerpo_resumen,
+            comandos::cuerpo_pesar,
+            comandos::cuerpo_parece_de_otra_persona,
+            comandos::cuerpo_cinta,
+            comandos::cuerpo_borrar,
+            comandos::cuerpo_entrenar,
+            comandos::cuerpo_borrar_entreno,
+            comandos::cuerpo_calibrar,
+            comandos::ayuno_estado,
+            comandos::ayuno_comprobar,
+            comandos::ayuno_empezar,
+            comandos::ayuno_terminar,
+            comandos::ayuno_ajustar,
+            comandos::ayuno_borrar,
+            comandos::cuidado_resumen,
+            comandos::tratamiento_guardar,
+            comandos::tratamiento_estado,
+            comandos::tratamiento_reponer,
+            comandos::toma_marcar,
+            comandos::habito_crear,
+            comandos::habito_quitar,
+            comandos::habito_marcar,
+            comandos::sesion_completar,
+            comandos::vital_medir,
+            comandos::sintoma_registrar,
+            comandos::chequeo_hecho,
+            comandos::chequeo_ajustar,
+            comandos::sustancia_consumir,
+            comandos::sustancia_borrar,
+            comandos::libre_crear,
+            comandos::libre_ganas,
+            comandos::libre_reiniciar,
+            comandos::libre_celebrar,
+            comandos::libre_quitar,
+            comandos::bienestar_guardar,
+            comandos::diario_entradas,
+            comandos::diario_escribir,
+            comandos::diario_borrar,
+            comandos::diario_sugerir,
+            comandos::noche_anotar,
+            comandos::cafeina_tomar,
+            comandos::ciclo,
+            comandos::ciclo_empezar,
+            comandos::hub_estado,
+            comandos::hub_responder,
+            comandos::hub_revocar,
+            comandos::hub_permitir_solicitudes,
+            comandos::copia_frecuencia,
+            comandos::copia_frecuencia_estado,
+            comandos::copia_exportar,
+            comandos::copia_elegir,
+            comandos::copia_restaurar,
+            comandos::recetas,
+            comandos::receta_crear,
+            comandos::receta_registrar,
+            comandos::receta_borrar,
+            comandos::evolucion,
+            comandos::historial,
+            comandos::historial_borrar,
+            comandos::red_permisos,
+            comandos::red_permitir,
+            comandos::enlace_estado,
+            comandos::enlace_activar,
+            comandos::enlace_invitar,
+            comandos::enlace_revocar,
+            comandos::sincronizacion_conflictos,
+            comandos::sincronizacion_resolver,
+            comandos::cocina_recetas,
+            comandos::cocina_receta,
+            comandos::cocina_ingredientes,
+            comandos::cocina_despensa,
+            comandos::cocina_registrar,
+            comandos::cocina_menu,
+            comandos::cocina_ayudante,
+            comandos::cocina_banco,
+            comandos::plan_semana,
+            comandos::plan_poner,
+            comandos::plan_quitar,
+            comandos::plan_rellenar,
+            comandos::compra_lista,
+            comandos::compra_precio,
+            comandos::compra_marcar,
+            comandos::compra_exportar,
+            comandos::ejercicios,
+            comandos::rutinas,
+            comandos::rutina_analizar,
+            comandos::rutina_guardar,
+            comandos::rutina_borrar,
+            comandos::rutina_al_movil,
+            comandos::rutina_exportar,
+            comandos::carpeta,
+            comandos::analitica_anotar,
+            comandos::analitica_borrar,
+            comandos::pregunta_anotar,
+            comandos::pregunta_estado,
+            comandos::consulta_pdf,
+            comandos::causas,
+            comandos::causas_simular,
+            comandos::resumen_pdf,
+            comandos::importar_elegir,
+            comandos::importar_confirmar,
+            comandos::importar_descartar,
+            comandos::composicion_guardar,
+            comandos::composiciones,
+            comandos::digestion_anotar,
+            comandos::digestiones,
+            comandos::digestion_borrar,
+            comandos::diario_foto_poner,
+            comandos::diario_foto,
+            comandos::diario_foto_quitar,
+            comandos::perfil_foto_poner,
+            comandos::perfil_foto,
+            comandos::protocolo,
+            comandos::protocolo_guardar,
+        ])
+        .build(tauri::generate_context!())
+        .expect("no se pudo arrancar la ventana de NB SelfCare");
+
+    aplicacion.run(|app, evento| {
+        if let tauri::RunEvent::Exit = evento {
+            use tauri::Manager;
+            if let Some(e) = app.try_state::<Estado>() {
+                e.enlace_hub.detener();
+            }
+        }
+    });
+    servicio_hub.unir();
+}
