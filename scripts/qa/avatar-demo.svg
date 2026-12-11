@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Avatar ilustrado de la persona de demostración de la suite: obra propia, plana y sin rasgos reales. -->
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5f6f7f"/>
+      <stop offset="0.6" stop-color="#8b8579"/>
+      <stop offset="1" stop-color="#c79a6b"/>
+    </linearGradient>
+    <clipPath id="circulo"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+  <g clip-path="url(#circulo)">
+    <rect width="512" height="512" fill="url(#cielo)"/>
+    <path d="M60 512c8-92 78-150 196-150s188 58 196 150z" fill="#263241"/>
+    <path d="M214 330h84v44c-12 22-72 22-84 0z" fill="#e2b896"/>
+    <path d="M214 362c18 26 66 26 84 0l20 18-62 46-62-46z" fill="#f4f1ec"/>
+    <path d="M256 410l-18 102h36z" fill="#1c2531"/>
+    <rect x="172" y="150" width="168" height="196" rx="70" fill="#ecc4a2"/>
+    <ellipse cx="170" cy="252" rx="14" ry="24" fill="#e2b896"/>
+    <ellipse cx="342" cy="252" rx="14" ry="24" fill="#e2b896"/>
+    <path d="M164 236c-10-78 34-126 92-126s104 48 92 126c-6-34-18-58-36-70-28 16-86 20-140 4-6 18-8 40-8 66z" fill="#3b2a20"/>
+  </g>
+</svg>
