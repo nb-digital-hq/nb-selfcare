@@ -1,0 +1,883 @@
+[
+  {
+    "id": "avena_platano_canela",
+    "nombre": {
+      "es": "Avena cremosa con plátano",
+      "en": "Creamy oats with banana",
+      "pt": "Aveia cremosa com banana"
+    },
+    "momento": "breakfast",
+    "minutos": 10,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 1,
+    "ingredientes": [
+      ["Rolled oats", 50],
+      ["Whole milk", 200],
+      ["Ripe banana", 100],
+      ["Chia seeds", 10]
+    ],
+    "pasos": {
+      "es": [
+        "Pon la avena y la leche en una olla pequeña.",
+        "Cocina a fuego bajo removiendo hasta que espese.",
+        "Sirve con el plátano en rodajas y la chía por encima."
+      ],
+      "en": [
+        "Put the oats and milk in a small pot.",
+        "Cook on low heat, stirring until it thickens.",
+        "Serve topped with sliced banana and chia."
+      ],
+      "pt": [
+        "Coloque a aveia e o leite numa panela pequena.",
+        "Cozinhe em fogo baixo mexendo até engrossar.",
+        "Sirva com banana em rodelas e chia por cima."
+      ]
+    },
+    "temporizadores": [0, 6, 0]
+  },
+  {
+    "id": "huevos_espinaca_tostada",
+    "nombre": {
+      "es": "Huevos revueltos con espinaca y pan integral",
+      "en": "Scrambled eggs with spinach on whole wheat toast",
+      "pt": "Ovos mexidos com espinafre e pão integral"
+    },
+    "momento": "breakfast",
+    "minutos": 10,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 1,
+    "ingredientes": [
+      ["Whole egg, boiled or scrambled", 100],
+      ["Raw spinach", 40],
+      ["Whole wheat sandwich bread", 50],
+      ["Extra virgin olive oil", 5]
+    ],
+    "pasos": {
+      "es": [
+        "Calienta el aceite en una sartén y saltea la espinaca un minuto.",
+        "Añade los huevos batidos y remueve suave hasta que cuajen.",
+        "Tuesta el pan y sirve los huevos encima."
+      ],
+      "en": [
+        "Warm the oil in a pan and sauté the spinach for a minute.",
+        "Add the beaten eggs and stir gently until set.",
+        "Toast the bread and serve the eggs on top."
+      ],
+      "pt": [
+        "Aqueça o azeite numa frigideira e refogue o espinafre por um minuto.",
+        "Junte os ovos batidos e mexa com calma até firmarem.",
+        "Torre o pão e sirva os ovos por cima."
+      ]
+    },
+    "temporizadores": [1, 3, 0]
+  },
+  {
+    "id": "yogur_frutos_rojos_granola",
+    "nombre": {
+      "es": "Yogur griego con frutos rojos y granola",
+      "en": "Greek yogurt with berries and granola",
+      "pt": "Iogurte grego com frutas vermelhas e granola"
+    },
+    "momento": "breakfast",
+    "minutos": 5,
+    "dificultad": 1,
+    "costo": 2,
+    "raciones": 1,
+    "ingredientes": [
+      ["Plain Greek yogurt, unsweetened", 170],
+      ["Strawberries", 80],
+      ["Blueberries", 50],
+      ["Granola", 30]
+    ],
+    "pasos": {
+      "es": [
+        "Sirve el yogur en un bol.",
+        "Lava y corta las fresas.",
+        "Añade la fruta y la granola justo antes de comer."
+      ],
+      "en": [
+        "Spoon the yogurt into a bowl.",
+        "Wash and slice the strawberries.",
+        "Add the fruit and granola just before eating."
+      ],
+      "pt": [
+        "Coloque o iogurte numa tigela.",
+        "Lave e corte os morangos.",
+        "Junte a fruta e a granola logo antes de comer."
+      ]
+    },
+    "temporizadores": [0, 0, 0]
+  },
+  {
+    "id": "arepa_queso_aguacate",
+    "nombre": {
+      "es": "Arepa con queso fresco y aguacate",
+      "en": "Arepa with fresh cheese and avocado",
+      "pt": "Arepa com queijo fresco e abacate"
+    },
+    "momento": "breakfast",
+    "minutos": 15,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 1,
+    "ingredientes": [
+      ["Traditional white corn arepa", 100],
+      ["Fresh white cheese", 50],
+      ["Hass avocado", 60],
+      ["Tomato", 50]
+    ],
+    "pasos": {
+      "es": [
+        "Calienta la arepa en una sartén sin aceite por ambos lados.",
+        "Ábrela y rellena con el queso.",
+        "Añade el aguacate y el tomate en láminas."
+      ],
+      "en": [
+        "Warm the arepa in a dry pan on both sides.",
+        "Open it and fill it with the cheese.",
+        "Add sliced avocado and tomato."
+      ],
+      "pt": [
+        "Aqueça a arepa numa frigideira sem óleo dos dois lados.",
+        "Abra e recheie com o queijo.",
+        "Junte abacate e tomate fatiados."
+      ]
+    },
+    "temporizadores": [8, 0, 0]
+  },
+  {
+    "id": "pollo_arroz_brocoli",
+    "nombre": {
+      "es": "Pollo a la plancha con arroz y brócoli",
+      "en": "Grilled chicken with rice and broccoli",
+      "pt": "Frango grelhado com arroz e brócolis"
+    },
+    "momento": "lunch",
+    "minutos": 30,
+    "dificultad": 1,
+    "costo": 2,
+    "raciones": 2,
+    "ingredientes": [
+      ["Grilled chicken breast", 300],
+      ["Cooked white rice", 300],
+      ["Steamed broccoli", 250],
+      ["Extra virgin olive oil", 10],
+      ["Garlic", 6]
+    ],
+    "pasos": {
+      "es": [
+        "Pon a cocinar el arroz.",
+        "Cocina el brócoli al vapor.",
+        "Haz el pollo a la plancha con el ajo picado y un poco de aceite.",
+        "Sirve todo junto en el plato."
+      ],
+      "en": [
+        "Start cooking the rice.",
+        "Steam the broccoli.",
+        "Grill the chicken with chopped garlic and a little oil.",
+        "Serve everything together."
+      ],
+      "pt": [
+        "Coloque o arroz para cozinhar.",
+        "Cozinhe o brócolis no vapor.",
+        "Grelhe o frango com alho picado e um pouco de azeite.",
+        "Sirva tudo junto."
+      ]
+    },
+    "temporizadores": [18, 6, 10, 0]
+  },
+  {
+    "id": "salmon_batata_esparragos",
+    "nombre": {
+      "es": "Salmón con batata y espárragos",
+      "en": "Salmon with sweet potato and asparagus",
+      "pt": "Salmão com batata-doce e aspargos"
+    },
+    "momento": "dinner",
+    "minutos": 35,
+    "dificultad": 2,
+    "costo": 3,
+    "raciones": 2,
+    "ingredientes": [
+      ["Grilled salmon", 260],
+      ["Baked sweet potato", 300],
+      ["Cooked asparagus", 200],
+      ["Extra virgin olive oil", 10],
+      ["Lemon (juice)", 15]
+    ],
+    "pasos": {
+      "es": [
+        "Hornea la batata en trozos hasta que esté tierna.",
+        "Cocina los espárragos en la sartén con un poco de aceite.",
+        "Haz el salmón a la plancha por ambos lados.",
+        "Sirve con unas gotas de limón."
+      ],
+      "en": [
+        "Bake the sweet potato in chunks until tender.",
+        "Cook the asparagus in the pan with a little oil.",
+        "Grill the salmon on both sides.",
+        "Serve with a few drops of lemon."
+      ],
+      "pt": [
+        "Asse a batata-doce em pedaços até ficar macia.",
+        "Cozinhe os aspargos na frigideira com um pouco de azeite.",
+        "Grelhe o salmão dos dois lados.",
+        "Sirva com algumas gotas de limão."
+      ]
+    },
+    "temporizadores": [25, 6, 8, 0]
+  },
+  {
+    "id": "lentejas_guisadas",
+    "nombre": {
+      "es": "Lentejas guisadas con verduras",
+      "en": "Lentil stew with vegetables",
+      "pt": "Lentilhas ensopadas com legumes"
+    },
+    "momento": "lunch",
+    "minutos": 40,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 4,
+    "ingredientes": [
+      ["Cooked lentils", 600],
+      ["Raw carrot", 120],
+      ["Onion", 100],
+      ["Tomato", 150],
+      ["Garlic", 8],
+      ["Extra virgin olive oil", 15]
+    ],
+    "pasos": {
+      "es": [
+        "Pica la cebolla, el ajo, la zanahoria y el tomate.",
+        "Sofríe la cebolla y el ajo en el aceite.",
+        "Añade la zanahoria y el tomate y cocina unos minutos.",
+        "Agrega las lentejas con un poco de agua y deja hervir a fuego suave."
+      ],
+      "en": [
+        "Chop the onion, garlic, carrot and tomato.",
+        "Sauté the onion and garlic in the oil.",
+        "Add the carrot and tomato and cook a few minutes.",
+        "Add the lentils with a little water and simmer."
+      ],
+      "pt": [
+        "Pique a cebola, o alho, a cenoura e o tomate.",
+        "Refogue a cebola e o alho no azeite.",
+        "Junte a cenoura e o tomate e cozinhe alguns minutos.",
+        "Acrescente as lentilhas com um pouco de água e deixe ferver em fogo baixo."
+      ]
+    },
+    "temporizadores": [0, 5, 6, 20]
+  },
+  {
+    "id": "ensalada_garbanzos",
+    "nombre": {
+      "es": "Ensalada de garbanzos, pepino y tomate",
+      "en": "Chickpea, cucumber and tomato salad",
+      "pt": "Salada de grão-de-bico, pepino e tomate"
+    },
+    "momento": "lunch",
+    "minutos": 10,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 2,
+    "ingredientes": [
+      ["Cooked chickpeas", 300],
+      ["Cucumber", 150],
+      ["Tomato", 150],
+      ["Onion", 40],
+      ["Extra virgin olive oil", 15],
+      ["Lemon (juice)", 20]
+    ],
+    "pasos": {
+      "es": [
+        "Escurre y enjuaga los garbanzos.",
+        "Corta el pepino, el tomate y la cebolla en trozos pequeños.",
+        "Mezcla todo con el aceite y el limón."
+      ],
+      "en": [
+        "Drain and rinse the chickpeas.",
+        "Dice the cucumber, tomato and onion.",
+        "Toss everything with the oil and lemon."
+      ],
+      "pt": [
+        "Escorra e lave o grão-de-bico.",
+        "Corte o pepino, o tomate e a cebola em pedaços pequenos.",
+        "Misture tudo com o azeite e o limão."
+      ]
+    },
+    "temporizadores": [0, 0, 0]
+  },
+  {
+    "id": "tortilla_verduras",
+    "nombre": {
+      "es": "Tortilla de huevo con verduras",
+      "en": "Vegetable omelette",
+      "pt": "Omelete de legumes"
+    },
+    "momento": "dinner",
+    "minutos": 15,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 1,
+    "ingredientes": [
+      ["Whole egg, boiled or scrambled", 150],
+      ["Red bell pepper", 50],
+      ["Onion", 30],
+      ["Mushrooms", 60],
+      ["Extra virgin olive oil", 5]
+    ],
+    "pasos": {
+      "es": [
+        "Corta el pimentón, la cebolla y los champiñones.",
+        "Saltéalos en el aceite hasta que se ablanden.",
+        "Vierte los huevos batidos y cocina a fuego bajo con tapa."
+      ],
+      "en": [
+        "Slice the pepper, onion and mushrooms.",
+        "Sauté them in the oil until soft.",
+        "Pour in the beaten eggs and cook covered on low heat."
+      ],
+      "pt": [
+        "Corte o pimentão, a cebola e os cogumelos.",
+        "Refogue no azeite até amolecerem.",
+        "Despeje os ovos batidos e cozinhe tampado em fogo baixo."
+      ]
+    },
+    "temporizadores": [0, 5, 5]
+  },
+  {
+    "id": "pasta_atun_tomate",
+    "nombre": {
+      "es": "Pasta integral con atún y tomate",
+      "en": "Whole wheat pasta with tuna and tomato",
+      "pt": "Macarrão integral com atum e tomate"
+    },
+    "momento": "lunch",
+    "minutos": 20,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 2,
+    "ingredientes": [
+      ["Cooked whole wheat pasta", 360],
+      ["Tuna in water (drained)", 160],
+      ["Tomato", 250],
+      ["Garlic", 6],
+      ["Extra virgin olive oil", 10]
+    ],
+    "pasos": {
+      "es": [
+        "Cuece la pasta según el paquete.",
+        "Sofríe el ajo y añade el tomate picado hasta hacer una salsa.",
+        "Agrega el atún y mezcla con la pasta escurrida."
+      ],
+      "en": [
+        "Cook the pasta as the package says.",
+        "Sauté the garlic and add chopped tomato to make a sauce.",
+        "Stir in the tuna and toss with the drained pasta."
+      ],
+      "pt": [
+        "Cozinhe o macarrão conforme a embalagem.",
+        "Refogue o alho e junte o tomate picado até formar um molho.",
+        "Acrescente o atum e misture com o macarrão escorrido."
+      ]
+    },
+    "temporizadores": [10, 8, 0]
+  },
+  {
+    "id": "frijoles_arroz_huevo",
+    "nombre": {
+      "es": "Frijoles con arroz, huevo y plátano",
+      "en": "Beans with rice, egg and plantain",
+      "pt": "Feijão com arroz, ovo e banana-da-terra"
+    },
+    "momento": "lunch",
+    "minutos": 30,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 2,
+    "ingredientes": [
+      ["Cooked red beans", 300],
+      ["Cooked white rice", 300],
+      ["Whole egg, boiled or scrambled", 100],
+      ["Fried ripe plantain", 120],
+      ["Hass avocado", 60]
+    ],
+    "pasos": {
+      "es": [
+        "Calienta los frijoles a fuego suave.",
+        "Prepara el arroz.",
+        "Fríe los huevos y el plátano en rodajas.",
+        "Sirve con aguacate."
+      ],
+      "en": [
+        "Warm the beans gently.",
+        "Make the rice.",
+        "Fry the eggs and the sliced plantain.",
+        "Serve with avocado."
+      ],
+      "pt": [
+        "Aqueça o feijão em fogo baixo.",
+        "Prepare o arroz.",
+        "Frite os ovos e a banana-da-terra em rodelas.",
+        "Sirva com abacate."
+      ]
+    },
+    "temporizadores": [10, 18, 6, 0]
+  },
+  {
+    "id": "pescado_blanco_verduras",
+    "nombre": {
+      "es": "Pescado blanco al horno con calabacín",
+      "en": "Baked white fish with zucchini",
+      "pt": "Peixe branco assado com abobrinha"
+    },
+    "momento": "dinner",
+    "minutos": 25,
+    "dificultad": 1,
+    "costo": 2,
+    "raciones": 2,
+    "ingredientes": [
+      ["Cooked white fish (hake, cod)", 300],
+      ["Zucchini", 250],
+      ["Tomato", 150],
+      ["Extra virgin olive oil", 10],
+      ["Lemon (juice)", 15]
+    ],
+    "pasos": {
+      "es": [
+        "Enciende el horno a temperatura media.",
+        "Pon el calabacín y el tomate en rodajas en una bandeja con el aceite.",
+        "Coloca el pescado encima con limón y hornea."
+      ],
+      "en": [
+        "Heat the oven to medium.",
+        "Lay sliced zucchini and tomato in a tray with the oil.",
+        "Place the fish on top with lemon and bake."
+      ],
+      "pt": [
+        "Ligue o forno em temperatura média.",
+        "Coloque a abobrinha e o tomate em rodelas numa assadeira com o azeite.",
+        "Ponha o peixe por cima com limão e asse."
+      ]
+    },
+    "temporizadores": [0, 0, 18]
+  },
+  {
+    "id": "tofu_salteado_verduras",
+    "nombre": {
+      "es": "Tofu salteado con verduras y arroz integral",
+      "en": "Stir-fried tofu with vegetables and brown rice",
+      "pt": "Tofu salteado com legumes e arroz integral"
+    },
+    "momento": "dinner",
+    "minutos": 25,
+    "dificultad": 2,
+    "costo": 2,
+    "raciones": 2,
+    "ingredientes": [
+      ["Firm tofu", 250],
+      ["Cooked brown rice", 300],
+      ["Red bell pepper", 100],
+      ["Steamed broccoli", 150],
+      ["Soy sauce", 20],
+      ["Vegetable oil (sunflower, canola)", 10]
+    ],
+    "pasos": {
+      "es": [
+        "Prepara el arroz integral.",
+        "Corta el tofu en cubos y dóralo en el aceite.",
+        "Añade el pimentón y el brócoli y saltea a fuego alto.",
+        "Termina con la salsa de soya y sirve con el arroz."
+      ],
+      "en": [
+        "Make the brown rice.",
+        "Cube the tofu and brown it in the oil.",
+        "Add the pepper and broccoli and stir-fry on high heat.",
+        "Finish with soy sauce and serve with the rice."
+      ],
+      "pt": [
+        "Prepare o arroz integral.",
+        "Corte o tofu em cubos e doure no óleo.",
+        "Junte o pimentão e o brócolis e salteie em fogo alto.",
+        "Finalize com shoyu e sirva com o arroz."
+      ]
+    },
+    "temporizadores": [25, 6, 4, 0]
+  },
+  {
+    "id": "sopa_verduras_pollo",
+    "nombre": {
+      "es": "Sopa de pollo y verduras",
+      "en": "Chicken and vegetable soup",
+      "pt": "Sopa de frango com legumes"
+    },
+    "momento": "dinner",
+    "minutos": 45,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 4,
+    "ingredientes": [
+      ["Cooked chicken thigh (skinless)", 300],
+      ["Boiled potato with skin", 300],
+      ["Raw carrot", 150],
+      ["Onion", 100],
+      ["Cooked pumpkin", 200],
+      ["Garlic", 6]
+    ],
+    "pasos": {
+      "es": [
+        "Pica todas las verduras en trozos medianos.",
+        "Hierve el pollo con la cebolla y el ajo en agua.",
+        "Añade la papa, la zanahoria y la ahuyama.",
+        "Cocina a fuego suave hasta que todo esté tierno."
+      ],
+      "en": [
+        "Chop all the vegetables into medium pieces.",
+        "Boil the chicken with onion and garlic in water.",
+        "Add the potato, carrot and pumpkin.",
+        "Simmer until everything is tender."
+      ],
+      "pt": [
+        "Pique todos os legumes em pedaços médios.",
+        "Ferva o frango com cebola e alho em água.",
+        "Junte a batata, a cenoura e a abóbora.",
+        "Cozinhe em fogo baixo até tudo ficar macio."
+      ]
+    },
+    "temporizadores": [0, 15, 0, 20]
+  },
+  {
+    "id": "wrap_pavo_hummus",
+    "nombre": {
+      "es": "Wrap de pavo con hummus",
+      "en": "Turkey and hummus wrap",
+      "pt": "Wrap de peru com homus"
+    },
+    "momento": "lunch",
+    "minutos": 10,
+    "dificultad": 1,
+    "costo": 2,
+    "raciones": 1,
+    "ingredientes": [
+      ["Flour tortilla", 60],
+      ["Roast turkey breast", 80],
+      ["Hummus", 40],
+      ["Lettuce", 30],
+      ["Tomato", 50]
+    ],
+    "pasos": {
+      "es": [
+        "Unta el hummus sobre la tortilla.",
+        "Añade el pavo, la lechuga y el tomate.",
+        "Enrolla bien apretado y corta por la mitad."
+      ],
+      "en": [
+        "Spread the hummus over the tortilla.",
+        "Add the turkey, lettuce and tomato.",
+        "Roll tightly and cut in half."
+      ],
+      "pt": [
+        "Espalhe o homus sobre a tortilha.",
+        "Junte o peru, a alface e o tomate.",
+        "Enrole bem apertado e corte ao meio."
+      ]
+    },
+    "temporizadores": [0, 0, 0]
+  },
+  {
+    "id": "batido_proteina_fruta",
+    "nombre": {
+      "es": "Batido de leche con fresas y avena",
+      "en": "Strawberry oat milk shake",
+      "pt": "Vitamina de morango com aveia"
+    },
+    "momento": "snack",
+    "minutos": 5,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 1,
+    "ingredientes": [
+      ["Skim milk", 250],
+      ["Strawberries", 120],
+      ["Rolled oats", 25],
+      ["Plain Greek yogurt, unsweetened", 100]
+    ],
+    "pasos": {
+      "es": ["Pon todo en la licuadora.", "Licúa hasta que quede liso.", "Sirve frío."],
+      "en": ["Put everything in the blender.", "Blend until smooth.", "Serve cold."],
+      "pt": ["Coloque tudo no liquidificador.", "Bata até ficar liso.", "Sirva gelado."]
+    },
+    "temporizadores": [0, 1, 0]
+  },
+  {
+    "id": "manzana_mantequilla_mani",
+    "nombre": {
+      "es": "Manzana con mantequilla de maní",
+      "en": "Apple with peanut butter",
+      "pt": "Maçã com pasta de amendoim"
+    },
+    "momento": "snack",
+    "minutos": 3,
+    "dificultad": 1,
+    "costo": 1,
+    "raciones": 1,
+    "ingredientes": [["Apple with skin", 180], ["Peanut butter", 20]],
+    "pasos": {
+      "es": ["Lava y corta la manzana en gajos.", "Sirve con la mantequilla de maní para untar."],
+      "en": ["Wash and slice the apple.", "Serve with peanut butter for dipping."],
+      "pt": ["Lave e corte a maçã em gomos.", "Sirva com pasta de amendoim para passar."]
+    },
+    "temporizadores": [0, 0]
+  },
+  {
+    "id": "carne_papa_ensalada",
+    "nombre": {
+      "es": "Carne de res con papa y ensalada",
+      "en": "Beef with potato and salad",
+      "pt": "Carne bovina com batata e salada"
+    },
+    "momento": "lunch",
+    "minutos": 30,
+    "dificultad": 2,
+    "costo": 3,
+    "raciones": 2,
+    "ingredientes": [
+      ["Lean beef (sirloin)", 280],
+      ["Boiled potato with skin", 350],
+      ["Lettuce", 80],
+      ["Tomato", 150],
+      ["Extra virgin olive oil", 10]
+    ],
+    "pasos": {
+      "es": [
+        "Hierve las papas con piel hasta que estén tiernas.",
+        "Haz la carne a la plancha al punto que prefieras.",
+        "Prepara la ensalada con lechuga, tomate y aceite."
+      ],
+      "en": [
+        "Boil the potatoes in their skins until tender.",
+        "Grill the beef to your liking.",
+        "Make the salad with lettuce, tomato and oil."
+      ],
+      "pt": [
+        "Cozinhe as batatas com casca até ficarem macias.",
+        "Grelhe a carne no ponto que preferir.",
+        "Prepare a salada com alface, tomate e azeite."
+      ]
+    },
+    "temporizadores": [20, 8, 0]
+  },
+  {
+    "id": "quinoa_vegetales",
+    "nombre": {
+      "es": "Bol de quinoa con garbanzos y aguacate",
+      "en": "Quinoa bowl with chickpeas and avocado",
+      "pt": "Tigela de quinoa com grão-de-bico e abacate"
+    },
+    "momento": "lunch",
+    "minutos": 20,
+    "dificultad": 1,
+    "costo": 2,
+    "raciones": 2,
+    "ingredientes": [
+      ["Cooked quinoa", 300],
+      ["Cooked chickpeas", 200],
+      ["Hass avocado", 120],
+      ["Kale", 60],
+      ["Lemon (juice)", 20],
+      ["Extra virgin olive oil", 10]
+    ],
+    "pasos": {
+      "es": [
+        "Cuece la quinoa enjuagada en el doble de agua.",
+        "Pica la col rizada fina y aliña con limón y aceite.",
+        "Monta el bol con quinoa, garbanzos, col y aguacate."
+      ],
+      "en": [
+        "Cook the rinsed quinoa in twice its volume of water.",
+        "Finely chop the kale and dress with lemon and oil.",
+        "Build the bowl with quinoa, chickpeas, kale and avocado."
+      ],
+      "pt": [
+        "Cozinhe a quinoa lavada no dobro de água.",
+        "Pique a couve fininha e tempere com limão e azeite.",
+        "Monte a tigela com quinoa, grão-de-bico, couve e abacate."
+      ]
+    },
+    "temporizadores": [15, 0, 0]
+  },
+  {
+    "id": "camarones_ajo_arroz",
+    "nombre": {
+      "es": "Camarones al ajillo con arroz",
+      "en": "Garlic shrimp with rice",
+      "pt": "Camarão no alho com arroz"
+    },
+    "momento": "dinner",
+    "minutos": 25,
+    "dificultad": 2,
+    "costo": 3,
+    "raciones": 2,
+    "ingredientes": [
+      ["Cooked shrimp", 250],
+      ["Cooked white rice", 300],
+      ["Garlic", 12],
+      ["Extra virgin olive oil", 15],
+      ["Lemon (juice)", 15]
+    ],
+    "pasos": {
+      "es": [
+        "Prepara el arroz.",
+        "Dora el ajo laminado en el aceite sin que se queme.",
+        "Añade los camarones y saltea dos minutos con limón."
+      ],
+      "en": [
+        "Make the rice.",
+        "Gently brown the sliced garlic in the oil without burning it.",
+        "Add the shrimp and sauté two minutes with lemon."
+      ],
+      "pt": [
+        "Prepare o arroz.",
+        "Doure o alho fatiado no azeite sem queimar.",
+        "Junte o camarão e salteie dois minutos com limão."
+      ]
+    },
+    "temporizadores": [18, 2, 2]
+  },
+  {
+    "id": "pure_coliflor_pollo",
+    "nombre": {
+      "es": "Muslos de pollo con puré de coliflor",
+      "en": "Chicken thighs with cauliflower mash",
+      "pt": "Sobrecoxa com purê de couve-flor"
+    },
+    "momento": "dinner",
+    "minutos": 35,
+    "dificultad": 2,
+    "costo": 2,
+    "raciones": 2,
+    "ingredientes": [
+      ["Cooked chicken thigh (skinless)", 280],
+      ["Cooked cauliflower", 400],
+      ["Salted butter", 10],
+      ["Garlic", 6],
+      ["Cooked green beans", 150]
+    ],
+    "pasos": {
+      "es": [
+        "Hornea los muslos de pollo con ajo.",
+        "Cuece la coliflor y tritúrala con la mantequilla.",
+        "Cocina las habichuelas al vapor y sirve todo junto."
+      ],
+      "en": [
+        "Roast the chicken thighs with garlic.",
+        "Boil the cauliflower and mash it with the butter.",
+        "Steam the green beans and serve everything together."
+      ],
+      "pt": [
+        "Asse as sobrecoxas com alho.",
+        "Cozinhe a couve-flor e amasse com a manteiga.",
+        "Cozinhe a vagem no vapor e sirva tudo junto."
+      ]
+    },
+    "temporizadores": [30, 12, 6]
+  },
+  {
+    "id": "tostada_aguacate_huevo",
+    "nombre": {
+      "es": "Tostada de aguacate con huevo cocido",
+      "en": "Avocado toast with boiled egg",
+      "pt": "Torrada de abacate com ovo cozido"
+    },
+    "momento": "breakfast",
+    "minutos": 12,
+    "dificultad": 1,
+    "costo": 2,
+    "raciones": 1,
+    "ingredientes": [
+      ["Whole wheat sandwich bread", 60],
+      ["Hass avocado", 70],
+      ["Whole egg, boiled or scrambled", 50],
+      ["Tomato", 40]
+    ],
+    "pasos": {
+      "es": [
+        "Cuece el huevo en agua hirviendo.",
+        "Tuesta el pan y aplasta el aguacate encima.",
+        "Añade el huevo en rodajas y el tomate."
+      ],
+      "en": [
+        "Boil the egg.",
+        "Toast the bread and mash the avocado on top.",
+        "Add the sliced egg and tomato."
+      ],
+      "pt": [
+        "Cozinhe o ovo em água fervente.",
+        "Torre o pão e amasse o abacate por cima.",
+        "Junte o ovo fatiado e o tomate."
+      ]
+    },
+    "temporizadores": [9, 0, 0]
+  },
+  {
+    "id": "frutas_queso_cottage",
+    "nombre": {
+      "es": "Queso cottage con piña y nueces",
+      "en": "Cottage cheese with pineapple and walnuts",
+      "pt": "Queijo cottage com abacaxi e nozes"
+    },
+    "momento": "snack",
+    "minutos": 5,
+    "dificultad": 1,
+    "costo": 2,
+    "raciones": 1,
+    "ingredientes": [["Cottage cheese", 150], ["Pineapple", 100], ["Walnuts", 15]],
+    "pasos": {
+      "es": ["Corta la piña en cubos.", "Sirve sobre el queso cottage con las nueces troceadas."],
+      "en": ["Dice the pineapple.", "Serve over the cottage cheese with chopped walnuts."],
+      "pt": ["Corte o abacaxi em cubos.", "Sirva sobre o cottage com as nozes picadas."]
+    },
+    "temporizadores": [0, 0]
+  },
+  {
+    "id": "cerdo_yuca_repollo",
+    "nombre": {
+      "es": "Lomo de cerdo con yuca y ensalada de repollo",
+      "en": "Pork loin with cassava and cabbage slaw",
+      "pt": "Lombo de porco com mandioca e salada de repolho"
+    },
+    "momento": "lunch",
+    "minutos": 40,
+    "dificultad": 2,
+    "costo": 2,
+    "raciones": 2,
+    "ingredientes": [
+      ["Roast pork loin", 260],
+      ["Boiled cassava", 300],
+      ["Cabbage", 150],
+      ["Raw carrot", 60],
+      ["Lemon (juice)", 20]
+    ],
+    "pasos": {
+      "es": [
+        "Cuece la yuca pelada en agua con sal hasta que esté blanda.",
+        "Asa el lomo de cerdo en la sartén o al horno.",
+        "Ralla el repollo y la zanahoria y aliña con limón."
+      ],
+      "en": [
+        "Boil the peeled cassava in salted water until soft.",
+        "Roast the pork loin in a pan or the oven.",
+        "Shred the cabbage and carrot and dress with lemon."
+      ],
+      "pt": [
+        "Cozinhe a mandioca descascada em água com sal até amolecer.",
+        "Asse o lombo na frigideira ou no forno.",
+        "Rale o repolho e a cenoura e tempere com limão."
+      ]
+    },
+    "temporizadores": [25, 15, 0]
+  }
+]

@@ -1,0 +1,267 @@
+/*
+ * Adaptadores de los roles canónicos de los lenguajes de diseño (`--nb-*`).
+ * La carcasa (barra lateral, barra superior, lienzo) usa exactamente las mismas
+ * reglas que NB Sound; al final van las de los controles propios de NB SelfCare.
+ */
+:root[data-style] .carcasa {
+  background: var(--nb-fondo-ventana);
+}
+:root[data-style] nav.lateral {
+  background: var(--nb-fondo-lateral);
+  margin: var(--nb-margen-lateral);
+  border: var(--nb-borde-lateral);
+  border-radius: var(--nb-radio-lateral);
+  box-shadow: var(--nb-sombra-lateral);
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+:root[data-style] .lienzo {
+  background: var(--nb-fondo-lienzo);
+  border: var(--nb-borde-lienzo);
+  border-radius: var(--nb-radio-lienzo);
+  margin: var(--nb-margen-carcasa);
+}
+:root[data-style] :is(.destino, .boton-colapso, .pestana-seccion) {
+  position: relative;
+  border-radius: var(--nb-radio-nav);
+}
+:root[data-style] header.superior {
+  background: transparent;
+}
+:root[data-style] .superior .caja {
+  border-radius: var(--nb-radio-busqueda);
+  border: var(--nb-borde-control);
+}
+:root[data-style] :is(.gatillo, .boton-anadir, .boton-karaoke, .boton-dispositivos, .hub-boton) {
+  border-radius: var(--nb-radio-control);
+}
+:root[data-style] :is(.menu-opciones, .menu[popover]) {
+  border: var(--nb-borde-flotante);
+  border-radius: var(--nb-radio-popover);
+  box-shadow: var(--nb-sombra-flotante);
+}
+:root[data-style] :is(.ajustes-detalle > section, .panel, .tarjeta-dato, .hero) {
+  border: var(--nb-borde-tarjeta);
+  border-radius: var(--nb-radio-tarjeta);
+  box-shadow: var(--nb-sombra-tarjeta);
+}
+:root[data-style] :is(input:not([type='checkbox'], [type='range']), textarea) {
+  border-radius: var(--nb-radio-campo);
+}
+:root[data-style='cupertino'] :is(.destino.activo, .ajustes-indice .pestana-seccion.activa),
+:root[data-style='cupertino'] .ajustes-indice .pestana-seccion.activa:hover:not(:disabled) {
+  background: var(--m3c-primary);
+  color: var(--m3c-on-primary);
+}
+:root[data-style='cupertino'] .destino.activo .icono {
+  color: var(--m3c-on-primary);
+}
+:root[data-style='fluent'] :is(.destino.activo, .ajustes-indice .pestana-seccion.activa),
+:root[data-style='fluent'] .ajustes-indice .pestana-seccion.activa:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--m3c-on-surface) 7%, transparent);
+  color: var(--m3c-on-surface);
+}
+:root[data-style='fluent'] :is(.destino.activo, .ajustes-indice .pestana-seccion.activa)::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 25%;
+  height: 50%;
+  width: 3px;
+  border-radius: var(--nb-radio-pleno);
+  background: var(--m3c-primary);
+}
+:root[data-style='fluent'] .superior .caja {
+  border-bottom: 2px solid var(--m3c-outline);
+}
+:root[data-style='fluent'] .superior .caja:focus-within {
+  border-bottom-color: var(--m3c-primary);
+}
+.contenido,
+nav.lateral,
+.menu-opciones,
+.ajustes-indice {
+  scrollbar-gutter: stable;
+}
+
+:root[data-style] :is(.tema, .tipografia) {
+  border-radius: var(--nb-radio-tarjeta);
+}
+:root[data-style] dialog button {
+  border-radius: var(--nb-radio-control);
+}
+
+:root[data-style='cupertino'] nav.lateral {
+  height: calc(100% - 1.5rem);
+  gap: var(--ns-espacio-2);
+}
+
+/* Controles propios de NB SelfCare. */
+:root[data-style] :is(.menu-opciones, .menu[popover]) {
+  border: var(--nb-borde-flotante);
+  border-radius: var(--nb-radio-popover);
+  box-shadow: var(--nb-sombra-flotante);
+}
+:root[data-style] :is(.ajustes-detalle > section, .tarjeta-dato, .hero) {
+  border: var(--nb-borde-tarjeta);
+  box-shadow: var(--nb-sombra-tarjeta);
+}
+:root[data-style] .hero {
+  border-radius: var(--nb-radio-hero);
+}
+:root[data-style] dialog:not(.cajon) {
+  border-radius: var(--nb-radio-dialogo);
+  box-shadow: var(--nb-sombra-dialogo);
+}
+:root[data-style] :is(.gatillo) {
+  border-radius: var(--nb-radio-select);
+}
+:root[data-style] .secciones {
+  border-radius: var(--nb-radio-segmentado);
+}
+:root[data-style] :is(.segmentado button, .secciones button) {
+  border-radius: var(--nb-radio-segmento);
+}
+:root[data-style] :is(.muestra-tema, .muestra-tipografia, .muestra-lenguaje) {
+  border-radius: var(--nb-radio-tarjeta);
+}
+:root[data-style='cupertino'] :is(.segmentado, .secciones) {
+  padding: 0.1875rem;
+  border: var(--nb-borde-tarjeta);
+  background: color-mix(in srgb, var(--m3c-on-surface) 7%, var(--m3c-surface-container));
+}
+:root[data-style='cupertino'] :is(.segmentado button.activo, .secciones button.activa) {
+  background: var(--m3c-surface-bright);
+  color: var(--m3c-on-surface);
+  font-weight: 600;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--m3c-shadow) 20%, transparent);
+}
+:root[data-style='cupertino'] .menu-opciones .opcion.activa,
+:root[data-style='cupertino'] .menu-opciones .opcion.activa:hover {
+  background: var(--m3c-primary);
+  color: var(--m3c-on-primary);
+}
+:root[data-style='cupertino'] .menu-opciones .opcion.activa .marca-check {
+  color: var(--m3c-on-primary);
+}
+:root[data-style='cupertino'] .menu-opciones .opcion:hover:not(.activa) {
+  background: color-mix(in srgb, var(--m3c-primary) 16%, transparent);
+  color: var(--m3c-on-surface);
+}
+:root[data-style='fluent'] .menu-opciones .opcion {
+  padding-inline-start: calc(var(--sc-espacio-3) + 4px);
+}
+:root[data-style='fluent'] .menu-opciones .opcion.activa {
+  background: color-mix(in srgb, var(--m3c-on-surface) 8%, transparent);
+  color: var(--m3c-on-surface);
+}
+:root[data-style='fluent'] .menu-opciones .opcion:hover:not(.activa) {
+  background: color-mix(in srgb, var(--m3c-on-surface) 5%, transparent);
+}
+:root[data-style='fluent'] .menu-opciones .opcion.activa::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 3px;
+  height: 1rem;
+  transform: translateY(-50%);
+  border-radius: var(--nb-radio-pleno);
+  background: var(--m3c-primary);
+}
+:root[data-style='cupertino'] :is(button.contorno, .boton.contorno) {
+  background: var(--m3c-surface-container);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--m3c-shadow) 12%, transparent);
+}
+:root[data-style='fluent'] :is(button.contorno, .boton.contorno) {
+  background: color-mix(in srgb, var(--m3c-surface-container-high) 85%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--m3c-on-surface) 6%, transparent);
+}
+:root[data-style='fluent'] :is(button.primario, .boton.primario) {
+  min-height: 2.125rem;
+  border: 1px solid color-mix(in srgb, var(--m3c-on-primary) 14%, var(--m3c-primary));
+}
+:root[data-style='cupertino'] input[type='checkbox'][role='switch'] {
+  width: 2.5rem;
+  height: 1.5rem;
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--m3c-outline) 55%, transparent);
+}
+:root[data-style='cupertino'] input[type='checkbox'][role='switch']::before {
+  left: 0.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--m3c-shadow) 24%, transparent);
+}
+:root[data-style='cupertino'] input[type='checkbox'][role='switch']:checked::before {
+  width: 1.125rem;
+  height: 1.125rem;
+  transform: translate(1.0625rem, -50%);
+}
+:root[data-style='fluent']
+  :is(input:not([type='checkbox'], [type='range'], [type='radio']), textarea) {
+  border: var(--nb-borde-control);
+  border-radius: var(--nb-radio-campo);
+  border-bottom: 2px solid var(--m3c-outline);
+}
+:root[data-style='fluent']
+  :is(input:not([type='checkbox'], [type='range'], [type='radio']), textarea):focus-visible {
+  border-bottom-color: var(--m3c-primary);
+}
+:root[data-style='fluent'] :is(.segmentado, .secciones) {
+  padding: 0.1875rem;
+  border: 1px solid color-mix(in srgb, var(--m3c-outline-variant) 45%, transparent);
+  background: color-mix(in srgb, var(--m3c-surface-container) 60%, transparent);
+}
+:root[data-style='fluent'] :is(.segmentado button.activo, .secciones button.activa) {
+  background: color-mix(in srgb, var(--m3c-on-surface) 8%, transparent);
+  color: var(--m3c-on-surface);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--m3c-primary);
+}
+:root[data-style='fluent'] input[type='checkbox'][role='switch'] {
+  width: 2.5rem;
+  height: 1.25rem;
+  border-width: 1.5px;
+  background: transparent;
+}
+:root[data-style='fluent'] input[type='checkbox'][role='switch']::before {
+  left: 0.21875rem;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+:root[data-style='fluent'] input[type='checkbox'][role='switch']:checked {
+  background: var(--m3c-primary);
+  border-color: var(--m3c-primary);
+}
+:root[data-style='fluent'] input[type='checkbox'][role='switch']:checked::before {
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: translate(1.125rem, -50%);
+}
+:root[data-paper='true']
+  :is(
+    .ajustes-detalle > section,
+    .panel,
+    .tarjeta-dato,
+    .tarjeta,
+    .hero,
+    .menu-opciones,
+    .menu[popover],
+    .formato,
+    .tema,
+    .tipografia,
+    .lenguaje
+  ) {
+  border: 2px solid var(--m3c-outline);
+  box-shadow: none;
+}
+
+:root[data-paper='true'] :is(.cronometro, .principal, .identidad, .tarjeta.destacada) {
+  background: var(--m3c-surface-container);
+}
+
+:root[data-paper='true'] :is(.tema.elegido, .tipografia.elegido, .lenguaje[aria-checked='true']) {
+  border-color: var(--m3c-primary);
+}
