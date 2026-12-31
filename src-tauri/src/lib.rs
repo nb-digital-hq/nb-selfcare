@@ -5,6 +5,7 @@
 //! comando sin `async` corre en el hilo de la ventana y la congela mientras dura
 //! (lo vigila `scripts/check-comandos.mjs`).
 
+pub mod anio;
 pub mod autorizacion_hub;
 pub mod avisos;
 pub mod ayuno;
@@ -16,6 +17,7 @@ pub mod cocina;
 pub mod comandos;
 pub mod comida;
 pub mod copia;
+pub mod copia_cifrada;
 pub mod cortafuegos;
 pub mod cuerpo;
 pub mod cuidado;
@@ -26,8 +28,10 @@ pub mod error;
 pub mod evolucion;
 pub mod fechas;
 pub mod formulas;
+mod frase;
 pub mod frecuencia_compartida;
 pub mod geometria;
+pub mod hitos;
 pub mod hoy;
 pub mod hub;
 pub mod idioma;
@@ -39,10 +43,13 @@ pub mod paths;
 pub mod pdf;
 pub mod perfil;
 pub mod planificador;
+pub mod precios_capital;
 pub mod preferencias;
+pub mod puentes;
 pub mod recetas;
 pub mod rutinas;
 pub mod sincronizacion;
+pub mod suite;
 pub mod telemetry;
 pub mod texto;
 pub mod ventana;
@@ -93,17 +100,97 @@ fn notificar(app: &tauri::AppHandle, titulo: &str, cuerpo: &str) {
 
 /// Arranca la aplicación.
 ///
+/// Sin carpeta de datos o sin base no hay nada que mostrar: en vez de cerrarse sin
+/// decir nada, enseña un diálogo con el código del fallo y sale.
+///
 /// # Panics
 ///
-/// Si el sistema no ofrece un directorio de datos donde escribir, o si la base de
-/// datos no se puede abrir: sin ellos no hay nada que mostrar, y seguir sería
-/// peor que detenerse con un mensaje.
+/// Si Tauri no consigue crear la ventana.
 pub fn run() {
-    let rutas = Rutas::resolver().expect("el sistema no ofrece un directorio de datos utilizable");
-    let _registro = telemetry::init(&rutas.registros);
+    let contexto = tauri::generate_context!();
+    let rutas = match Rutas::resolver() {
+        Ok(rutas) => rutas,
+        Err(error) => return avisar_de_que_no_se_pudo_abrir(contexto, error.code()),
+    };
+    let registro = telemetry::init(&rutas.registros);
     tracing::info!(version = env!("CARGO_PKG_VERSION"), "arranca NB SelfCare");
+    match BaseDeDatos::abrir(&rutas.base_de_datos()) {
+        Ok(db) => arrancar(contexto, rutas, db, registro),
+        Err(error) => {
+            tracing::error!(codigo = error.code(), "no se pudo abrir la base de datos");
+            avisar_de_que_no_se_pudo_abrir(contexto, error.code());
+        }
+    }
+}
 
-    let db = BaseDeDatos::abrir(&rutas.base_de_datos()).expect("no se pudo abrir la base de datos");
+/// Solo el diálogo de error, sin interfaz: la ventana de la configuración nace
+/// oculta y así se queda.
+fn avisar_de_que_no_se_pudo_abrir(contexto: tauri::Context<tauri::Wry>, codigo: &'static str) {
+    // Sin base no hay preferencia de idioma: vale la de la sesión.
+    let (titulo, mensaje) = textos_del_fallo_de_arranque(idioma::de_la_sesion(), codigo);
+    let resultado = tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .setup(move |app| {
+            use tauri_plugin_dialog::{DialogExt as _, MessageDialogKind};
+            // El diálogo que espera respuesta no puede ir en el hilo principal: es el
+            // del bucle de eventos, y sin él el diálogo nunca se pinta.
+            let handle = app.handle().clone();
+            std::thread::spawn(move || {
+                handle
+                    .dialog()
+                    .message(mensaje)
+                    .title(titulo)
+                    .kind(MessageDialogKind::Error)
+                    .blocking_show();
+                handle.exit(1);
+            });
+            Ok(())
+        })
+        .run(contexto);
+    if resultado.is_err() {
+        // Ni siquiera hay ventana para el diálogo: queda la salida de error.
+        eprintln!("NB SelfCare no pudo abrir sus datos: {codigo}");
+    }
+}
+
+/// Título y cuerpo del diálogo de error de arranque en cada idioma.
+fn textos_del_fallo_de_arranque(idioma: idioma::Idioma, codigo: &str) -> (&'static str, String) {
+    match idioma {
+        idioma::Idioma::Es => (
+            "No se pudo abrir NB SelfCare",
+            format!(
+                "NB SelfCare no ha podido abrir tus datos.\n\nMotivo: {codigo}\n\n\
+                 No se ha borrado nada: tus registros siguen donde estaban. Si el \
+                 problema continúa, guarda este código y escribe a soporte."
+            ),
+        ),
+        idioma::Idioma::En => (
+            "NB SelfCare could not open",
+            format!(
+                "NB SelfCare could not open your data.\n\nReason: {codigo}\n\n\
+                 Nothing was deleted: your records are still where they were. If the \
+                 problem continues, keep this code and contact support."
+            ),
+        ),
+        idioma::Idioma::Pt => (
+            "Não foi possível abrir o NB SelfCare",
+            format!(
+                "O NB SelfCare não conseguiu abrir seus dados.\n\nMotivo: {codigo}\n\n\
+                 Nada foi apagado: seus registros continuam onde estavam. Se o problema \
+                 continuar, guarde este código e fale com o suporte."
+            ),
+        ),
+    }
+}
+
+/// El arranque normal, con la carpeta de datos y la base ya abiertas.
+#[allow(clippy::too_many_lines)]
+fn arrancar(
+    contexto: tauri::Context<tauri::Wry>,
+    rutas: Rutas,
+    db: BaseDeDatos,
+    _registro: telemetry::TelemetryGuard,
+) {
     // Antes de crear la bandeja o sembrar nada: lo que el runtime nombra sale ya
     // en el idioma de la interfaz.
     if let Err(error) = preferencias::cargar_idioma(&db) {
@@ -217,6 +304,9 @@ pub fn run() {
                     let _ = comandos::abrir_enlace(&app_enlace, &e).await;
                 });
             }
+            // NB Hub 1.1: tablero, Spotlight y Agenda de Vida por el buzón de `nb-suite`.
+            crate::puentes::anunciar_presencia();
+            crate::suite::iniciar(app.handle().clone(), db.clone(), rutas.clone());
             let (d, r) = (db.clone(), rutas.clone());
             let _ = std::thread::Builder::new()
                 .name("copia-automatica".into())
@@ -228,6 +318,12 @@ pub fn run() {
                             tracing::warn!(
                                 codigo = error.code(),
                                 "no se pudo hacer la copia automática"
+                            );
+                        }
+                        if let Err(error) = copia_cifrada::si_toca(&d, &r, false) {
+                            tracing::warn!(
+                                codigo = error.code(),
+                                "no se pudo hacer la copia cifrada"
                             );
                         }
                         std::thread::sleep(std::time::Duration::from_secs(6 * 3600));
@@ -352,6 +448,7 @@ pub fn run() {
             comandos::sustancia_consumir,
             comandos::sustancia_borrar,
             comandos::libre_crear,
+            comandos::libre_editar,
             comandos::libre_ganas,
             comandos::libre_reiniciar,
             comandos::libre_celebrar,
@@ -378,6 +475,8 @@ pub fn run() {
             comandos::receta_crear,
             comandos::receta_registrar,
             comandos::receta_borrar,
+            comandos::anio,
+            comandos::anio_guardar_imagen,
             comandos::evolucion,
             comandos::historial,
             comandos::historial_borrar,
@@ -405,6 +504,13 @@ pub fn run() {
             comandos::compra_precio,
             comandos::compra_marcar,
             comandos::compra_exportar,
+            comandos::suite_estado,
+            comandos::suite_puente,
+            comandos::copia_cifrada_desde_hub,
+            comandos::copia_cifrada_llave,
+            comandos::copia_cifrada_olvidar,
+            comandos::copia_cifrada_carpeta,
+            comandos::copia_cifrada_ahora,
             comandos::ejercicios,
             comandos::rutinas,
             comandos::rutina_analizar,
@@ -437,7 +543,7 @@ pub fn run() {
             comandos::protocolo,
             comandos::protocolo_guardar,
         ])
-        .build(tauri::generate_context!())
+        .build(contexto)
         .expect("no se pudo arrancar la ventana de NB SelfCare");
 
     aplicacion.run(|app, evento| {

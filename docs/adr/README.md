@@ -22,5 +22,6 @@ Las decisiones aceptadas rigen el producto. Cambiar una decisión publicada exig
 | [014](014-live-mobile-sync.md) | Sincronización local consentida con móvil |
 | [015](015-hub-link.md) | Enlace local con NB Hub |
 | [016](016-desktop-modules.md) | Módulos de pantalla grande y tablas locales |
+| [017](017-guided-experiences.md) | Sesiones guiadas con figura y sonido propios |
 
 [Plantilla](000-template.md).

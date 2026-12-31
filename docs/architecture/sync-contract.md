@@ -154,6 +154,21 @@ sustituye su versión. Las referencias viajan como identidades; una fila equival
 igual) adopta la identidad del par: si el contenido coincide no hay duplicado, y si difiere queda un conflicto.
 El agua del día y el saldo de Nibi se proyectan una vez por registro aplicado; las tomas no generan monedas.
 
+## Compra y rutinas
+
+`POST /v1/acompanante` exige un par autorizado, como `/v1/sincronizar`, y no toca el diario ni las entidades
+compartidas (`sincronizacion/acompanante.rs`).
+
+| Sentido | Contenido |
+|---|---|
+| Petición | `version` (1) y `marcas`: hasta 400 casillas `{semana, clave, comprado}` cambiadas en el teléfono |
+| Respuesta | `version`, `aplicadas`, `compras`, `rutinas` y `ejercicios` |
+
+`compras` trae la semana actual y la siguiente si tienen plan, con cada producto en los tres idiomas, su pasillo,
+cantidad, unidades y casilla; lo que ya hay en la despensa no viaja. `rutinas` trae los bloques por día y
+`ejercicios`, el nombre en tres idiomas y si se cuenta por tiempo. Una casilla de una semana o un producto que ya no
+están se ignora. El teléfono llama después de cada ciclo; un escritorio anterior responde 404 y no es un error.
+
 ## Conflictos y restauración
 
 `sincronizacion::servicio::resolver` conserva la versión de este equipo o aplica la del teléfono y publica una

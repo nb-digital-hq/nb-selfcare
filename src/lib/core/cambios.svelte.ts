@@ -49,6 +49,7 @@ export const COMANDOS_QUE_CAMBIAN: ReadonlySet<string> = new Set([
   'sustancia_consumir',
   'sustancia_borrar',
   'libre_crear',
+  'libre_editar',
   'libre_ganas',
   'libre_reiniciar',
   'libre_celebrar',

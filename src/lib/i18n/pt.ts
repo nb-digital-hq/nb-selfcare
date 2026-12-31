@@ -1,6 +1,7 @@
 import type { Textos } from './es';
 export const pt = {
   comun: {
+    abrir: 'Abrir',
     nuevoRegistro: 'Novo registo',
     cerrar: 'Fechar',
     cancelar: 'Cancelar',
@@ -64,7 +65,12 @@ export const pt = {
     digestion: 'Digestão',
     colapsarLateral: 'Recolher',
     expandirLateral: 'Expandir barra lateral',
-    bienestar: 'Seu bem-estar'
+    bienestar: 'Seu bem-estar',
+    experiencias: 'Experiências',
+    movimiento: 'Movimento',
+    calma: 'Sala de calma',
+    libre: 'Livre',
+    anio: 'Seu ano'
   },
   ui: {
     diaActivo: 'Dia',
@@ -79,8 +85,6 @@ export const pt = {
     verFases: 'Fases do jejum',
     avanzado: 'Opções avançadas',
     fotoDiario: 'Foto do diário',
-    vincularAlEmpezar:
-      'Já usa o NB SelfCare no celular? Vincule-o em vez de criar um perfil: seus dados chegarão aqui.',
     inicioHub:
       'Em uma cópia administrada pelo NB Hub, abrir ao iniciar a sessão não está disponível: cada atualização muda sua localização.',
     recetas: 'Receitas',
@@ -92,8 +96,6 @@ export const pt = {
     aparatos: 'Dispositivos de medição',
     local: 'No seu dispositivo. No seu ritmo.',
     irContenido: 'Ir para o conteúdo',
-    bienvenida: 'Um espaço para cuidar de você',
-    bienvenidaSub: 'Comece pelo essencial. Seus registros ficam neste dispositivo.',
     crearPerfil: 'Criar meu perfil',
     nombre: 'Nome ou apelido',
     nacimiento: 'Data de nascimento',
@@ -151,6 +153,8 @@ export const pt = {
     objetivo: 'Meta',
     habitos: 'Hábitos',
     habitosMeta: 'de {n} para hoje',
+    leer: 'Ler',
+    leerDesdeBooks: 'Marcado pelo NB Books: {min} de {meta} min hoje',
     diario: 'Seu diário',
     diarioSub: 'Um momento para perceber como você está.',
     nota: 'Como foi seu dia?',
@@ -204,7 +208,7 @@ export const pt = {
     cadera: 'Quadril (cm, opcional)',
     pesoAjeno: 'O peso difere muito do último. Confirme que a medição é sua.',
     falsaSubida: 'A variação pode ser temporária; observe a tendência.',
-    imc: 'IMC estimado',
+    imc: 'IMC',
     entrenamiento: 'Atividade por blocos',
     categoria: 'Categoria',
     intensidad: 'Intensidade',
@@ -243,6 +247,7 @@ export const pt = {
     sinPremios: 'As doses são registradas sem recompensas.',
     tomada: 'Tomada',
     omitida: 'Não tomada',
+    enPausa: 'em pausa',
     pendiente: 'Pendente',
     deshacer: 'Desfazer',
     reponer: 'Repor unidades',
@@ -257,6 +262,10 @@ export const pt = {
     nivel: 'Intensidade (1–5)',
     chequeos: 'Exames preventivos',
     meses: 'Intervalo (meses)',
+    chequeoCada: 'a cada {n} meses',
+    chequeoProximo: 'Próximo: {fecha}',
+    chequeoToca: 'Pendente desde {fecha}',
+    chequeoSinFecha: 'Sem data registrada',
     fecha: 'Data',
     realizado: 'Marcar como realizado',
     consumo: 'Álcool e tabaco',
@@ -269,6 +278,8 @@ export const pt = {
     reiniciar: 'Recomeçar',
     reinicioMensaje: 'O contador recomeça. Seu progresso anterior é preservado.',
     celebrar: 'Verificar marco',
+    hitoAlcanzado: 'Marco alcançado: {n} dias.',
+    hitoNinguno: 'Ainda não há um novo marco. Cada dia conta.',
     bienestar: 'Revisão de bem-estar',
     bienestarAyuda:
       'Nas últimas duas semanas (0: nunca, 5: o tempo todo). Referência de bem-estar, não diagnóstico.',
@@ -443,6 +454,16 @@ export const pt = {
     tobacco: 'Tabaco',
     vape: 'Vape',
     alcohol: 'Álcool',
+    sugar: 'Açúcar e doces',
+    soda: 'Bebidas açucaradas',
+    junk_food: 'Junk food',
+    caffeine: 'Cafeína',
+    social_media: 'Redes sociais',
+    gaming: 'Videogames',
+    gambling: 'Apostas',
+    cannabis: 'Cannabis',
+    adult_content: 'Conteúdo adulto',
+    nail_biting: 'Roer as unhas',
     custom: 'Outro hábito'
   },
   dias: {

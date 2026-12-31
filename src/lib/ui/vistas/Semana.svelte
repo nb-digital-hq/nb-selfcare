@@ -13,6 +13,9 @@
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { notificar } from '#lib/core/notificaciones.svelte.ts';
   import { diaLocal, numero } from '#lib/core/dia.ts';
+  import { numeroEscrito } from '#lib/core/numero-escrito.ts';
+  import { mensajeError } from '#lib/i18n/errores.ts';
+  import { aScError } from '#lib/core/ipc/index.ts';
   import { textos, idioma } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
@@ -30,6 +33,8 @@
   let hueco = $state<{ dia: string; momento: string } | null>(null);
   let raciones = $state(1);
   let precios = $state<Record<string, string>>({});
+  /** Los precios son opcionales: sin ninguno, la lista no enseña columnas vacías. */
+  let anotando = $state(false);
 
   let consulta = $state('');
   let pagina = $state(0);
@@ -90,6 +95,16 @@
     new Intl.DateTimeFormat(idioma(), { weekday: 'short', day: 'numeric' }).format(
       new Date(`${dia}T12:00:00`)
     );
+  /** Sin esperar a la anterior: en la tienda se marcan varias seguidas. */
+  async function marcar(p: ipc.ListaCompra['productos'][number], casilla: HTMLInputElement) {
+    const puesta = casilla.checked;
+    try {
+      await ipc.compraMarcar(lista.datos?.semana ?? '', p.clave, puesta);
+    } catch (causa) {
+      casilla.checked = !puesta;
+      notificar.error(mensajeError(aScError(causa).code));
+    }
+  }
   function elegir(dia: string, momento: string) {
     hueco = { dia, momento };
     raciones = 1;
@@ -102,6 +117,12 @@
       (a, b) => Number(a.comprado || a.enDespensa) - Number(b.comprado || b.enDespensa)
     )
   );
+  const hayPrecios = $derived((lista.datos?.productos ?? []).some((p) => p.precioKg !== null));
+  const conPrecios = $derived(anotando || hayPrecios);
+  const cuanto = (p: ipc.ListaCompra['productos'][number]) =>
+    p.unidades !== null
+      ? t.semana.unidades(p.unidades)
+      : `${numero(p.gramos)} ${p.liquido ? textos.unidades.ml : textos.unidades.g}`;
   const pendientes = $derived(porComprar.filter((p) => !p.comprado).length);
   /** Productos agrupados por categoría, en el orden en que llegan las categorías. */
   const grupos = $derived(
@@ -129,11 +150,19 @@
     }
     return derecha.length > 0 ? [izquierda, derecha] : [izquierda];
   });
+  /** El mismo tope que comprueba el motor: hay monedas en que un kilo pasa de cien mil. */
+  const PRECIO_MAXIMO = 1_000_000;
   function guardarPrecio(clave: string, texto: string) {
-    const limpio = texto.trim().replace(',', '.');
-    const valor = limpio === '' ? null : Number(limpio);
-    if (valor !== null && !(valor >= 0 && valor <= 100000)) return;
-    void acciones.hacer(() => ipc.compraPrecio(clave, valor), false);
+    const valor = numeroEscrito(texto);
+    if (valor !== null && !(valor >= 0 && valor <= PRECIO_MAXIMO)) {
+      notificar.error(mensajeError('INVALID_INPUT'));
+      return;
+    }
+    void acciones.hacer(async () => {
+      await ipc.compraPrecio(clave, valor);
+      // Guardado: el campo vuelve a mostrar el precio que quedó, con su formato.
+      delete precios[clave];
+    }, false);
   }
   const moneda = (v: number) =>
     new Intl.NumberFormat(idioma(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
@@ -230,29 +259,12 @@
 </section>
 
 <div class="compra">
-  {#if lista.datos && lista.datos.productos.length > 0}
+  {#if lista.datos && lista.datos.productos.length > 0 && hayPrecios}
     <aside class="panel totales" aria-label={t.semana.costoEstimado}>
       <div class="totales-cabecera">
         <div>
           <h2>{t.semana.costoEstimado}</h2>
           <strong class="total tabular">{moneda(lista.datos.total)}</strong>
-        </div>
-        <div class="totales-acciones">
-          <Boton
-            type="button"
-            variante="primario"
-            icono="telefono"
-            disabled={acciones.ocupado || porComprar.length === 0}
-            onclick={() =>
-              void acciones.hacer(async () => {
-                const hecho = await ipc.compraExportar(referencia, {
-                  titulo: t.semana.tituloLista(lista.datos?.semana ?? ''),
-                  dialogo: t.semana.guardarLista,
-                  categorias: { ...t.categorias }
-                });
-                if (hecho) notificar.exito(t.semana.listaGuardada);
-              }, false)}>{t.semana.alMovil}</Boton
-          >
         </div>
       </div>
       {#if lista.datos.porCategoria.length > 0}
@@ -267,16 +279,45 @@
         </div>
       {/if}
       <p class="ayuda totales-pie">
-        {#if lista.datos.sinPrecio > 0}{t.semana.sinPrecio(lista.datos.sinPrecio)} ·
-        {/if}{t.semana.capital}
+        {[
+          lista.datos.sinPrecio > 0 ? t.semana.sinPrecio(lista.datos.sinPrecio) : '',
+          lista.datos.deCapital > 0
+            ? t.semana.deCapital(lista.datos.deCapital, lista.datos.monedaCapital ?? '')
+            : '',
+          t.semana.capital
+        ]
+          .filter(Boolean)
+          .join(' ')}
       </p>
     </aside>
   {/if}
   <section class="panel" aria-labelledby="titulo-compra">
     <div class="cabecera-compra">
       <h2 id="titulo-compra">{t.semana.compra}</h2>
-      {#if lista.datos?.productos.length}<span class="ayuda">{t.semana.porComprar(pendientes)}</span
-        >{/if}
+      {#if lista.datos?.productos.length}
+        <span class="ayuda">{t.semana.porComprar(pendientes)}</span>
+        <div class="acciones-compra">
+          {#if !hayPrecios}
+            <Boton type="button" aria-pressed={anotando} onclick={() => (anotando = !anotando)}
+              >{anotando ? t.semana.ocultarPrecios : t.semana.anotarPrecios}</Boton
+            >
+          {/if}
+          <Boton
+            type="button"
+            icono="telefono"
+            disabled={acciones.ocupado || porComprar.length === 0}
+            onclick={() =>
+              void acciones.hacer(async () => {
+                const hecho = await ipc.compraExportar(referencia, {
+                  titulo: t.semana.tituloLista(lista.datos?.semana ?? ''),
+                  dialogo: t.semana.guardarLista,
+                  categorias: { ...t.categorias }
+                });
+                if (hecho) notificar.exito(t.semana.listaGuardada);
+              }, false)}>{t.semana.alMovil}</Boton
+          >
+        </div>
+      {/if}
     </div>
     <EstadoCarga
       cargando={lista.cargando && !lista.datos}
@@ -299,8 +340,10 @@
                         <tr>
                           <th scope="col">{t.espacios.producto}</th>
                           <th scope="col" class="numerica">{t.espacios.cantidad}</th>
-                          <th scope="col" class="numerica">{t.semana.precio}</th>
-                          <th scope="col" class="numerica">{t.espacios.coste}</th>
+                          {#if conPrecios}
+                            <th scope="col" class="numerica">{t.semana.precio}</th>
+                            <th scope="col" class="numerica">{t.espacios.coste}</th>
+                          {/if}
                         </tr>
                       </thead>
                       <tbody>
@@ -311,41 +354,43 @@
                                 ><input
                                   type="checkbox"
                                   checked={p.comprado || p.enDespensa}
-                                  disabled={p.enDespensa || acciones.ocupado}
-                                  onchange={(e) =>
-                                    void acciones.hacer(
-                                      () =>
-                                        ipc.compraMarcar(
-                                          lista.datos?.semana ?? '',
-                                          p.clave,
-                                          e.currentTarget.checked
-                                        ),
-                                      false
-                                    )}
+                                  disabled={p.enDespensa}
+                                  onchange={(e) => void marcar(p, e.currentTarget)}
                                 /><span>{p.nombre}</span></label
                               >
                             </td>
                             <td class="numerica tabular"
-                              >{p.enDespensa
-                                ? t.semana.enCasa
-                                : `${numero(p.gramos)} ${textos.unidades.g}`}</td
+                              >{p.enDespensa ? t.semana.enCasa : cuanto(p)}</td
                             >
-                            <td class="numerica">
-                              <input
-                                class="precio tabular"
-                                inputmode="decimal"
-                                aria-label={t.semana.precioKg(p.nombre)}
-                                placeholder={t.semana.precio}
-                                disabled={p.enDespensa}
-                                value={precios[p.clave] ??
-                                  (p.precioKg === null ? '' : String(p.precioKg))}
-                                oninput={(e) => (precios[p.clave] = e.currentTarget.value)}
-                                onchange={(e) => guardarPrecio(p.clave, e.currentTarget.value)}
-                              />
-                            </td>
-                            <td class="numerica tabular"
-                              >{p.costo === null || p.enDespensa ? '—' : moneda(p.costo)}</td
-                            >
+                            {#if conPrecios}
+                              <td class="numerica">
+                                <!-- Un precio de NB Capital se ve como sugerencia: escribir uno lo sustituye. -->
+                                <input
+                                  class="precio tabular"
+                                  class:de-capital={p.origenPrecio === 'capital'}
+                                  inputmode="decimal"
+                                  aria-label={p.origenPrecio === 'capital'
+                                    ? t.semana.precioCapital(p.nombre)
+                                    : t.semana.precioKg(p.nombre)}
+                                  title={p.origenPrecio === 'capital'
+                                    ? t.semana.deNbCapital
+                                    : undefined}
+                                  placeholder={p.origenPrecio === 'capital' && p.precioKg !== null
+                                    ? numero(p.precioKg, 2)
+                                    : t.semana.precio}
+                                  disabled={p.enDespensa}
+                                  value={precios[p.clave] ??
+                                    (p.origenPrecio !== 'anotado' || p.precioKg === null
+                                      ? ''
+                                      : numero(p.precioKg, 2))}
+                                  oninput={(e) => (precios[p.clave] = e.currentTarget.value)}
+                                  onchange={(e) => guardarPrecio(p.clave, e.currentTarget.value)}
+                                />
+                              </td>
+                              <td class="numerica tabular"
+                                >{p.costo === null || p.enDespensa ? '—' : moneda(p.costo)}</td
+                              >
+                            {/if}
                           </tr>
                         {/each}
                       </tbody>
@@ -570,8 +615,18 @@
   .cabecera-compra {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--sc-espacio-3);
+    margin-bottom: var(--sc-espacio-3);
+  }
+  .cabecera-compra h2 {
+    margin: 0;
+  }
+  .acciones-compra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sc-espacio-2);
+    margin-left: auto;
   }
   .tabla-compra .numerica {
     text-align: right;
@@ -584,6 +639,10 @@
   .tabla-compra tr.comprado span {
     color: var(--m3c-on-surface-variant);
     text-decoration: line-through;
+  }
+  .precio.de-capital::placeholder {
+    color: var(--m3c-primary);
+    opacity: 1;
   }
   .precio {
     width: 6.5rem;

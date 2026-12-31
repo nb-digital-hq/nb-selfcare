@@ -55,16 +55,42 @@ export function tituloMovimiento(m: Movimiento): string {
   }
 }
 
+/** Las unidades de cada tipo; el ánimo, los síntomas y la digestión van sobre cinco. */
+function conUnidad(m: Movimiento): string {
+  const valor = numero(m.valor, 1);
+  const u = textos.unidades;
+  if (m.valor === null) return valor;
+  switch (m.tipo) {
+    case 'comida':
+      return `${numero(m.valor)} ${u.kcal}`;
+    case 'agua':
+      return `${valor} ${u.ml}`;
+    case 'peso':
+      return `${valor} ${u.kg}`;
+    case 'cafeina':
+      return `${valor} ${u.mg}`;
+    case 'entreno':
+    case 'sesion':
+      return `${valor} ${u.min}`;
+    case 'diario':
+    case 'sintoma':
+    case 'digestion':
+      return `${valor}/5`;
+    default:
+      return valor;
+  }
+}
+
 /**
  * Valor con su detalle: la tensión como sistólica/diastólica, la cintura con su rótulo y
  * el entrenamiento con sus minutos e intensidad.
  */
 export function valorMovimiento(m: Movimiento): string {
-  const valor = numero(m.valor, 1);
+  const valor = conUnidad(m);
   if (!m.detalle) return valor;
   if (m.tipo === 'entreno') {
     const i = Object.hasOwn(INTENSIDADES, m.detalle) ? INTENSIDADES[m.detalle] : undefined;
-    return `${valor} ${textos.unidades.min} · ${i ? textos.intensidades[i] : m.detalle}`;
+    return `${valor} · ${i ? textos.intensidades[i] : m.detalle}`;
   }
   if (m.tipo === 'signo') return `${valor}/${numero(Number(m.detalle), 0)}`;
   if (m.tipo === 'peso' && m.detalle.startsWith('waist:')) {

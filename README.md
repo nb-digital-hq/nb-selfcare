@@ -10,7 +10,7 @@
 
 <p align="center">
   <img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue.svg">
-  <img alt="Version 1.0" src="https://img.shields.io/badge/version-1.0-informational.svg">
+  <img alt="Version 1.1" src="https://img.shields.io/badge/version-1.1-informational.svg">
   <img alt="Platforms: Linux, Windows, macOS" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg">
   <img alt="Built with Rust and Tauri 2" src="https://img.shields.io/badge/Rust%20%2B%20Tauri%202-runtime-orange.svg">
   <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte%205-interface-ff3e00.svg">
@@ -38,11 +38,13 @@ anywhere unless you switch on a specific service. It is part of the NB Digital s
 | **Today** | Daily readiness ring with inline sleep/pulse/activity factors, energy ring with macro bars, quick actions, live timeline and Ctrl + K quick entry |
 | **Nutrition** | Four integrated tabs: daily food diary, offline nutrients & minerals (with natural-language parser and consent-based barcode lookup), Kitchen recipe catalogue (step-by-step cooking mode with timers + "What you have at home") and Plan & groceries (7-column planner + priced shopping list) |
 | **Body** | Weight, interactive goal-vs-trend chart, smart-scale composition readings, tape measurements, activity blocks, weekly workout Studio with push/pull anatomical map, and fasting timer/phases |
-| **Health** | Daily care (treatments and doses never rewarded, habits, guided breaks, 20-20-20 eye rest, vital signs, digestion Bristol scale and quit counters) and Health folder (lab results with orientative bars, questions and consultation sheet PDF) |
+| **Experiences** | Guided movement with an animated figure for your workouts and breaks, a calm room with breathing and synthesised sound, Your year, and Free, guilt-free quit counters |
+| **Care** | Daily care (treatments and doses never rewarded, habits, guided breaks, 20-20-20 eye rest, vital signs, digestion Bristol scale and quit counters) and Health folder (lab results with orientative bars, questions and consultation sheet PDF) |
 | **Insights** | Patterns & simulators (plain-language findings, caffeine curve, "what if" estimator and life summary PDF), Trends & history (week-over-week comparison, 180-day trends, history and journal), and Body & food guide |
 | **Profile** | Identity banner with custom photo, editable targets, health settings, manual macros, optional cycle, weekly reference plan and History importer (XML/CSV/JSON with preview and no duplicates) |
 | **Devices** | Live sync with NB SelfCare Mobile over your local network: QR pairing, pinned certificate, review of simultaneous edits and a firewall check in Settings > Permissions |
-| **Interface** | Spanish, English and Portuguese, switched instantly; the 100 suite themes including Paper Mode, three interface styles, five typefaces and interface scaling |
+| **NB Digital suite** | With NB Hub: dashboard with the day's goals and streak, Spotlight search, Life Agenda and encrypted `.nbbackup` copies with the Sovereign Key. Optional bridges, off by default, with NB Capital, NB Sound and NB Books (including the “Read” habit fed by your reading today) |
+| **Interface** | Spanish, English and Portuguese, switched instantly; the 100 suite themes including Paper Mode, three design languages (Tonal, Soft and Crisp), five typefaces and interface scaling |
 
 NB SelfCare is not a medical device. Health formulas and ranges are estimates for self-care, not diagnoses or prescriptions.
 
@@ -73,7 +75,7 @@ More detail in [docs/architecture](docs/architecture/README.md) (Spanish).
 
 ## Screenshots and video
 
-[![NB SelfCare in under a minute](docs/assets/screenshots/demo-poster.webp)](docs/assets/video/nb-selfcare-demo.mp4)
+[![A tour of NB SelfCare](docs/assets/screenshots/demo-poster.webp)](docs/assets/video/nb-selfcare-demo.mp4)
 
 *A short tour recorded from the real application ([MP4](docs/assets/video/nb-selfcare-demo.mp4)).*
 
@@ -93,9 +95,13 @@ More detail in [docs/architecture](docs/architecture/README.md) (Spanish).
 |---|---|---|
 | ![Lab results and questions for the next appointment](docs/assets/screenshots/medical-folder.webp) | ![Posture and starter exercises](docs/assets/screenshots/learn.webp) | ![Profile: photo, name, week and trends](docs/assets/screenshots/profile.webp) |
 
-| Settings |  |  |
+| Guided movement | Calm room | Your year |
 |---|---|---|
-| ![Settings: appearance, language and themes](docs/assets/screenshots/settings.webp) |  |  |
+| ![A figure shows each exercise of the workout](docs/assets/screenshots/session.webp) | ![Calm room: breathing over a drawn landscape](docs/assets/screenshots/calm.webp) | ![Your year: every day with something for yourself](docs/assets/screenshots/year.webp) |
+
+| Free | Movement | Settings |
+|---|---|---|
+| ![Free: a quit counter with its milestones](docs/assets/screenshots/free.webp) | ![Movement: workouts and short breaks](docs/assets/screenshots/movement.webp) | ![Settings: appearance, language and themes](docs/assets/screenshots/settings.webp) |
 
 The names and records in these images were generated for the demonstration; they belong to no one.
 

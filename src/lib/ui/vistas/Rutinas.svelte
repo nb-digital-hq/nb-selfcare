@@ -15,6 +15,9 @@
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import EstadoVacio from '#lib/ui/EstadoVacio.svelte';
   import BotonEliminar from '#lib/ui/BotonEliminar.svelte';
+  import DialogoConfirmar from '#lib/ui/DialogoConfirmar.svelte';
+  import TarjetasRutina from '#lib/ui/escritorio/TarjetasRutina.svelte';
+  import { textosExperiencias as x } from '#lib/i18n/experiencias/index.ts';
   import MapaCorporal from '#lib/ui/escritorio/MapaCorporal.svelte';
 
   const acciones = new Acciones();
@@ -32,7 +35,15 @@
   let nombre = $state('');
   let lugar = $state<'casa' | 'gimnasio'>('casa');
   let bloques = $state<ipc.Bloque[]>([]);
+  /** Lo último abierto o guardado: dice si salir perdería algo. */
+  let guardado = $state('');
+  const huella = () => JSON.stringify([nombre, lugar, bloques]);
+  const conCambios = $derived(huella() !== guardado);
+  const guardable = $derived(nombre.trim() !== '' && bloques.length > 0);
+  let saliendo = $state(false);
   let nombres = $state<Record<string, string>>({});
+  /** Los que se sostienen: su cifra son segundos. */
+  let porTiempo = $state<Record<string, boolean>>({});
   const lecturaAnalisis = new Recurso<ipc.Analisis>();
   const analisis = $derived(lecturaAnalisis.datos);
   let pendiente = $state(false);
@@ -92,14 +103,23 @@
   function anadir(e: ipc.Ejercicio) {
     if (bloques.length >= 60) return;
     nombres[e.id] = e.nombre;
+    porTiempo[e.id] = e.porTiempo;
     bloques.push({
       ejercicio: e.id,
       dia,
       series: 3,
-      repeticiones: e.categoria === 'stretching' ? 1 : 10,
+      repeticiones: e.porTiempo ? 30 : 10,
       descansoS: 60
     });
   }
+  /** Las cifras que se ofrecen y la que ya tenía, aunque venga de otra versión. */
+  const cantidades = (b: ipc.Bloque) =>
+    [
+      ...new Set([
+        ...(porTiempo[b.ejercicio] ? [15, 20, 30, 45, 60, 90] : [1, 5, 8, 10, 12, 15, 20, 30]),
+        b.repeticiones
+      ])
+    ].sort((x, y) => x - y);
   function prepararEditor() {
     sesion += 1;
     lecturaAnalisis.reiniciar();
@@ -107,7 +127,20 @@
     dia = 1;
     zona = null;
   }
+  async function guardar() {
+    const antes = huella();
+    editando = await ipc.rutinaGuardar(editando, nombre, lugar, $state.snapshot(bloques));
+    guardado = antes;
+    return editando;
+  }
+  /** Enviar o exportar toma lo guardado: con cambios a la vista, primero se guardan. */
+  const alDia = async (id: number) => (conCambios ? guardar() : id);
+  function volver() {
+    if (conCambios) saliendo = true;
+    else cerrarEditor();
+  }
   function cerrarEditor() {
+    saliendo = false;
     sesion += 1;
     lecturaAnalisis.reiniciar();
     editor = false;
@@ -120,7 +153,11 @@
     soloCasa = lugar === 'casa';
     dia = r.bloques[0]?.bloque.dia ?? 1;
     bloques = r.bloques.map((b) => ({ ...b.bloque }));
-    for (const b of r.bloques) nombres[b.bloque.ejercicio] = b.nombre;
+    for (const b of r.bloques) {
+      nombres[b.bloque.ejercicio] = b.nombre;
+      porTiempo[b.bloque.ejercicio] = b.porTiempo;
+    }
+    guardado = huella();
   }
   function nueva() {
     prepararEditor();
@@ -129,6 +166,7 @@
     editando = null;
     nombre = '';
     bloques = [];
+    guardado = huella();
   }
   const nombresZona = $derived(t.zonas as Record<ipc.Zona, string>);
   const intensidad = $derived.by(() => {
@@ -146,6 +184,15 @@
   );
 </script>
 
+{#if saliendo}<DialogoConfirmar
+    abierto={true}
+    titulo={t.rutinas.salir}
+    mensaje={t.rutinas.salirAviso}
+    textoConfirmar={t.rutinas.salirConfirmar}
+    destructivo
+    onconfirmar={cerrarEditor}
+    oncerrar={() => (saliendo = false)}
+  />{/if}
 {#if editor}
   <div class="ancho-estudio">
     <div class="estudio">
@@ -157,7 +204,7 @@
           class="volver"
           etiqueta={t.rutinas.guardadas}
           disabled={acciones.ocupado}
-          onclick={cerrarEditor}
+          onclick={volver}
         />
         <label
           >{t.rutinas.nombre}<input
@@ -215,11 +262,13 @@
               />
               <MenuSelector
                 compacto
-                ariaLabel={t.rutinas.repeticiones}
+                ariaLabel={porTiempo[b.ejercicio] ? t.rutinas.segundos : t.rutinas.repeticiones}
                 bind:valor={b.repeticiones}
-                opciones={[1, 5, 8, 10, 12, 15, 20, 30].map((v) => ({
+                opciones={cantidades(b).map((v) => ({
                   valor: v,
-                  etiqueta: t.rutinas.nRepeticiones(v)
+                  etiqueta: porTiempo[b.ejercicio]
+                    ? t.rutinas.nSegundos(v)
+                    : t.rutinas.nRepeticiones(v)
                 }))}
               />
               <MenuSelector
@@ -243,36 +292,29 @@
           <Boton
             type="button"
             variante="primario"
-            disabled={acciones.ocupado || !nombre.trim() || bloques.length === 0}
-            onclick={() =>
-              void acciones.hacer(async () => {
-                editando = await ipc.rutinaGuardar(
-                  editando,
-                  nombre,
-                  lugar,
-                  $state.snapshot(bloques)
-                );
-              })}>{t.rutinas.guardar}</Boton
+            disabled={acciones.ocupado || !guardable}
+            onclick={() => void acciones.hacer(async () => void (await guardar()))}
+            >{t.rutinas.guardar}</Boton
           >
           {#if editando !== null}
             {@const id = editando}
             <Boton
               type="button"
               icono="telefono"
-              disabled={acciones.ocupado}
+              disabled={acciones.ocupado || !guardable}
               onclick={() =>
                 void acciones.hacer(async () => {
-                  await ipc.rutinaAlMovil(id);
+                  await ipc.rutinaAlMovil(await alDia(id));
                   notificar.exito(t.rutinas.enviada);
                 }, false)}>{t.rutinas.alMovil}</Boton
             >
             <Boton
               type="button"
               icono="exportar"
-              disabled={acciones.ocupado}
+              disabled={acciones.ocupado || !guardable}
               onclick={() =>
                 void acciones.hacer(async () => {
-                  if (await ipc.rutinaExportar(id, t.rutinas.guardarArchivo))
+                  if (await ipc.rutinaExportar(await alDia(id), t.rutinas.guardarArchivo))
                     notificar.exito(t.rutinas.archivoGuardado);
                 }, false)}>{t.rutinas.exportar}</Boton
             >
@@ -376,22 +418,18 @@
       fallo={guardadas.fallo}
       reintentar={() => void guardadas.cargar(ipc.rutinas)}
     />
-    {#each guardadas.datos ?? [] as r (r.id)}
-      <div class="fila">
-        <Boton type="button" class="enlace-rutina" onclick={() => editar(r)}>
-          <strong>{r.nombre}</strong>
-          <small class="tabular"
-            >{t.rutinas.resumen(
-              r.bloques.length,
-              r.analisis.minutosPorDia.filter((m) => m > 0).length
-            )}</small
-          >
-        </Boton>
-        <BotonEliminar eliminar={() => ipc.rutinaBorrar(r.id)} />
-      </div>
-    {:else}
-      <p class="ayuda">{t.rutinas.ningunaGuardada}</p>
-    {/each}
+    {#if guardadas.datos}
+      <TarjetasRutina
+        rutinas={guardadas.datos}
+        oneditar={editar}
+        onanadir={(nombreLista, lista) =>
+          acciones.hacer(async () => {
+            await ipc.rutinaGuardar(null, nombreLista, 'casa', [...lista]);
+            notificar.exito(x.plantillas.anadida(nombreLista));
+          }, false)}
+        ocupado={acciones.ocupado}
+      />
+    {/if}
   </section>
 {/if}
 
@@ -541,6 +579,7 @@
     justify-content: space-between;
     gap: var(--sc-espacio-3);
     flex-wrap: wrap;
+    margin-block-end: var(--sc-espacio-3);
   }
   .cabecera-panel h2 {
     margin: 0;
@@ -588,19 +627,6 @@
     border-radius: var(--sc-radio-pleno);
     background: var(--m3c-primary-container);
     color: var(--m3c-on-primary-container);
-  }
-  .fila :global(.enlace-rutina) {
-    min-width: 0;
-    flex: 1 1 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    background: transparent;
-    text-align: left;
-  }
-  .fila small {
-    color: var(--m3c-on-surface-variant);
-    font-weight: 400;
   }
   .ancho-estudio {
     container: estudio / inline-size;

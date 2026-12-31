@@ -24,7 +24,7 @@ export interface DesignStyleMeta {
 export const DESIGN_STYLE_CATALOG: readonly DesignStyleMeta[] = [
   {
     id: 'material',
-    labels: { es: 'Material', en: 'Material', pt: 'Material' },
+    labels: { es: 'Tonal', en: 'Tonal', pt: 'Tonal' },
     descriptions: {
       es: 'Píldoras, lienzo flotante y superficies tonales.',
       en: 'Pills, floating canvas, and tonal surfaces.',
@@ -33,7 +33,7 @@ export const DESIGN_STYLE_CATALOG: readonly DesignStyleMeta[] = [
   },
   {
     id: 'cupertino',
-    labels: { es: 'Cupertino', en: 'Cupertino', pt: 'Cupertino' },
+    labels: { es: 'Suave', en: 'Soft', pt: 'Suave' },
     descriptions: {
       es: 'Barra flotante, cápsulas suaves y tarjetas agrupadas.',
       en: 'Floating sidebar, soft capsules, and grouped cards.',
@@ -42,7 +42,7 @@ export const DESIGN_STYLE_CATALOG: readonly DesignStyleMeta[] = [
   },
   {
     id: 'fluent',
-    labels: { es: 'Fluent', en: 'Fluent', pt: 'Fluent' },
+    labels: { es: 'Nítido', en: 'Crisp', pt: 'Nítido' },
     descriptions: {
       es: 'Fondo continuo, trazos rectos y barra de acento.',
       en: 'Seamless canvas, crisp lines, and accent indicator.',

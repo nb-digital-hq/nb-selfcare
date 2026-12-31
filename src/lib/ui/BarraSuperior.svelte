@@ -86,12 +86,14 @@
     </form>
   </search>
 
+  <!-- El tooltip solo cuando el botón se queda en icono: con el nombre visible repetía
+       el mismo texto encima. -->
   <div class="acciones">
     <Boton
       type="button"
       class="boton-dispositivos"
       aria-label={textos.ui.dispositivos}
-      title={textos.ui.dispositivos}
+      title={conNombres ? undefined : textos.ui.dispositivos}
       aria-expanded={cajones.dispositivos}
       onclick={() => (cajones.dispositivos = !cajones.dispositivos)}
     >
@@ -103,7 +105,7 @@
       variante="primario"
       class="boton-anadir"
       aria-label={textos.ui.registroRapido}
-      title={textos.ui.registroRapido}
+      title={conNombres ? undefined : textos.ui.registroRapido}
       aria-expanded={registrando}
       onclick={onregistrar}
     >

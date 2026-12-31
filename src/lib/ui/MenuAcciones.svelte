@@ -72,6 +72,7 @@
   <Boton
     bind:elemento={boton}
     type="button"
+    variante="texto"
     class="disparador {tamano}"
     aria-label={etiqueta}
     title={etiqueta}
@@ -112,8 +113,10 @@
   .menu-acciones {
     display: contents;
   }
-  .menu-acciones :global(.disparador) {
+  .menu-acciones :global(button.disparador) {
     display: grid;
+    place-content: center;
+    min-height: 0;
     flex: 0 0 auto;
     place-items: center;
     padding: 0;
@@ -127,18 +130,18 @@
       color var(--sc-duracion-corta) var(--sc-curva);
   }
 
-  .menu-acciones :global(.disparador.grande) {
+  .menu-acciones :global(button.disparador.grande) {
     width: 2.75rem;
     height: 2.75rem;
   }
 
-  .menu-acciones :global(.disparador.fila) {
+  .menu-acciones :global(button.disparador.fila) {
     width: 2.125rem;
     height: 2.125rem;
   }
 
-  .menu-acciones :global(.disparador):hover,
-  .menu-acciones :global(.disparador[aria-expanded='true']) {
+  .menu-acciones :global(button.disparador):hover,
+  .menu-acciones :global(button.disparador[aria-expanded='true']) {
     background: var(--m3c-surface-container-highest);
     color: var(--m3c-on-surface);
   }

@@ -100,7 +100,7 @@ fn de_fila(f: &Row<'_>) -> rusqlite::Result<Fila> {
     let perfil = Perfil {
         nombre: f.get("name")?,
         nacimiento: fechas::clave(nacimiento.date()),
-        edad: fechas::edad(nacimiento, fechas::ahora()).floor() as i64,
+        edad: fechas::anios_cumplidos(nacimiento.date(), fechas::hoy()),
         sexo: Sexo::desde_db(&f.get::<_, String>("biological_sex")?),
         altura_cm: f.get("height_cm")?,
         peso_meta_kg: f.get("target_weight_kg")?,

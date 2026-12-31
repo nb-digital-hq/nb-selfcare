@@ -1,6 +1,6 @@
 # Evaluación de avisos de mantenimiento
 
-> **Estado:** Aplicable. Cinco excepciones de mantenimiento declaradas en `deny.toml`.
+> **Estado:** Aplicable. Una excepción de mantenimiento declarada en `deny.toml`.
 
 ## Vulnerabilidades corregidas
 
@@ -13,20 +13,19 @@ actualizan a la rama estable 2.12.7 y sus revisiones coordinadas. No se añadier
 
 | Aviso | Componente resuelto | Ruta y alcance |
 |---|---|---|
-| [RUSTSEC-2024-0370](https://rustsec.org/advisories/RUSTSEC-2024-0370) | `proc-macro-error` 1.0.4 | Macros de GLib/GTK 3 que usa Tauri 2 en Linux; se ejecutan durante la compilación |
-| [RUSTSEC-2026-0371](https://rustsec.org/advisories/RUSTSEC-2026-0371) | `zbus_names` 4.3.5 | Tauri notification/single-instance y Secret Service del llavero en Linux |
-| [RUSTSEC-2026-0370](https://rustsec.org/advisories/RUSTSEC-2026-0370) | `zvariant` 5.15.1 | Serialización de D-Bus en las mismas dependencias Linux |
-| [RUSTSEC-2026-0372](https://rustsec.org/advisories/RUSTSEC-2026-0372) | `zvariant_derive` 5.15.1 | Macros de la serialización anterior |
-| [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620) | `curve25519-dalek` 4.1.3 | `ed25519-dalek` del contrato local `nb-shared` (ADR-015); sin el backend AVX-512 afectado |
+| [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620) | `curve25519-dalek` 4.1.3 | `ed25519-dalek` del contrato local `nb-protocol` (ADR-015, `vendor/nb-suite`); sin el backend AVX-512 afectado |
 
-Estos cinco avisos son de mantenimiento; no describen una vulnerabilidad de memoria concreta. Los componentes
-zvariant y zbus_names se integraron en zbus 6, pero los consumidores estables resueltos siguen utilizando la
-rama 5. Los plugins Tauri disponibles en la rama 3 son versiones alfa y no sustituyen la pila estable aprobada.
-`keyring` 4.2.0 sigue siendo la versión estable resuelta. Retirar el llavero no elimina el árbol D-Bus de Tauri.
+El aviso es de mantenimiento; no describe una vulnerabilidad de memoria concreta.
+
+Hasta el 24/12/2026 también se ignoraban RUSTSEC-2024-0370 (`proc-macro-error`), RUSTSEC-2026-0370 (`zvariant`),
+RUSTSEC-2026-0371 (`zbus_names`) y RUSTSEC-2026-0372 (`zvariant_derive`). Esos paquetes siguen en el árbol de Linux,
+pero la base de avisos ya no los señala en las versiones resueltas (`cargo deny` los marcaba como «advisory not
+encountered»), así que las excepciones se retiraron: si vuelven a señalarse, `cargo deny` fallará y se decidirá de
+nuevo.
 
 ## Decisión
 
-Se aceptan únicamente estos cinco identificadores de mantenimiento, con esta justificación,
+Se acepta únicamente este identificador de mantenimiento, con esta justificación,
 manteniendo bloqueados otros avisos y cualquier vulnerabilidad nueva. No implica aceptar una dependencia nueva,
 licencia distinta, una versión alfa de Tauri ni cambiar el almacén seguro. La excepción de `chrono` ya existente
 se documenta en [cadena de suministro](supply-chain.md).

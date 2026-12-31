@@ -20,6 +20,7 @@ import type {
   Ejercicio,
   Escenario,
   EstadoEnlaceHub,
+  EstadoSuite,
   FiltroEjercicios,
   FiltroRecetas,
   FrecuenciaCopia,
@@ -28,6 +29,7 @@ import type {
   MenuSugerido,
   NuevoResultado,
   Protocolo,
+  Puente,
   RecetaCatalogo,
   Registrado,
   RevisionCopia,
@@ -203,6 +205,32 @@ export function hubRevocar() {
 }
 export function hubPermitirSolicitudes() {
   return call<void>('hub_permitir_solicitudes');
+}
+/** Ajustes → NB Hub: contrato 1.1, módulos, tablero, precios de NB Capital y copia cifrada. */
+export function suiteEstado() {
+  return call<EstadoSuite>('suite_estado');
+}
+/** Pide la clave de copias a NB Hub; `false` si NB Hub no la entregó. */
+export function copiaCifradaDesdeHub() {
+  return call<boolean>('copia_cifrada_desde_hub');
+}
+/** Enciende o apaga una función con otra app; encender exige esa app instalada. */
+export function suitePuente(puente: Puente, activo: boolean) {
+  return call<void>('suite_puente', { puente, activo });
+}
+/** Guarda la Llave Soberana en el llavero; la frase no vuelve nunca del runtime. */
+export function copiaCifradaLlave(frase: string) {
+  return call<void>('copia_cifrada_llave', { frase });
+}
+export function copiaCifradaOlvidar() {
+  return call<void>('copia_cifrada_olvidar');
+}
+/** Elige la carpeta con el diálogo nativo (la ruta no cruza el puente) o la olvida. */
+export function copiaCifradaCarpeta(titulo: string, quitar: boolean) {
+  return call<boolean>('copia_cifrada_carpeta', { titulo, quitar });
+}
+export function copiaCifradaAhora() {
+  return call<string | null>('copia_cifrada_ahora');
 }
 export function alCambiarHub(cada: () => void) {
   return escuchar<void>('hub:cambio', cada);

@@ -11,10 +11,12 @@
     type Hoy
   } from '#lib/core/ipc/index.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
-  import { minutos, numero } from '#lib/core/dia.ts';
+  import { hora, horasDeMinutos, minutos, numero } from '#lib/core/dia.ts';
+  import { pasoDe } from '#lib/core/paso.ts';
   import { causas, type Causas } from '#lib/core/ipc/escritorio.ts';
 
   import { cambios } from '#lib/core/cambios.svelte.ts';
+  import { notificar } from '#lib/core/notificaciones.svelte.ts';
   import { textosEscritorio } from '#lib/i18n/escritorio/index.ts';
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import Boton from '#lib/ui/Boton.svelte';
@@ -27,6 +29,13 @@
     registro = $bindable()
   }: { datos: Hoy; registro: 'diario' | 'descanso' | 'cafeina' | 'peso' | null } = $props();
   const acciones = new Acciones();
+  async function pesar(valor: number) {
+    const resultado = await cuerpoPesar(valor);
+    confirmarPeso = null;
+    peso = undefined;
+    registro = null;
+    if (resultado.falsaSubida) notificar.informacion(textos.ui.falsaSubida, resultado.falsaSubida);
+  }
   let peso = $state<number | undefined>();
   let confirmarPeso = $state<number | null>(null);
   $effect(() => {
@@ -58,7 +67,8 @@
     if (registro !== 'descanso') return;
     const noche = untrack(() => datos.noche);
     if (!noche) return;
-    horas = noche.minutos / 60;
+    horas = horasDeMinutos(noche.minutos);
+    if (noche.despertar !== null) despertar = hora(noche.despertar);
     pulso = noche.pulso ?? undefined;
     pasos = noche.pasos ?? undefined;
   });
@@ -82,8 +92,7 @@
           if (ajeno !== null) {
             confirmarPeso = valor;
           } else {
-            await cuerpoPesar(valor);
-            registro = null;
+            await pesar(valor);
           }
         }, false);
       }}
@@ -94,7 +103,7 @@
           bind:value={peso}
           min="25"
           max="350"
-          step="0.1"
+          step={pasoDe(peso, 0.1, 25)}
           required
         /></label
       >
@@ -111,9 +120,7 @@
       onconfirmar={() =>
         void acciones.hacer(async () => {
           if (confirmarPeso === null) return;
-          await cuerpoPesar(confirmarPeso);
-          confirmarPeso = null;
-          registro = null;
+          await pesar(confirmarPeso);
         }, false)}
       oncerrar={() => (confirmarPeso = null)}
     />{/if}{/if}
@@ -181,14 +188,15 @@
       class="registro-formulario"
       onsubmit={(e) => {
         e.preventDefault();
-        void acciones.hacer(() =>
-          nocheAnotar({
+        void acciones.hacer(async () => {
+          await nocheAnotar({
             minutos: Math.round(horas * 60),
             despertar: minutos(despertar),
             pulso: pulso ?? null,
             pasos: pasos ?? null
-          })
-        );
+          });
+          registro = null;
+        });
       }}
     >
       <div class="campos">
@@ -198,14 +206,14 @@
             bind:value={horas}
             min="0"
             max="16"
-            step="0.1"
+            step={pasoDe(horas, 0.1)}
             required
           /></label
         ><label>{textos.ui.despertar}<input type="time" bind:value={despertar} required /></label
         ><label
-          >{textos.ui.pulso}<input type="number" bind:value={pulso} min="25" max="220" /></label
+          >{textos.ui.pulso}<input type="number" bind:value={pulso} min="30" max="140" /></label
         ><label
-          >{textos.ui.pasos}<input type="number" bind:value={pasos} min="0" max="100000" /></label
+          >{textos.ui.pasos}<input type="number" bind:value={pasos} min="0" max="200000" /></label
         >
       </div>
       <Boton type="submit" variante="primario" disabled={acciones.ocupado}

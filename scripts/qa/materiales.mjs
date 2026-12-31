@@ -11,6 +11,8 @@
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { verificarAislamiento } from './aislamiento.mjs';
 import { Inspector, esperar } from './inspector.mjs';
 import { sembrar } from './datos-demo.mjs';
@@ -33,6 +35,11 @@ const RUTAS = [
   ['fasting', '/cuerpo', 'ayuno'],
   ['care', '/cuidado', 'cuidados'],
   ['medical-folder', '/cuidado', 'carpeta'],
+  ['movement', '/movimiento', null],
+  ['session', '/movimiento', null, `[...document.querySelectorAll('main article button, main section button')].find((b) => /Empezar rutina|Start workout|Começar treino/.test(b.innerText)).click()`],
+  ['calm', '/calma', null],
+  ['free', '/libre', null],
+  ['year', '/anio', null],
   ['why', '/causas', 'patrones'],
   ['trends', '/causas', 'tendencias'],
   ['learn', '/causas', 'guia'],
@@ -47,7 +54,10 @@ const VIDEO = [
   ['/cuerpo', 'cuerpo'],
   ['/cuerpo', 'ayuno'],
   ['/cuidado', 'cuidados'],
-  ['/cuidado', 'carpeta'],
+  ['/movimiento', null],
+  ['/calma', null],
+  ['/libre', null],
+  ['/anio', null],
   ['/causas', 'patrones'],
   ['/perfil', null]
 ];
@@ -110,7 +120,25 @@ async function navegar(ruta, vista = null) {
   }
   await esperar(1100);
 }
+/** Los datos de ejemplo hablan el idioma de la captura. */
+const EJEMPLOS = {
+  es: ['Caminar 30 minutos', 'Leer 20 páginas', 'Estirar al despertar', 'Vitamina D', '1 cápsula', 'Tratamiento de demostración', 'Según indicación', 'Fuerza en casa', '¿Repito el análisis de glucosa en seis meses?', '¿Conviene seguir con la vitamina D en invierno?'],
+  en: ['Walk for 30 minutes', 'Read 20 pages', 'Stretch on waking', 'Vitamin D', '1 capsule', 'Sample treatment', 'As directed', 'Strength at home', 'Should I repeat the glucose test in six months?', 'Should I keep taking vitamin D in winter?'],
+  pt: ['Caminhar 30 minutos', 'Ler 20 páginas', 'Alongar ao acordar', 'Vitamina D', '1 cápsula', 'Tratamento de demonstração', 'Conforme indicação', 'Força em casa', 'Repito o exame de glicose em seis meses?', 'Convém continuar com a vitamina D no inverno?']
+};
+function traducirEjemplos(codigo) {
+  const db = new DatabaseSync(join(carpeta, 'datos', 'nb-selfcare.sqlite'));
+  db.exec('PRAGMA busy_timeout = 5000');
+  try {
+    for (const [tabla, columna] of [['custom_habits', 'name'], ['supplements_tracker', 'name'], ['supplements_tracker', 'dosage'], ['esc_rutinas', 'nombre'], ['esc_preguntas_consulta', 'texto']])
+      for (const otro of Object.keys(EJEMPLOS))
+        EJEMPLOS[otro].forEach((texto, n) => db.prepare(`UPDATE ${tabla} SET ${columna} = ? WHERE ${columna} = ?`).run(EJEMPLOS[codigo][n], texto));
+  } finally {
+    db.close();
+  }
+}
 async function idioma(codigo) {
+  traducirEjemplos(codigo);
   await invocar('guardar_preferencia', { clave: 'idioma', valor: codigo });
   await evaluar('setTimeout(() => location.reload(), 50) && true');
   await esperar(1500);
@@ -146,9 +174,13 @@ try {
       if (gesto) {
         await evaluar(gesto);
         if (nombre === 'routines') await hasta(`!!document.querySelector('main .constructor')`);
-        await esperar(900);
+        await esperar(nombre === 'session' ? 2600 : 900);
       }
       const png = await fotograma();
+      if (nombre === 'session') {
+        await evaluar(`(document.querySelector('dialog[open] button').click(), true)`);
+        await hasta(`!!document.querySelector('main h1') && !document.querySelector('dialog[open]')`);
+      }
       webp(`${carpeta}/${nombre}.webp`, png);
       if (nombre === 'today') webp(`${carpeta}/demo-poster.webp`, png);
     }
@@ -162,7 +194,7 @@ try {
     await navegar('/', null);
     const ffmpeg = spawn(
       'ffmpeg',
-      ['-hide_banner', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', '30', '-window_id', VENTANA, '-i', process.env.DISPLAY ?? ':0', '-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', '-y', `docs/assets/video/${archivo}`],
+      ['-hide_banner', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', '30', '-window_id', VENTANA, '-i', process.env.DISPLAY ?? ':0', '-vf', 'crop=2560:1440:0:0,scale=1920:1080:flags=lanczos', '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', '-y', `docs/assets/video/${archivo}`],
       { stdio: ['pipe', 'inherit', 'inherit'] }
     );
     const terminado = new Promise((resolve, reject) => {

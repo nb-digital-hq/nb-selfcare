@@ -25,7 +25,7 @@ podman run --rm "${opciones_red[@]}" --memory 2g \
   -v "$RAIZ/test-results/paquete-linux:/qa-salida" \
   "$imagen" bash -euo pipefail -c '
     mkdir -p /opt/nb-selfcare-qa /tmp/nb-selfcare-qa-instalada
-    tar -xzf /paquetes/NB.SelfCare_1.0.0_amd64.tar.gz -C /opt/nb-selfcare-qa
+    tar -xzf /paquetes/NB.SelfCare_1.1.0_amd64.tar.gz -C /opt/nb-selfcare-qa
     set +e
     NB_SELFCARE_TEST_DIR=/tmp/nb-selfcare-qa-instalada WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 \
       xvfb-run -a dbus-run-session -- timeout 18s /opt/nb-selfcare-qa/usr/bin/nb-selfcare >/tmp/arranque.log 2>&1

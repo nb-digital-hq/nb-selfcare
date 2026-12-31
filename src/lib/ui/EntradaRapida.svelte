@@ -5,8 +5,12 @@
   import * as ipc from '#lib/core/ipc/index.ts';
   import { Acciones } from '#lib/core/recurso.svelte.ts';
   import { numero } from '#lib/core/dia.ts';
+  import { momentoPorHora } from '#lib/core/momento.ts';
+  import { notificar } from '#lib/core/notificaciones.svelte.ts';
+  import { numeroEscrito } from '#lib/core/numero-escrito.ts';
   import Icon from './Icon.svelte';
   import Cajon from './Cajon.svelte';
+  import DialogoConfirmar from './DialogoConfirmar.svelte';
   import Segmentado from './Segmentado.svelte';
   /**
    * Registro desde cualquier vista en el cajón lateral de la suite (Arquetipo 8):
@@ -20,15 +24,16 @@
   let cantidad = $state('');
   let texto = $state('');
   let propuestas = $state<ipc.Propuesta[]>([]);
-  const hora = new Date().getHours();
-  let comida = $state<keyof typeof textos.comidas>(
-    hora < 11 ? 'breakfast' : hora < 16 ? 'lunch' : hora < 21 ? 'dinner' : 'snack'
-  );
-  const numeroDe = (s: string) => Number(s.replace(',', '.'));
+  let comida = $state<keyof typeof textos.comidas>(momentoPorHora());
+  /** Un peso que se aparta mucho de la tendencia: se pregunta antes de anotarlo. */
+  let confirmarPeso = $state<number | null>(null);
+  const numeroDe = (s: string) => numeroEscrito(s) ?? Number.NaN;
   const tipo = $derived.by(() => {
     if (modo !== 'comida') {
-      const valor = numeroDe(cantidad.trim());
-      return Number.isFinite(valor) && valor > 0 ? { clase: modo, valor } : null;
+      const valor = numeroDe(cantidad);
+      // El agua se anota en mililitros enteros: «0,5» no es medio litro, es un error.
+      const vale = modo === 'agua' ? Number.isInteger(valor) : Number.isFinite(valor);
+      return vale && valor > 0 ? { clase: modo, valor } : null;
     }
     const limpio = texto.trim().toLowerCase();
     const agua = limpio.match(/^(?:agua|water|água)\s+(\d{2,4})\s*(?:ml)?$/u);
@@ -58,12 +63,27 @@
     return () => clearTimeout(espera);
   });
   const total = $derived(propuestas.reduce((s, p) => s + p.kcal, 0));
+  async function pesar(valor: number) {
+    const resultado = await ipc.cuerpoPesar(valor);
+    confirmarPeso = null;
+    notificar.exito(textos.comun.guardado);
+    if (resultado.falsaSubida) notificar.informacion(textos.ui.falsaSubida, resultado.falsaSubida);
+    oncerrar();
+  }
   async function guardar() {
     const actual = tipo;
     if (!actual) return;
+    if (actual.clase === 'peso') {
+      // La misma pregunta que en Hoy y en Cuerpo: un dedo de más movía la tendencia.
+      await acciones.hacer(async () => {
+        if ((await ipc.cuerpoPareceDeOtraPersona(actual.valor)) !== null)
+          confirmarPeso = actual.valor;
+        else await pesar(actual.valor);
+      }, false);
+      return;
+    }
     await acciones.hacer(async () => {
       if (actual.clase === 'agua') await ipc.comidaBeber(actual.valor);
-      else if (actual.clase === 'peso') await ipc.cuerpoPesar(actual.valor);
       else await ipc.comidaRegistrarFrase(texto.trim(), comida);
       oncerrar();
     });
@@ -84,7 +104,11 @@
         { valor: 'peso', etiqueta: textos.ui.peso }
       ]}
       valor={modo}
-      onchange={(v) => (modo = v)}
+      onchange={(v) => {
+        modo = v;
+        // Los mililitros de antes no son un peso.
+        cantidad = '';
+      }}
       etiqueta={t.titulo}
     />
     {#if modo === 'comida'}
@@ -152,6 +176,17 @@
     </footer>
   </form>
 </Cajon>
+{#if confirmarPeso !== null}<DialogoConfirmar
+    abierto={true}
+    titulo={textos.ui.peso}
+    mensaje={textos.ui.pesoAjeno}
+    textoConfirmar={textos.comun.confirmar}
+    onconfirmar={() =>
+      void acciones.hacer(async () => {
+        if (confirmarPeso !== null) await pesar(confirmarPeso);
+      }, false)}
+    oncerrar={() => (confirmarPeso = null)}
+  />{/if}
 
 <style>
   form {

@@ -10,6 +10,33 @@
     actual: string;
     etiqueta: string;
   } = $props();
+  let riel = $state<HTMLElement | null>(null);
+  /** Hacia qué lados quedan pestañas fuera de la vista. */
+  let resto = $state({ antes: false, despues: false });
+  function medir() {
+    if (!riel) return;
+    resto = {
+      antes: riel.scrollLeft > 4,
+      despues: riel.scrollLeft + riel.clientWidth < riel.scrollWidth - 4
+    };
+  }
+  $effect(() => {
+    if (!riel) return;
+    const vigia = new ResizeObserver(medir);
+    vigia.observe(riel);
+    return () => vigia.disconnect();
+  });
+  // La elegida siempre a la vista: al volver a la pantalla podía quedar fuera del riel.
+  $effect(() => {
+    void opciones.length;
+    const pestana = document.getElementById(`${clave}-${actual}`);
+    if (!riel || !pestana) return;
+    const hueco = 48;
+    if (pestana.offsetLeft - hueco < riel.scrollLeft) riel.scrollLeft = pestana.offsetLeft - hueco;
+    else if (pestana.offsetLeft + pestana.offsetWidth + hueco > riel.scrollLeft + riel.clientWidth)
+      riel.scrollLeft = pestana.offsetLeft + pestana.offsetWidth + hueco - riel.clientWidth;
+    medir();
+  });
   function teclado(e: KeyboardEvent, indice: number) {
     let siguiente = indice;
     if (e.key === 'ArrowRight') siguiente = (indice + 1) % opciones.length;
@@ -27,7 +54,15 @@
   }
 </script>
 
-<div class="secciones" role="tablist" aria-label={etiqueta}>
+<div
+  class="secciones"
+  class:antes={resto.antes}
+  class:despues={resto.despues}
+  role="tablist"
+  aria-label={etiqueta}
+  bind:this={riel}
+  onscroll={medir}
+>
   {#each opciones as opcion, indice}<button
       id={`${clave}-${opcion.id}`}
       type="button"
@@ -46,6 +81,9 @@
   /* Riel unificado de pestañas, el mismo que la Biblioteca de NB Books: con
      desplazamiento horizontal si no caben, nunca en varias filas sueltas. */
   .secciones {
+    position: relative;
+    --antes: 0rem;
+    --despues: 0rem;
     display: inline-flex;
     align-items: center;
     gap: var(--ns-espacio-1);
@@ -57,6 +95,21 @@
     border: 1px solid var(--m3c-outline-variant);
     border-radius: var(--nb-radio-segmentado);
     background: var(--m3c-surface-container-low);
+  }
+  /* El borde se desvanece hacia donde quedan más pestañas. */
+  .secciones.antes {
+    --antes: 3rem;
+  }
+  .secciones.despues {
+    --despues: 3rem;
+  }
+  .secciones:is(.antes, .despues) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      var(--m3c-shadow) var(--antes) calc(100% - var(--despues)),
+      transparent
+    );
   }
   .secciones::-webkit-scrollbar {
     display: none;

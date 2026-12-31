@@ -1,0 +1,156 @@
+[
+  {
+    "idioma": "es",
+    "frase": "200 g de pollo y 2 huevos con una manzana",
+    "esperado": [
+      ["pechuga de pollo", 200, null],
+      ["huevo cocido", 110, null],
+      ["manzana", 150, null]
+    ]
+  },
+  {
+    "idioma": "es",
+    "frase": "Dos huevos y un café con leche",
+    "esperado": [["huevo cocido", 110, null], ["café con leche", 200, 1]]
+  },
+  {
+    "idioma": "es",
+    "frase": "Almorcé bandeja paisa",
+    "esperado": [["bandeja paisa", 700, 1]]
+  },
+  {
+    "idioma": "es",
+    "frase": "una coca cola",
+    "esperado": [["gaseosa de cola", 100, 1]]
+  },
+  {
+    "idioma": "es",
+    "frase": "Hoy me comí media arepa con queso",
+    "esperado": [["arepa", 50, null], ["queso campesino", 30, 1]]
+  },
+  {
+    "idioma": "es",
+    "frase": "una arepa y media",
+    "esperado": [["arepa", 150, null]]
+  },
+  {
+    "idioma": "es",
+    "frase": "dos arepas y media, un vaso de leche",
+    "esperado": [["arepa", 250, null], ["leche", 250, null]]
+  },
+  {
+    "idioma": "es",
+    "frase": "1,5 kg de papa",
+    "esperado": [["papa", 1500, null]]
+  },
+  {
+    "idioma": "es",
+    "frase": "1.000 g de yuca",
+    "esperado": [["yuca", 1000, null]]
+  },
+  {
+    "idioma": "es",
+    "frase": "arroz 150g",
+    "esperado": [["arroz", 150, null]]
+  },
+  {
+    "idioma": "es",
+    "frase": "una taza de arroz y una taza de café",
+    "esperado": [["arroz", 160, null], ["café negro", 240, null]]
+  },
+  {
+    "idioma": "es",
+    "frase": "10 almendras y unas fresas",
+    "esperado": [["almendras", 12, null], ["fresas", 100, 1]]
+  },
+  {
+    "idioma": "es",
+    "frase": "media docena de huevos",
+    "esperado": [["huevo cocido", 330, null]]
+  },
+  {
+    "idioma": "es",
+    "frase": "un par de tostadas con mantequilla",
+    "esperado": [["pan blanco", 60, null], ["mantequilla", 100, 1]]
+  },
+  {
+    "idioma": "es",
+    "frase": "150 g de papa con piel",
+    "esperado": [["papa con piel", 150, null]]
+  },
+  {
+    "idioma": "es",
+    "frase": "Desayuné 2 cafés con leche",
+    "esperado": [["cafés con leche", 400, 2]]
+  },
+  {
+    "idioma": "es",
+    "frase": "una porción de lasaña",
+    "esperado": [["lasaña", 300, 1]]
+  },
+  {
+    "idioma": "es",
+    "frase": "½ aguacate",
+    "esperado": [["aguacate", 50, 0.5]]
+  },
+  {
+    "idioma": "es",
+    "frase": "para el almuerzo",
+    "esperado": []
+  },
+  {
+    "idioma": "es",
+    "frase": "fresas con crema",
+    "esperado": [["fresas", 100, 1], ["crema", 100, 1]]
+  },
+  {
+    "idioma": "en",
+    "frase": "2 eggs and 150 g of rice",
+    "esperado": [["boiled egg", 110, null], ["white rice", 150, null]]
+  },
+  {
+    "idioma": "en",
+    "frase": "I had two eggs with toast and a coffee with milk",
+    "esperado": [["boiled egg", 110, null], ["white bread", 35, 1], ["coffee with milk", 200, 1]]
+  },
+  {
+    "idioma": "en",
+    "frase": "half an avocado and a glass of milk",
+    "esperado": [["avocado", 50, 0.5], ["milk", 250, null]]
+  },
+  {
+    "idioma": "en",
+    "frase": "1,000 g of potatoes",
+    "esperado": [["boiled potato", 1000, null]]
+  },
+  {
+    "idioma": "en",
+    "frase": "a coke and mac and cheese",
+    "esperado": [["cola soda", 100, 1], ["mac and cheese", 250, 1]]
+  },
+  {
+    "idioma": "en",
+    "frase": "3 slices of pizza",
+    "esperado": [["cheese pizza", 330, 3]]
+  },
+  {
+    "idioma": "pt",
+    "frase": "100 g de frango e 1 banana",
+    "esperado": [["peito de frango", 100, null], ["banana madura", 120, null]]
+  },
+  {
+    "idioma": "pt",
+    "frase": "No café da manhã comi pão com manteiga e um café com leite",
+    "esperado": [["pão com manteiga", 40, 1], ["café com leite", 200, 1]]
+  },
+  {
+    "idioma": "pt",
+    "frase": "Almocei arroz e feijão com dois ovos",
+    "esperado": [["arroz e feijão", 300, 1], ["ovo cozido", 110, null]]
+  },
+  {
+    "idioma": "pt",
+    "frase": "três pães de queijo",
+    "esperado": [["pão de queijo", 120, 3]]
+  }
+]

@@ -399,7 +399,10 @@ pub fn cafeina(conn: &Connection) -> ScResult<Cafeina> {
         tomas
             .iter()
             .filter(|x| x.0 <= t)
-            .map(|x| residuo(x.1, (t - x.0).num_minutes() as f64 / 60.0))
+            .map(|x| {
+                let horas = fechas::transcurrido(x.0, t).num_minutes() as f64 / 60.0;
+                residuo(x.1, horas)
+            })
             .sum()
     };
     let limite_dt = dormir - chrono::Duration::minutes((corte_h * 60.0).round() as i64);

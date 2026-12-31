@@ -1,6 +1,6 @@
 <!--
   @component
-  Una receta del catálogo como tarjeta tonal: nombre, tiempo, cifras por ración y,
+  Una receta del catálogo como tarjeta tonal: su plato dibujado, nombre, tiempo, cifras por ración y,
   en el modo nevera, cuánto hay ya en casa y qué falta comprar.
 -->
 <script lang="ts">
@@ -10,6 +10,7 @@
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
   import Boton from '#lib/ui/Boton.svelte';
   import Icon from '#lib/ui/Icon.svelte';
+  import Plato from '#lib/ui/experiencias/Plato.svelte';
   import type { NombreDeIcono } from '#lib/ui/iconos.ts';
 
   let {
@@ -40,6 +41,7 @@
         ><Icon nombre="reloj" tamano={14} />{receta.minutos} {textos.unidades.min}</span
       >
     </span>
+    <span class="plato"><Plato {receta} /></span>
     <strong class="nombre">{receta.nombre}</strong>
     <span class="cifras tabular"
       >{numero(receta.kcal)}
@@ -73,6 +75,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
     gap: var(--sc-espacio-2);
     width: 100%;
     height: 100%;
@@ -118,6 +121,12 @@
   }
   [data-momento='dinner'] {
     --tono: color-mix(in srgb, var(--m3c-secondary) 45%, var(--m3c-surface-container-high));
+  }
+  .plato {
+    align-self: center;
+    width: 7.5rem;
+    aspect-ratio: 1;
+    margin-block: var(--sc-espacio-1);
   }
   .barra-proteina {
     height: 0.25rem;

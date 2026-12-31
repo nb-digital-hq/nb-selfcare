@@ -12,7 +12,7 @@
  * la aplicación lo valide como lo haría con una persona.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { join, resolve } from 'node:path';
 import { esperar } from './inspector.mjs';
@@ -65,6 +65,10 @@ function sembrarHistorico(carpeta) {
         sleep_rem_minutes, resting_heart_rate_bpm, calorie_target_kcal, protein_target_g, carbs_target_g, fat_target_g)
        VALUES (?, ?, ?, ?, ?, ?, 2100, 140, 220, 70)`
     );
+    // El histórico anterior a hoy se reescribe entero: sembrar dos veces no lo duplica.
+    const hoy = claveDia(new Date());
+    for (const tabla of ['caffeine_logs', 'hydration_logs', 'journal_entries'])
+      db.prepare(`DELETE FROM ${tabla} WHERE date_key < ?`).run(hoy);
     const cafe = db.prepare(`INSERT INTO caffeine_logs (date_key, logged_at, source_name, caffeine_mg) VALUES (?, ?, ?, ?)`);
     const agua = db.prepare(`INSERT INTO hydration_logs (date_key, logged_at, volume_ml) VALUES (?, ?, ?)`);
     const diario = db.prepare(
@@ -93,7 +97,25 @@ function sembrarHistorico(carpeta) {
       const animo = corto ? 3 : 4 + (n % 4 === 0 ? 1 : 0);
       diario.run(clave, instante(haceDias(n, 21, 30)), notas[n % notas.length], animo, corto ? 2 : 4, corto ? 3 : 2);
     }
-    // Ayunos 16:8 terminados las últimas semanas, cinco por semana.
+    // El resto del año, más suelto: es lo que cuenta «Tu año».
+    db.prepare(`DELETE FROM workout_blocks WHERE date_key < ?`).run(hoy);
+    const entreno = db.prepare(
+      `INSERT INTO workout_blocks (date_key, performed_at, category, duration_minutes, rpe_intensity, applied_met, user_weight_at_time_kg, net_calories_burned)
+       VALUES (?, ?, ?, ?, 'moderate', ?, 80, ?)`
+    );
+    const primero = Math.round((haceDias(0) - new Date(new Date().getFullYear(), 0, 1)) / 86400000);
+    for (let n = primero; n >= 1; n--) {
+      const clave = claveDia(haceDias(n));
+      if (n > 34 && ruido(n + 21) > -0.2) agua.run(clave, instante(haceDias(n, 12, 20)), 1500);
+      if (ruido(n + 31) > 0.12) {
+        const pesas = n % 2 === 0;
+        entreno.run(clave, instante(haceDias(n, 18, 15)), pesas ? 'weights' : 'cardio', pesas ? 45 : 30, 5, pesas ? 250 : 167);
+      }
+      if (n > 34 && ruido(n + 41) > 0.25) diario.run(clave, instante(haceDias(n, 21, 30)), notas[n % notas.length], 4, 4, 2);
+    }
+    // Ayunos 16:8 terminados las últimas semanas, cinco por semana. Se borran antes los
+    // terminados para que sembrar dos veces la misma carpeta no duplique el historial.
+    db.exec('DELETE FROM fasting_sessions WHERE is_completed = 1');
     const ayuno = db.prepare(
       `INSERT INTO fasting_sessions (protocol_name, target_hours, started_at, planned_end_at, actual_ended_at, is_completed)
        VALUES ('16 h', 16, ?, ?, ?, 1)`
@@ -130,6 +152,10 @@ export async function sembrar({ carpeta, invocar, evaluar }) {
   });
   ponerAvatar(carpeta);
   sembrarHistorico(carpeta);
+  // Lo de hoy entra por el puente, que siempre añade: una marca por día evita que
+  // sembrar dos veces la misma carpeta duplique comidas, agua, hábitos y tomas.
+  const marca = join(carpeta, `.demo-sembrada-${claveDia(new Date())}`);
+  if (existsSync(marca)) return;
 
   for (const [frase, momento] of [
     ['60 g de avena, 250 ml de leche y 1 plátano', 'breakfast'],
@@ -213,10 +239,13 @@ export async function sembrar({ carpeta, invocar, evaluar }) {
   ].map(([ejercicio, dia, series]) => ({ ejercicio, dia, series, repeticiones: 12, descansoS: 60 }));
   if (bloques.length) await invocar('rutina_guardar', { id: null, nombre: 'Fuerza en casa', lugar: 'casa', bloques });
 
+  await invocar('libre_crear', { contador: { clave: 'soda', nombre: null, haceDias: 46, costeDiario: 3500, unidadesDiarias: 2, minutosDiarios: null, motivo: null } });
+
   // Un ayuno de 16 h en curso, a 14 h 30 min: las capturas no dependen de la hora a la
   // que se generan y el anillo muestra progreso, no una meta ya rebasada.
   await invocar('ayuno_empezar', { protocolo: '16 h', horas: 16, haceMinutos: 870 }).catch(() => true);
 
   await evaluar(`window.__TAURI_INTERNALS__.invoke('plugin:event|emit',{event:'datos:cambio',payload:null}).then(()=>true)`);
   await esperar(800);
+  writeFileSync(marca, '');
 }

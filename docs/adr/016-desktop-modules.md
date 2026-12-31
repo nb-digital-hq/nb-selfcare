@@ -23,6 +23,10 @@ médica e importador necesitan datos propios sin alterar el esquema 9 compartido
 * Las rutinas envían sus días de entreno al protocolo semanal compartido (`protocol_plans.workout_slots_json`), en el
   formato del teléfono. La lista de la compra se exporta como texto con casillas.
 
+* La lista de la compra y las rutinas **sí se ven en el teléfono** (1.1.0), pero no como registros sincronizados: el
+  teléfono las pide con `POST /v1/acompanante` y devuelve solo las casillas marcadas. Las tablas `esc_*` siguen siendo
+  locales y las 33 entidades compartidas no cambian ([contrato](../architecture/sync-contract.md#compra-y-rutinas)).
+
 ## Alternativas descartadas
 
 Ampliar el esquema compartido (exigiría cambiar el teléfono a la vez) y descargar catálogos en tiempo de ejecución.

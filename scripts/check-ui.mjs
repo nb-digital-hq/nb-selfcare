@@ -65,6 +65,15 @@ const PALETAS = join(FUENTE, 'paletas.css');
  */
 const CRISTAL_PERMITIDO = new Set([]);
 
+/**
+ * Los únicos componentes que pueden pedir una capa propia con `will-change`.
+ *
+ * La Sala de calma mueve cinco dibujos a pantalla completa en cada fotograma y desde
+ * fuera de una transición: sin capa propia el motor los vuelve a pintar enteros cada vez.
+ * Son cinco, fijos, y desaparecen al salir. Una lista de elementos nunca entra aquí.
+ */
+const CAPA_PROPIA_PERMITIDA = new Set(['Paisaje.svelte', 'RespiracionGuiada.svelte']);
+
 /** @param {string} dir @returns {string[]} */
 /**
  * Si el elemento donde está el gesto atiende también al teclado.
@@ -410,6 +419,7 @@ for (const archivo of archivosDeEstilo) {
      * puede componer, el motor lo compone solo al empezar la transición.
      */
     for (const c of contenido.matchAll(/will-change\s*:/g)) {
+      if (CAPA_PROPIA_PERMITIDA.has(archivo.split(/[\\/]/).at(-1) ?? '')) continue;
       informar(
         archivo,
         texto,

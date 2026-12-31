@@ -5,6 +5,7 @@
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { notificar } from '#lib/core/notificaciones.svelte.ts';
   import { hora, minutos, numero } from '#lib/core/dia.ts';
+  import Relaciones from '#lib/ui/evolucion/Relaciones.svelte';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
   import Boton from '#lib/ui/Boton.svelte';
@@ -149,17 +150,22 @@
       />
       <p class="ayuda">{t.causas.cafeSub(hora(((d.limite % 1440) + 1440) % 1440))}</p>
     </section>
+    <div class="simulador">
+      <Relaciones hallazgos={d.hallazgos.map((h) => h.clave)} />
+    </div>
     <section class="panel simulador" aria-labelledby="titulo-simulador">
       <h2 id="titulo-simulador">{t.causas.simulador}</h2>
       <p class="ayuda">{t.causas.simuladorSub}</p>
       <div class="campos">
         <label>{t.causas.ultimaTaza}<input type="time" bind:value={ultima} /></label>
         <MenuSelector
+          ancho
           rotulo={t.causas.tazas}
           bind:valor={tazas}
           opciones={[0, 1, 2, 3, 4].map((v) => ({ valor: v, etiqueta: String(v) }))}
         />
         <MenuSelector
+          ancho
           rotulo={t.causas.tipoTaza}
           bind:valor={mgTaza}
           opciones={[
@@ -170,6 +176,7 @@
           ]}
         />
         <MenuSelector
+          ancho
           rotulo={t.causas.cambioComida}
           bind:valor={cambioKcal}
           opciones={[-500, -300, -150, 0, 150, 300].map((v) => ({
@@ -178,6 +185,7 @@
           }))}
         />
         <MenuSelector
+          ancho
           rotulo={t.causas.durante}
           bind:valor={semanas}
           opciones={[2, 4, 8, 12, 26].map((v) => ({ valor: v, etiqueta: t.causas.semanas(v) }))}
@@ -280,9 +288,12 @@
   .hallazgos small {
     color: var(--m3c-on-surface-variant);
   }
+  /* Cada selector lleva rótulo y valor en la misma pastilla («Tipo de bebida: Café de
+     filtro»): con 11 rem ambos salían recortados; ahora cada uno llena su celda. */
   .simulador .campos {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
     display: grid;
+    gap: var(--sc-espacio-3);
     align-items: end;
   }
   .resultados > :global(*) {

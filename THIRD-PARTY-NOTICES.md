@@ -15,11 +15,12 @@ The five local font families retain their OFL-1.1 licences in
 Self-care rules and identity assets are reused from NB SelfCare Mobile under Apache-2.0 for code and
 the separate product trademark policy for brand assets.
 
-## Rust components (634)
+## Rust components (659)
 
 | Component | Version | Licence | Source |
 |---|---|---|---|
 | `adler2` | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | https://github.com/oyvindln/adler2 |
+| `aead` | 0.5.2 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | `aes` | 0.9.4 | MIT OR Apache-2.0 | https://github.com/RustCrypto/block-ciphers |
 | `aho-corasick` | 1.1.5 | Unlicense OR MIT | https://github.com/BurntSushi/aho-corasick |
 | `alloc-no-stdlib` | 3.0.0 | BSD-3-Clause | https://github.com/dropbox/rust-alloc-no-stdlib |
@@ -27,6 +28,7 @@ the separate product trademark policy for brand assets.
 | `android_system_properties` | 0.1.6 | MIT OR Apache-2.0 | https://github.com/nical/android_system_properties |
 | `anyhow` | 1.0.104 | MIT OR Apache-2.0 | https://github.com/dtolnay/anyhow |
 | `apple-native-keyring-store` | 1.0.2 | MIT OR Apache-2.0 | https://github.com/open-source-cooperative/apple-native-keyring-store.git |
+| `arrayvec` | 0.7.9 | MIT OR Apache-2.0 | https://github.com/bluss/arrayvec |
 | `asn1-rs` | 0.7.2 | MIT OR Apache-2.0 | https://github.com/rusticata/asn1-rs.git |
 | `asn1-rs-derive` | 0.6.0 | MIT OR Apache-2.0 | https://github.com/rusticata/asn1-rs.git |
 | `asn1-rs-impl` | 0.2.0 | MIT/Apache-2.0 | https://github.com/rusticata/asn1-rs.git |
@@ -51,9 +53,11 @@ the separate product trademark policy for brand assets.
 | `base64` | 0.22.1 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | `base64` | 0.23.1 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | `base64ct` | 1.8.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats |
+| `bip39` | 2.2.2 | CC0-1.0 | https://github.com/rust-bitcoin/rust-bip39/ |
 | `bit-set` | 0.8.0 | Apache-2.0 OR MIT | https://github.com/contain-rs/bit-set |
 | `bit-vec` | 0.8.0 | Apache-2.0 OR MIT | https://github.com/contain-rs/bit-vec |
 | `bit-vec` | 0.9.1 | Apache-2.0 OR MIT | https://github.com/contain-rs/bit-vec |
+| `bitcoin_hashes` | 0.14.101 | CC0-1.0 | https://github.com/rust-bitcoin/rust-bitcoin |
 | `bitflags` | 1.3.2 | MIT/Apache-2.0 | https://github.com/bitflags/bitflags |
 | `bitflags` | 2.13.2 | MIT OR Apache-2.0 | https://github.com/bitflags/bitflags |
 | `block-buffer` | 0.10.4 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
@@ -81,8 +85,11 @@ the separate product trademark policy for brand assets.
 | `cfg_aliases` | 0.2.2 | MIT | https://github.com/katharostech/cfg_aliases |
 | `cfg-expr` | 0.15.8 | MIT OR Apache-2.0 | https://github.com/EmbarkStudios/cfg-expr |
 | `cfg-if` | 1.0.5 | MIT OR Apache-2.0 | https://github.com/rust-lang/cfg-if |
+| `chacha20` | 0.9.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/stream-ciphers |
 | `chacha20` | 0.10.2 | MIT OR Apache-2.0 | https://github.com/RustCrypto/stream-ciphers |
+| `chacha20poly1305` | 0.10.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/AEADs/tree/master/chacha20poly1305 |
 | `chrono` | 0.4.45 | MIT OR Apache-2.0 | https://github.com/chronotope/chrono |
+| `cipher` | 0.4.4 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | `cipher` | 0.5.2 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | `cmov` | 0.5.4 | Apache-2.0 OR MIT | https://github.com/RustCrypto/utils |
 | `combine` | 4.6.9 | MIT | https://github.com/Marwes/combine |
@@ -107,7 +114,7 @@ the separate product trademark policy for brand assets.
 | `cssparser-macros` | 0.7.1 | MPL-2.0 | https://github.com/servo/rust-cssparser |
 | `ctor` | 1.0.13 | Apache-2.0 OR MIT | https://github.com/mmastrac/linktime |
 | `ctutils` | 0.4.8 | Apache-2.0 OR MIT | https://github.com/RustCrypto/utils |
-| `curve25519-dalek` | 4.1.3 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek |
+| `curve25519-dalek` | 4.1.4 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek |
 | `curve25519-dalek-derive` | 0.1.1 | MIT/Apache-2.0 | https://github.com/dalek-cryptography/curve25519-dalek |
 | `darling` | 0.24.1 | MIT | https://github.com/TedDriggs/darling |
 | `darling_core` | 0.24.1 | MIT | https://github.com/TedDriggs/darling |
@@ -155,7 +162,7 @@ the separate product trademark policy for brand assets.
 | `fastrand` | 2.5.0 | Apache-2.0 OR MIT | https://github.com/smol-rs/fastrand |
 | `fdeflate` | 0.3.7 | MIT OR Apache-2.0 | https://github.com/image-rs/fdeflate |
 | `fiat-crypto` | 0.2.9 | MIT OR Apache-2.0 OR BSD-1-Clause | https://github.com/mit-plv/fiat-crypto |
-| `field-offset` | 0.3.6 | MIT OR Apache-2.0 | https://github.com/Diggsey/rust-field-offset |
+| `field-offset` | 0.3.8 | MIT OR Apache-2.0 | https://github.com/Diggsey/rust-field-offset |
 | `filetime` | 0.2.29 | MIT/Apache-2.0 | https://github.com/alexcrichton/filetime |
 | `find-msvc-tools` | 0.1.15 | MIT OR Apache-2.0 | https://github.com/rust-lang/cc-rs |
 | `flate2` | 1.1.10 | MIT OR Apache-2.0 | https://github.com/rust-lang/flate2-rs |
@@ -203,7 +210,10 @@ the separate product trademark policy for brand assets.
 | `heck` | 0.5.0 | MIT OR Apache-2.0 | https://github.com/withoutboats/heck |
 | `hermit-abi` | 0.5.3 | MIT OR Apache-2.0 | https://github.com/hermit-os/hermit-rs |
 | `hex` | 0.4.3 | MIT OR Apache-2.0 | https://github.com/KokaKiwi/rust-hex |
+| `hex-conservative` | 0.2.3 | CC0-1.0 | https://github.com/rust-bitcoin/hex-conservative |
+| `hkdf` | 0.12.4 | MIT OR Apache-2.0 | https://github.com/RustCrypto/KDFs/ |
 | `hkdf` | 0.13.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/KDFs/ |
+| `hmac` | 0.12.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/MACs |
 | `hmac` | 0.13.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/MACs |
 | `html5ever` | 0.39.0 | MIT OR Apache-2.0 | https://github.com/servo/html5ever |
 | `http` | 1.5.0 | MIT OR Apache-2.0 | https://github.com/hyperium/http |
@@ -232,6 +242,7 @@ the separate product trademark policy for brand assets.
 | `indexmap` | 1.9.3 | Apache-2.0 OR MIT | https://github.com/bluss/indexmap |
 | `indexmap` | 2.14.2 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/indexmap |
 | `infer` | 0.22.0 | MIT | https://github.com/bojand/infer |
+| `inout` | 0.1.4 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
 | `inout` | 0.2.6 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
 | `interprocess` | 2.4.11 | 0BSD OR Apache-2.0 | https://github.com/kotauskas/interprocess |
 | `ipnet` | 2.12.2 | MIT OR Apache-2.0 | https://github.com/krisprice/ipnet |
@@ -282,8 +293,10 @@ the separate product trademark policy for brand assets.
 | `miniz_oxide` | 0.9.1 | MIT OR Zlib OR Apache-2.0 | https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide |
 | `mio` | 1.2.4 | MIT | https://github.com/tokio-rs/mio |
 | `muda` | 0.20.0 | Apache-2.0 OR MIT | https://github.com/tauri-apps/muda |
-| `nb-capability` | 1.0.0 | Apache-2.0 |  |
-| `nb-protocol` | 1.0.0 | Apache-2.0 |  |
+| `nb-backup` | 1.1.0 | Apache-2.0 |  |
+| `nb-capability` | 1.1.0 | Apache-2.0 |  |
+| `nb-protocol` | 1.1.0 | Apache-2.0 |  |
+| `nb-suite` | 1.1.0 | Apache-2.0 |  |
 | `ndk` | 0.9.0 | MIT OR Apache-2.0 | https://github.com/rust-mobile/ndk |
 | `ndk-context` | 0.1.1 | MIT OR Apache-2.0 | https://github.com/rust-windowing/android-ndk-rs |
 | `ndk-sys` | 0.6.0+11769913 | MIT OR Apache-2.0 | https://github.com/rust-mobile/ndk |
@@ -291,6 +304,7 @@ the separate product trademark policy for brand assets.
 | `nix` | 0.31.3 | MIT | https://github.com/nix-rust/nix |
 | `nom` | 7.1.3 | MIT | https://github.com/Geal/nom |
 | `notify-rust` | 4.19.0 | MIT OR Apache-2.0 | https://github.com/hoodie/notify-rust |
+| `ntapi` | 0.4.3 | Apache-2.0 OR MIT | https://github.com/MSxDOS/ntapi |
 | `nu-ansi-term` | 0.50.3 | MIT | https://github.com/nushell/nu-ansi-term |
 | `num` | 0.4.3 | MIT OR Apache-2.0 | https://github.com/rust-num/num |
 | `num_enum` | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | https://github.com/illicitonion/num_enum |
@@ -314,6 +328,7 @@ the separate product trademark policy for brand assets.
 | `objc2-encode` | 4.1.0 | MIT | https://github.com/madsmtm/objc2 |
 | `objc2-exception-helper` | 0.1.1 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
 | `objc2-foundation` | 0.3.2 | MIT | https://github.com/madsmtm/objc2 |
+| `objc2-io-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
 | `objc2-io-surface` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
 | `objc2-osa-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
 | `objc2-quartz-core` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
@@ -324,6 +339,7 @@ the separate product trademark policy for brand assets.
 | `objc2-web-kit` | 0.3.2 | Zlib OR Apache-2.0 OR MIT | https://github.com/madsmtm/objc2 |
 | `oid-registry` | 0.8.1 | MIT OR Apache-2.0 | https://github.com/rusticata/oid-registry.git |
 | `once_cell` | 1.21.4 | MIT OR Apache-2.0 | https://github.com/matklad/once_cell |
+| `opaque-debug` | 0.3.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils |
 | `openssl-probe` | 0.2.2 | MIT OR Apache-2.0 | https://github.com/rustls/openssl-probe |
 | `option-ext` | 0.2.0 | MPL-2.0 | https://github.com/soc/option-ext.git |
 | `ordered-stream` | 0.2.0 | MIT OR Apache-2.0 | https://github.com/danieldg/ordered-stream |
@@ -351,6 +367,7 @@ the separate product trademark policy for brand assets.
 | `plist` | 1.10.3 | MIT | https://github.com/ebarnard/rust-plist/ |
 | `png` | 0.18.1 | MIT OR Apache-2.0 | https://github.com/image-rs/image-png |
 | `polling` | 3.11.0 | Apache-2.0 OR MIT | https://github.com/smol-rs/polling |
+| `poly1305` | 0.8.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/universal-hashes |
 | `portable-atomic` | 1.15.0 | Apache-2.0 OR MIT | https://github.com/taiki-e/portable-atomic |
 | `portable-atomic-util` | 0.2.8 | Apache-2.0 OR MIT | https://github.com/taiki-e/portable-atomic-util |
 | `potential_utf` | 0.1.6 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
@@ -469,6 +486,7 @@ the separate product trademark policy for brand assets.
 | `sync_wrapper` | 1.0.2 | Apache-2.0 | https://github.com/Actyx/sync_wrapper |
 | `synstructure` | 0.13.2 | MIT | https://github.com/mystor/synstructure |
 | `synstructure` | 0.14.0 | MIT | https://github.com/mystor/synstructure |
+| `sysinfo` | 0.40.5 | MIT | https://github.com/GuillaumeGomez/sysinfo |
 | `system-configuration` | 0.7.0 | MIT OR Apache-2.0 | https://github.com/mullvad/system-configuration-rs |
 | `system-configuration-sys` | 0.6.0 | MIT OR Apache-2.0 | https://github.com/mullvad/system-configuration-rs |
 | `system-deps` | 6.2.2 | MIT OR Apache-2.0 | https://github.com/gdesmott/system-deps |
@@ -539,7 +557,9 @@ the separate product trademark policy for brand assets.
 | `typenum` | 1.20.1 | MIT OR Apache-2.0 | https://github.com/paholg/typenum |
 | `uds_windows` | 1.2.1 | MIT | https://github.com/haraldh/rust_uds_windows |
 | `unicode-ident` | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | https://github.com/dtolnay/unicode-ident |
+| `unicode-normalization` | 0.1.26 | (MIT OR Apache-2.0) AND Unicode-3.0 | https://github.com/unicode-rs/unicode-normalization |
 | `unicode-segmentation` | 1.13.3 | MIT OR Apache-2.0 | https://github.com/unicode-rs/unicode-segmentation |
+| `universal-hash` | 0.5.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
 | `untrusted` | 0.9.0 | ISC | https://github.com/briansmith/untrusted |
 | `ureq` | 3.5.0 | MIT OR Apache-2.0 | https://github.com/algesten/ureq |
 | `ureq-proto` | 0.6.5 | MIT OR Apache-2.0 | https://github.com/algesten/ureq-proto |
@@ -604,6 +624,7 @@ the separate product trademark policy for brand assets.
 | `windows-implement` | 0.60.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-interface` | 0.59.3 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-link` | 0.2.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
+| `windows-link` | 0.101.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-native-keyring-store` | 1.1.0 | MIT OR Apache-2.0 | https://github.com/open-source-cooperative/windows-native-keyring-store.git |
 | `windows-numerics` | 0.3.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-registry` | 0.6.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
@@ -612,6 +633,7 @@ the separate product trademark policy for brand assets.
 | `windows-sys` | 0.45.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-sys` | 0.52.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-sys` | 0.61.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
+| `windows-sys` | 0.101.0 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-targets` | 0.42.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-targets` | 0.52.6 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | `windows-threading` | 0.2.1 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
@@ -630,29 +652,32 @@ the separate product trademark policy for brand assets.
 | `yasna` | 0.6.0 | MIT OR Apache-2.0 | https://github.com/qnighy/yasna.rs |
 | `yoke` | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `yoke-derive` | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
-| `zbus` | 5.19.0 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zbus` | 6.2.0 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zbus_macros` | 5.19.0 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zbus_macros` | 6.2.0 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus` | 5.19.2 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus` | 6.10.0 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus_macros` | 5.19.2 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus_macros` | 6.11.1 | MIT | https://github.com/z-galaxy/zbus/ |
 | `zbus_names` | 4.3.5 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zbus_utils` | 6.1.0 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus_utils` | 6.2.2 | MIT | https://github.com/z-galaxy/zbus/ |
 | `zbus-secret-service-keyring-store` | 1.0.1 | MIT OR Apache-2.0 | https://github.com/open-source-cooperative/zbus-secret-service-keyring-store.git |
-| `zcheapstr` | 1.2.0 | MIT | https://github.com/z-galaxy/zcheapstr/ |
+| `zcheapstr` | 1.4.0 | MIT | https://github.com/z-galaxy/zcheapstr/ |
 | `zerocopy` | 0.8.64 | BSD-2-Clause OR Apache-2.0 OR MIT | https://github.com/google/zerocopy |
 | `zerocopy-derive` | 0.8.64 | BSD-2-Clause OR Apache-2.0 OR MIT | https://github.com/google/zerocopy |
 | `zerofrom` | 0.1.8 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `zerofrom-derive` | 0.1.8 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `zeroize` | 1.9.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/utils |
+| `zeroize_derive` | 1.5.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/utils |
 | `zerotrie` | 0.2.5 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `zerovec` | 0.11.9 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `zerovec-derive` | 0.11.7 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `zip` | 9.1.3 | MIT | https://github.com/zip-rs/zip2 |
 | `zlib-rs` | 0.6.8 | Zlib | https://github.com/trifectatechfoundation/zlib-rs |
 | `zmij` | 1.0.23 | MIT | https://github.com/dtolnay/zmij |
-| `zruntime` | 0.2.1 | MIT | https://github.com/z-galaxy/zruntime |
-| `zvariant` | 5.15.1 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zocket` | 0.2.3 | MIT | https://github.com/z-galaxy/zocket |
+| `zocket` | 0.3.0 | MIT | https://github.com/z-galaxy/zocket |
+| `zruntime` | 0.3.1 | MIT | https://github.com/z-galaxy/zruntime |
+| `zvariant` | 5.15.2 | MIT | https://github.com/z-galaxy/zbus/ |
 | `zvariant_derive` | 5.15.1 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zvariant_utils` | 4.2.0 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zvariant_utils` | 4.2.1 | MIT | https://github.com/z-galaxy/zbus/ |
 
 ## JavaScript components (24)
 
@@ -914,7 +939,7 @@ limitations under the License.
 
 ### License text 3
 
-Packages: adler2@2.0.1, anyhow@1.0.104, async-channel@2.5.0, async-executor@1.14.1, async-io@2.6.0, async-lock@3.4.2, async-process@2.5.0, async-recursion@1.2.0, async-signal@0.2.14, async-task@4.7.1, async-trait@0.1.92, atomic-waker@1.1.2, blocking@1.7.0, camino@1.2.6, cargo-platform@0.1.9, cargo_metadata@0.19.2, concurrent-queue@2.5.0, curve25519-dalek-derive@0.1.1, displaydoc@0.2.7, dtoa@1.0.11, dyn-clone@1.0.20, endi@1.1.1, erased-serde@0.4.11, event-listener-strategy@0.5.4, event-listener@5.4.2, fastrand@2.5.0, flume@0.12.0, futures-lite@2.6.1, hermit-abi@0.5.3, itoa@1.0.18, lazy_static@1.5.1, linux-raw-sys@0.12.1, minimal-lexical@0.2.1, num_enum@0.7.6, num_enum_derive@0.7.6, once_cell@1.21.4, ordered-stream@0.2.0, parking@2.2.1, pin-project-lite@0.2.19, piper@0.2.5, polling@3.11.0, portable-atomic-util@0.2.8, portable-atomic@1.15.0, proc-macro-crate@1.3.1, proc-macro-crate@2.0.2, proc-macro-crate@3.5.0, proc-macro2@1.0.107, quote@1.0.47, ref-cast-impl@1.0.27, ref-cast@1.0.27, rustc-hash@2.1.3, rustix@1.1.6, rustversion@1.0.23, semver@1.0.28, serde-untagged@0.1.9, serde@1.0.230, serde_core@1.0.230, serde_derive@1.0.230, serde_derive_internals@0.29.1, serde_json@1.0.157, serde_path_to_error@0.1.20, serde_repr@0.1.21, servo_arc@0.4.3, simd_cesu8@1.2.0, syn@1.0.109, syn@2.0.119, syn@3.0.9, system-deps@6.2.2, thiserror-impl@1.0.69, thiserror-impl@2.0.21, thiserror@1.0.69, thiserror@2.0.21, typed-path@0.13.0, typeid@1.0.3, unicode-ident@1.0.27, utf8-zero@0.8.1, wasi@0.11.1+wasi-snapshot-preview1, wasip2@1.0.4+wasi-0.2.12, wasm-streams@0.5.0, wit-bindgen@0.57.1, x11-dl@2.21.0, x11@2.21.0, zmij@1.0.23, zvariant_utils@4.2.0
+Packages: adler2@2.0.1, anyhow@1.0.104, async-channel@2.5.0, async-executor@1.14.1, async-io@2.6.0, async-lock@3.4.2, async-process@2.5.0, async-recursion@1.2.0, async-signal@0.2.14, async-task@4.7.1, async-trait@0.1.92, atomic-waker@1.1.2, blocking@1.7.0, camino@1.2.6, cargo-platform@0.1.9, cargo_metadata@0.19.2, concurrent-queue@2.5.0, curve25519-dalek-derive@0.1.1, displaydoc@0.2.7, dtoa@1.0.11, dyn-clone@1.0.20, endi@1.1.1, erased-serde@0.4.11, event-listener-strategy@0.5.4, event-listener@5.4.2, fastrand@2.5.0, flume@0.12.0, futures-lite@2.6.1, hermit-abi@0.5.3, itoa@1.0.18, lazy_static@1.5.1, linux-raw-sys@0.12.1, minimal-lexical@0.2.1, num_enum@0.7.6, num_enum_derive@0.7.6, once_cell@1.21.4, ordered-stream@0.2.0, parking@2.2.1, pin-project-lite@0.2.19, piper@0.2.5, polling@3.11.0, portable-atomic-util@0.2.8, portable-atomic@1.15.0, proc-macro-crate@1.3.1, proc-macro-crate@2.0.2, proc-macro-crate@3.5.0, proc-macro2@1.0.107, quote@1.0.47, ref-cast-impl@1.0.27, ref-cast@1.0.27, rustc-hash@2.1.3, rustix@1.1.6, rustversion@1.0.23, semver@1.0.28, serde-untagged@0.1.9, serde@1.0.230, serde_core@1.0.230, serde_derive@1.0.230, serde_derive_internals@0.29.1, serde_json@1.0.157, serde_path_to_error@0.1.20, serde_repr@0.1.21, servo_arc@0.4.3, simd_cesu8@1.2.0, syn@1.0.109, syn@2.0.119, syn@3.0.9, system-deps@6.2.2, thiserror-impl@1.0.69, thiserror-impl@2.0.21, thiserror@1.0.69, thiserror@2.0.21, typed-path@0.13.0, typeid@1.0.3, unicode-ident@1.0.27, utf8-zero@0.8.1, wasi@0.11.1+wasi-snapshot-preview1, wasip2@1.0.4+wasi-0.2.12, wasm-streams@0.5.0, wit-bindgen@0.57.1, x11-dl@2.21.0, x11@2.21.0, zmij@1.0.23, zvariant_utils@4.2.1
 
 ```text
 Permission is hereby granted, free of charge, to any
@@ -944,7 +969,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### License text 4
 
-Packages: aes@0.9.4, base64ct@1.8.3, block-buffer@0.10.4, block-buffer@0.12.1, block-padding@0.4.2, cbc@0.2.1, chacha20@0.10.2, cipher@0.5.2, const-oid@0.10.3, const-oid@0.9.6, cpubits@0.1.1, cpufeatures@0.2.17, cpufeatures@0.3.1, crypto-common@0.1.7, crypto-common@0.2.2, der@0.7.10, digest@0.10.7, digest@0.11.3, hkdf@0.13.0, hmac@0.13.0, hybrid-array@0.4.15, inout@0.2.6, pkcs8@0.10.2, sha1@0.10.7, sha2@0.10.9, sha2@0.11.1, signature@2.2.0, spki@0.7.3
+Packages: aead@0.5.2, aes@0.9.4, base64ct@1.8.3, block-buffer@0.10.4, block-buffer@0.12.1, block-padding@0.4.2, cbc@0.2.1, chacha20@0.10.2, chacha20@0.9.1, chacha20poly1305@0.10.1, cipher@0.4.4, cipher@0.5.2, const-oid@0.10.3, const-oid@0.9.6, cpubits@0.1.1, cpufeatures@0.2.17, cpufeatures@0.3.1, crypto-common@0.1.7, crypto-common@0.2.2, der@0.7.10, digest@0.10.7, digest@0.11.3, hkdf@0.12.4, hkdf@0.13.0, hmac@0.12.1, hmac@0.13.0, hybrid-array@0.4.15, inout@0.1.4, inout@0.2.6, opaque-debug@0.3.1, pkcs8@0.10.2, poly1305@0.8.0, sha1@0.10.7, sha2@0.10.9, sha2@0.11.1, signature@2.2.0, spki@0.7.3, universal-hash@0.5.1
 
 ```text
 Apache License
@@ -1152,6 +1177,39 @@ limitations under the License.
 
 ### License text 5
 
+Packages: aead@0.5.2
+
+```text
+Copyright (c) 2019 The RustCrypto Project Developers
+Copyright (c) 2019 MobileCoin, LLC
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 6
+
 Packages: aes@0.9.4
 
 ```text
@@ -1183,7 +1241,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 6
+### License text 7
 
 Packages: aho-corasick@1.1.5, byteorder@1.5.0, jiff-core@0.1.1, jiff-static@0.2.38, jiff-tzdb-platform@0.1.3, jiff-tzdb@0.1.9, jiff@0.2.38, memchr@2.8.3, same-file@1.0.6, termcolor@1.4.1, walkdir@2.5.0, winapi-util@0.1.11
 
@@ -1193,7 +1251,7 @@ This project is dual-licensed under the Unlicense and MIT licenses.
 You may use this code under the terms of either license.
 ```
 
-### License text 7
+### License text 8
 
 Packages: aho-corasick@1.1.5, byteorder@1.5.0, jiff-core@0.1.1, jiff-static@0.2.38, jiff-tzdb-platform@0.1.3, jiff-tzdb@0.1.9, jiff@0.2.38, memchr@2.8.3, termcolor@1.4.1, walkdir@2.5.0
 
@@ -1221,7 +1279,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 8
+### License text 9
 
 Packages: aho-corasick@1.1.5, byteorder@1.5.0, jiff-core@0.1.1, jiff-static@0.2.38, jiff-tzdb-platform@0.1.3, jiff-tzdb@0.1.9, jiff@0.2.38, memchr@2.8.3, same-file@1.0.6, termcolor@1.4.1, walkdir@2.5.0, winapi-util@0.1.11
 
@@ -1252,7 +1310,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 ```
 
-### License text 9
+### License text 10
 
 Packages: alloc-no-stdlib@3.0.0, brotli-decompressor@6.2.0, brotli@9.1.1
 
@@ -1271,7 +1329,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 10
+### License text 11
 
 Packages: alloc-stdlib@0.3.0
 
@@ -1499,7 +1557,7 @@ the default build is compiler-certified unsafe-free.
 - Daniel Reiter Horn
 ````
 
-### License text 11
+### License text 12
 
 Packages: android_system_properties@0.1.6
 
@@ -1519,7 +1577,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 12
+### License text 13
 
 Packages: android_system_properties@0.1.6
 
@@ -1546,7 +1604,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 13
+### License text 14
 
 Packages: anyhow@1.0.104, async-trait@0.1.92, dtoa@1.0.11, dyn-clone@1.0.20, erased-serde@0.4.11, itoa@1.0.18, libc@0.2.191, num_enum@0.7.6, num_enum_derive@0.7.6, osakit@0.3.1, pdf-writer@0.15.0, proc-macro2@1.0.107, quote@1.0.47, ref-cast-impl@1.0.27, ref-cast@1.0.27, rustc-hash@2.1.3, rustversion@1.0.23, ryu@1.0.23, semver@1.0.28, serde-untagged@0.1.9, serde@1.0.230, serde_core@1.0.230, serde_derive@1.0.230, serde_derive_internals@0.29.1, serde_json@1.0.157, serde_path_to_error@0.1.20, serde_repr@0.1.21, serde_urlencoded@0.7.1, syn@2.0.119, syn@3.0.9, thiserror-impl@1.0.69, thiserror-impl@2.0.21, thiserror@1.0.69, thiserror@2.0.21, typed-path@0.13.0, typeid@1.0.3, unicode-ident@1.0.27, utf8-zero@0.8.1, wasm-streams@0.5.0
 
@@ -1729,7 +1787,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### License text 14
+### License text 15
 
 Packages: apple-native-keyring-store@1.0.2, keyring-core@1.1.0, keyring@4.2.0, windows-native-keyring-store@1.1.0, zbus-secret-service-keyring-store@1.0.1
 
@@ -1937,7 +1995,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 15
+### License text 16
 
 Packages: apple-native-keyring-store@1.0.2, keyring-core@1.1.0, keyring@4.2.0, windows-native-keyring-store@1.1.0, zbus-secret-service-keyring-store@1.0.1
 
@@ -1969,9 +2027,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 16
+### License text 17
 
-Packages: asn1-rs-derive@0.6.0, asn1-rs@0.7.2, async-channel@2.5.0, async-executor@1.14.1, async-io@2.6.0, async-lock@3.4.2, async-process@2.5.0, async-recursion@1.2.0, async-signal@0.2.14, async-task@4.7.1, atomic-waker@1.1.2, autocfg@1.5.1, base64@0.21.7, base64@0.22.1, base64@0.23.1, bitflags@1.3.2, bitflags@2.13.2, blocking@1.7.0, bs58@0.5.1, bumpalo@3.20.3, camino@1.2.6, cc@1.10.0, cfg-if@1.0.5, concurrent-queue@2.5.0, core-foundation-sys@0.8.7, core-foundation@0.10.1, core-foundation@0.9.4, core-graphics-types@0.2.0, core-graphics@0.25.0, crossbeam-channel@0.5.17, crossbeam-utils@0.8.23, curve25519-dalek-derive@0.1.1, der-parser@10.0.0, displaydoc@0.2.7, equivalent@1.0.3, errno@0.3.14, event-listener-strategy@0.5.4, event-listener@5.4.2, fastrand@2.5.0, filetime@0.2.29, find-msvc-tools@0.1.15, flate2@1.1.10, fnv@1.0.7, form_urlencoded@1.2.3, futures-lite@2.6.1, glob@0.3.4, hashbrown@0.12.3, hashbrown@0.17.1, heck@0.4.1, heck@0.5.0, hermit-abi@0.5.3, html5ever@0.39.0, httparse@1.10.1, hyper-rustls@0.27.10, idna@1.1.0, idna_adapter@1.2.2, indexmap@1.9.3, indexmap@2.14.2, jni@0.21.1, js-sys@0.3.106, keyboard-types@0.8.3, lazy_static@1.5.1, libappindicator@0.9.0, linux-raw-sys@0.12.1, lock_api@0.4.14, lock_api@0.5.0, log@0.4.34, markup5ever@0.39.0, mime@0.3.17, muda@0.20.0, num-bigint@0.4.8, num-complex@0.4.6, num-integer@0.1.47, num-iter@0.1.46, num-rational@0.4.2, num-traits@0.2.19, num@0.4.3, oid-registry@0.8.1, once_cell@1.21.4, openssl-probe@0.2.2, ordered-stream@0.2.0, parking@2.2.1, parking_lot@0.12.5, parking_lot@0.13.0, parking_lot_core@0.10.0, parking_lot_core@0.9.12, percent-encoding@2.3.2, piper@0.2.5, pkg-config@0.3.34, png@0.18.1, polling@3.11.0, regex-automata@0.4.18, regex-syntax@0.8.11, regex@1.13.1, rustc_version@0.4.1, rusticata-macros@4.1.0, rustix@1.1.6, rustls-native-certs@0.8.5, rustls@0.23.46, scopeguard@1.2.0, secret-service@5.2.0, security-framework-sys@2.17.0, security-framework@3.7.0, serde_with@3.24.0, serde_with_macros@3.24.0, servo_arc@0.4.3, signal-hook-registry@1.4.8, simd_cesu8@1.2.0, smallvec@1.16.4, socket2@0.6.5, stable_deref_trait@1.2.1, string_cache@0.9.0, string_cache_codegen@0.6.1, symlink@0.1.0, syn@1.0.109, system-configuration-sys@0.6.0, system-configuration@0.7.0, system-deps@6.2.2, tao-macros@0.1.4, tar@0.4.46, tempfile@3.27.0, tendril@0.5.1, thread_local@1.1.10, toml_datetime@0.6.3, tray-icon@0.25.1, tungstenite@0.29.0, unicode-segmentation@1.13.3, url@2.5.9, uuid@1.29.0, vcpkg@0.2.15, version_check@0.9.5, wasi@0.11.1+wasi-snapshot-preview1, wasip2@1.0.4+wasi-0.2.12, wasm-bindgen-futures@0.4.79, wasm-bindgen-macro-support@0.2.129, wasm-bindgen-macro@0.2.129, wasm-bindgen-shared@0.2.129, wasm-bindgen@0.2.129, web-sys@0.3.106, web_atoms@0.2.6, window-vibrancy@0.8.1, wit-bindgen@0.57.1, wry@0.57.1, x509-parser@0.18.1, xattr@1.7.0, yasna@0.6.0
+Packages: arrayvec@0.7.9, asn1-rs-derive@0.6.0, asn1-rs@0.7.2, async-channel@2.5.0, async-executor@1.14.1, async-io@2.6.0, async-lock@3.4.2, async-process@2.5.0, async-recursion@1.2.0, async-signal@0.2.14, async-task@4.7.1, atomic-waker@1.1.2, autocfg@1.5.1, base64@0.21.7, base64@0.22.1, base64@0.23.1, bitflags@1.3.2, bitflags@2.13.2, blocking@1.7.0, bs58@0.5.1, bumpalo@3.20.3, camino@1.2.6, cc@1.10.0, cfg-if@1.0.5, concurrent-queue@2.5.0, core-foundation-sys@0.8.7, core-foundation@0.10.1, core-foundation@0.9.4, core-graphics-types@0.2.0, core-graphics@0.25.0, crossbeam-channel@0.5.17, crossbeam-utils@0.8.23, curve25519-dalek-derive@0.1.1, der-parser@10.0.0, displaydoc@0.2.7, equivalent@1.0.3, errno@0.3.14, event-listener-strategy@0.5.4, event-listener@5.4.2, fastrand@2.5.0, filetime@0.2.29, find-msvc-tools@0.1.15, flate2@1.1.10, fnv@1.0.7, form_urlencoded@1.2.3, futures-lite@2.6.1, glob@0.3.4, hashbrown@0.12.3, hashbrown@0.17.1, heck@0.4.1, heck@0.5.0, hermit-abi@0.5.3, html5ever@0.39.0, httparse@1.10.1, hyper-rustls@0.27.10, idna@1.1.0, idna_adapter@1.2.2, indexmap@1.9.3, indexmap@2.14.2, jni@0.21.1, js-sys@0.3.106, keyboard-types@0.8.3, lazy_static@1.5.1, libappindicator@0.9.0, linux-raw-sys@0.12.1, lock_api@0.4.14, lock_api@0.5.0, log@0.4.34, markup5ever@0.39.0, mime@0.3.17, muda@0.20.0, num-bigint@0.4.8, num-complex@0.4.6, num-integer@0.1.47, num-iter@0.1.46, num-rational@0.4.2, num-traits@0.2.19, num@0.4.3, oid-registry@0.8.1, once_cell@1.21.4, openssl-probe@0.2.2, ordered-stream@0.2.0, parking@2.2.1, parking_lot@0.12.5, parking_lot@0.13.0, parking_lot_core@0.10.0, parking_lot_core@0.9.12, percent-encoding@2.3.2, piper@0.2.5, pkg-config@0.3.34, png@0.18.1, polling@3.11.0, regex-automata@0.4.18, regex-syntax@0.8.11, regex@1.13.1, rustc_version@0.4.1, rusticata-macros@4.1.0, rustix@1.1.6, rustls-native-certs@0.8.5, rustls@0.23.46, scopeguard@1.2.0, secret-service@5.2.0, security-framework-sys@2.17.0, security-framework@3.7.0, serde_with@3.24.0, serde_with_macros@3.24.0, servo_arc@0.4.3, signal-hook-registry@1.4.8, simd_cesu8@1.2.0, smallvec@1.16.4, socket2@0.6.5, stable_deref_trait@1.2.1, string_cache@0.9.0, string_cache_codegen@0.6.1, symlink@0.1.0, syn@1.0.109, system-configuration-sys@0.6.0, system-configuration@0.7.0, system-deps@6.2.2, tao-macros@0.1.4, tar@0.4.46, tempfile@3.27.0, tendril@0.5.1, thread_local@1.1.10, toml_datetime@0.6.3, tray-icon@0.25.1, tungstenite@0.29.0, unicode-normalization@0.1.26, unicode-segmentation@1.13.3, url@2.5.9, uuid@1.29.0, vcpkg@0.2.15, version_check@0.9.5, wasi@0.11.1+wasi-snapshot-preview1, wasip2@1.0.4+wasi-0.2.12, wasm-bindgen-futures@0.4.79, wasm-bindgen-macro-support@0.2.129, wasm-bindgen-macro@0.2.129, wasm-bindgen-shared@0.2.129, wasm-bindgen@0.2.129, web-sys@0.3.106, web_atoms@0.2.6, window-vibrancy@0.8.1, wit-bindgen@0.57.1, wry@0.57.1, x509-parser@0.18.1, xattr@1.7.0, yasna@0.6.0
 
 ```text
 Apache License
@@ -2177,7 +2235,39 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 17
+### License text 18
+
+Packages: arrayvec@0.7.9
+
+```text
+Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 19
 
 Packages: asn1-rs-derive@0.6.0, asn1-rs@0.7.2, der-parser@10.0.0, oid-registry@0.8.1, rusticata-macros@4.1.0, x509-parser@0.18.1
 
@@ -2209,7 +2299,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 18
+### License text 20
 
 Packages: asn1-rs-impl@0.2.0
 
@@ -2220,7 +2310,7 @@ Source: https://github.com/rusticata/asn1-rs.git
 No standalone licence file was supplied by this package.
 ```
 
-### License text 19
+### License text 21
 
 Packages: async-broadcast@0.7.2
 
@@ -2417,7 +2507,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 20
+### License text 22
 
 Packages: async-broadcast@0.7.2
 
@@ -2445,7 +2535,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 21
+### License text 23
 
 Packages: atk@0.18.2, cairo-rs@0.18.5, gdk-pixbuf@0.18.5, gdk@0.18.2, gdkx11@0.18.2, gio@0.18.4, glib-macros@0.18.5, glib@0.18.5, gtk3-macros@0.18.2, gtk@0.18.2, pango@0.18.3
 
@@ -2466,7 +2556,7 @@ LGPL or other licenses. For more information check the license of each GNOME
 library.
 ```
 
-### License text 22
+### License text 24
 
 Packages: atk-sys@0.18.2, atk@0.18.2, cairo-rs@0.18.5, cairo-sys-rs@0.18.2, gdk-pixbuf-sys@0.18.0, gdk-pixbuf@0.18.5, gdk-sys@0.18.2, gdk@0.18.2, gdkwayland-sys@0.18.2, gdkx11-sys@0.18.2, gdkx11@0.18.2, gio-sys@0.18.1, gio@0.18.4, glib-macros@0.18.5, glib-sys@0.18.1, glib@0.18.5, gobject-sys@0.18.0, gtk-sys@0.18.2, gtk3-macros@0.18.2, gtk@0.18.2, pango-sys@0.18.0, pango@0.18.3, siphasher@1.0.4
 
@@ -2490,7 +2580,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 23
+### License text 25
 
 Packages: atomic-waker@1.1.2, futures-lite@2.6.1
 
@@ -2542,7 +2632,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 24
+### License text 26
 
 Packages: auto-launch@0.6.0
 
@@ -2570,7 +2660,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 25
+### License text 27
 
 Packages: autocfg@1.5.1
 
@@ -2602,7 +2692,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 26
+### License text 28
 
 Packages: axum@0.8.9
 
@@ -2634,7 +2724,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 27
+### License text 29
 
 Packages: axum-core@0.5.6
 
@@ -2668,7 +2758,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 28
+### License text 30
 
 Packages: base64@0.21.7, base64@0.22.1
 
@@ -2696,7 +2786,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 29
+### License text 31
 
 Packages: base64@0.23.1
 
@@ -2724,7 +2814,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 30
+### License text 32
 
 Packages: base64ct@1.8.3
 
@@ -2757,7 +2847,135 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 31
+### License text 33
+
+Packages: bip39@2.2.2, dunce@1.0.5, hex-conservative@0.2.3
+
+```text
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
+    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
+    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
+    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
+    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
+    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
+    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
+    HEREUNDER.
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator
+and subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for
+the purpose of contributing to a commons of creative, cultural and
+scientific works ("Commons") that the public can reliably and without fear
+of later claims of infringement build upon, modify, incorporate in other
+works, reuse and redistribute as freely as possible in any form whatsoever
+and for any purposes, including without limitation commercial purposes.
+These owners may contribute to the Commons to promote the ideal of a free
+culture and the further production of creative, cultural and scientific
+works, or to gain reputation or greater distribution for their Work in
+part through the use and efforts of others.
+
+For these and/or other purposes and motivations, and without any
+expectation of additional consideration or compensation, the person
+associating CC0 with a Work (the "Affirmer"), to the extent that he or she
+is an owner of Copyright and Related Rights in the Work, voluntarily
+elects to apply CC0 to the Work and publicly distribute the Work under its
+terms, with knowledge of his or her Copyright and Related Rights in the
+Work and the meaning and intended legal effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not
+limited to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display,
+     communicate, and translate a Work;
+ ii. moral rights retained by the original author(s) and/or performer(s);
+iii. publicity and privacy rights pertaining to a person's image or
+     likeness depicted in a Work;
+ iv. rights protecting against unfair competition in regards to a Work,
+     subject to the limitations in paragraph 4(a), below;
+  v. rights protecting the extraction, dissemination, use and reuse of data
+     in a Work;
+ vi. database rights (such as those arising under Directive 96/9/EC of the
+     European Parliament and of the Council of 11 March 1996 on the legal
+     protection of databases, and under any national implementation
+     thereof, including any amended or successor version of such
+     directive); and
+vii. other similar, equivalent or corresponding rights throughout the
+     world based on applicable law or treaty, and any national
+     implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention
+of, applicable law, Affirmer hereby overtly, fully, permanently,
+irrevocably and unconditionally waives, abandons, and surrenders all of
+Affirmer's Copyright and Related Rights and associated claims and causes
+of action, whether now known or unknown (including existing as well as
+future claims and causes of action), in the Work (i) in all territories
+worldwide, (ii) for the maximum duration provided by applicable law or
+treaty (including future time extensions), (iii) in any current or future
+medium and for any number of copies, and (iv) for any purpose whatsoever,
+including without limitation commercial, advertising or promotional
+purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
+member of the public at large and to the detriment of Affirmer's heirs and
+successors, fully intending that such Waiver shall not be subject to
+revocation, rescission, cancellation, termination, or any other legal or
+equitable action to disrupt the quiet enjoyment of the Work by the public
+as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason
+be judged legally invalid or ineffective under applicable law, then the
+Waiver shall be preserved to the maximum extent permitted taking into
+account Affirmer's express Statement of Purpose. In addition, to the
+extent the Waiver is so judged Affirmer hereby grants to each affected
+person a royalty-free, non transferable, non sublicensable, non exclusive,
+irrevocable and unconditional license to exercise Affirmer's Copyright and
+Related Rights in the Work (i) in all territories worldwide, (ii) for the
+maximum duration provided by applicable law or treaty (including future
+time extensions), (iii) in any current or future medium and for any number
+of copies, and (iv) for any purpose whatsoever, including without
+limitation commercial, advertising or promotional purposes (the
+"License"). The License shall be deemed effective as of the date CC0 was
+applied by Affirmer to the Work. Should any part of the License for any
+reason be judged legally invalid or ineffective under applicable law, such
+partial invalidity or ineffectiveness shall not invalidate the remainder
+of the License, and in such case Affirmer hereby affirms that he or she
+will not (i) exercise any of his or her remaining Copyright and Related
+Rights in the Work or (ii) assert any associated claims and causes of
+action with respect to the Work, in either case contrary to Affirmer's
+express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+ a. No trademark or patent rights held by Affirmer are waived, abandoned,
+    surrendered, licensed or otherwise affected by this document.
+ b. Affirmer offers the Work as-is and makes no representations or
+    warranties of any kind concerning the Work, express, implied,
+    statutory or otherwise, including without limitation warranties of
+    title, merchantability, fitness for a particular purpose, non
+    infringement, or the absence of latent or other defects, accuracy, or
+    the present or absence of errors, whether or not discoverable, all to
+    the greatest extent permissible under applicable law.
+ c. Affirmer disclaims responsibility for clearing rights of other persons
+    that may apply to the Work or any use thereof, including without
+    limitation any person's Copyright and Related Rights in the Work.
+    Further, Affirmer disclaims responsibility for obtaining any necessary
+    consents, permissions or other rights required for any use of the
+    Work.
+ d. Affirmer understands and acknowledges that Creative Commons is not a
+    party to this document and has no duty or obligation with respect to
+    this CC0 or use of the Work.
+```
+
+### License text 34
 
 Packages: bit-set@0.8.0, bit-vec@0.8.0, bit-vec@0.9.1, cfg-expr@0.15.8, defmt-macros@1.2.0, defmt-parser@1.1.0, defmt@1.2.0, hashlink@0.12.2, minimal-lexical@0.2.1
 
@@ -2965,7 +3183,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 32
+### License text 35
 
 Packages: bit-set@0.8.0, bit-vec@0.8.0, bit-vec@0.9.1
 
@@ -2997,7 +3215,51 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 33
+### License text 36
+
+Packages: bitcoin_hashes@0.14.101
+
+````text
+Package: bitcoin_hashes@0.14.101
+Declared licence: CC0-1.0
+Source: https://github.com/rust-bitcoin/rust-bitcoin
+No standalone licence file was supplied by this package.
+
+# Bitcoin Hashes Library
+
+This is a simple, no-dependency library which implements the hash functions
+needed by Bitcoin. These are SHA1, SHA256, SHA256d, SHA512, and RIPEMD160. As an
+ancillary thing, it exposes hexadecimal serialization and deserialization,
+since these are needed to display hashes anway.
+
+[Documentation](https://docs.rs/bitcoin_hashes/)
+
+## Minimum Supported Rust Version (MSRV)
+
+This library should always compile with any combination of features on **Rust 1.56.1**.
+
+## Contributions
+
+Contributions are welcome, including additional hash function implementations.
+
+### Githooks
+
+To assist devs in catching errors _before_ running CI we provide some githooks. If you do not
+already have locally configured githooks you can use the ones in this repository by running, in the
+root directory of the repository:
+```
+git config --local core.hooksPath githooks/
+```
+
+Alternatively add symlinks in your `.git/hooks` directory to any of the githooks we provide.
+
+### Running Benchmarks
+
+We use a custom Rust compiler configuration conditional to guard the bench mark code. To run the
+bench marks use: `RUSTFLAGS='--cfg=bench' cargo +nightly bench`.
+````
+
+### License text 37
 
 Packages: bitflags@1.3.2, bitflags@2.13.2, glob@0.3.4, log@0.4.34, num-bigint@0.4.8, num-complex@0.4.6, num-integer@0.1.47, num-iter@0.1.46, num-rational@0.4.2, num-traits@0.2.19, num@0.4.3, regex-automata@0.4.18, regex-syntax@0.8.11, regex@1.13.1
 
@@ -3029,7 +3291,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 34
+### License text 38
 
 Packages: block-buffer@0.10.4
 
@@ -3061,7 +3323,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 35
+### License text 39
 
 Packages: block-buffer@0.12.1, block-padding@0.4.2
 
@@ -3093,7 +3355,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 36
+### License text 40
 
 Packages: block2@0.6.2
 
@@ -3124,7 +3386,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 37
+### License text 41
 
 Packages: brotli@9.1.1
 
@@ -3150,7 +3412,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 38
+### License text 42
 
 Packages: bs58@0.5.1
 
@@ -3177,7 +3439,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 39
+### License text 43
 
 Packages: bumpalo@3.20.3
 
@@ -3209,7 +3471,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 40
+### License text 44
 
 Packages: bytemuck@1.25.2, static_vcruntime@3.0.0
 
@@ -3277,7 +3539,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 41
+### License text 45
 
 Packages: bytemuck@1.25.2
 
@@ -3293,7 +3555,7 @@ The above copyright notice and this permission notice (including the next paragr
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 42
+### License text 46
 
 Packages: bytemuck@1.25.2, tinyvec@1.13.3
 
@@ -3311,7 +3573,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### License text 43
+### License text 47
 
 Packages: bytes@1.12.1
 
@@ -3343,7 +3605,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 44
+### License text 48
 
 Packages: cargo_toml@1.0.1
 
@@ -3552,7 +3814,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 45
+### License text 49
 
 Packages: cbc@0.2.1
 
@@ -3585,7 +3847,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 46
+### License text 50
 
 Packages: cc@1.10.0, cfg-if@1.0.5, filetime@0.2.29, find-msvc-tools@0.1.15, js-sys@0.3.106, openssl-probe@0.2.2, pkg-config@0.3.34, socket2@0.6.5, toml_datetime@0.6.3, wasm-bindgen-futures@0.4.79, wasm-bindgen-macro-support@0.2.129, wasm-bindgen-macro@0.2.129, wasm-bindgen-shared@0.2.129, wasm-bindgen@0.2.129, web-sys@0.3.106
 
@@ -3617,7 +3879,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 47
+### License text 51
 
 Packages: cesu8@1.1.0
 
@@ -4046,7 +4308,7 @@ their own copyright notices and license terms:
   copyright itself, held by the contributor.
 ```
 
-### License text 48
+### License text 52
 
 Packages: cfb@0.14.0
 
@@ -4074,7 +4336,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 49
+### License text 53
 
 Packages: cfg_aliases@0.2.2
 
@@ -4090,7 +4352,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 50
+### License text 54
 
 Packages: cfg-expr@0.15.8
 
@@ -4122,9 +4384,41 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 51
+### License text 55
 
-Packages: chacha20@0.10.2
+Packages: chacha20@0.9.1
+
+```text
+Copyright (c) 2019-2023 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 56
+
+Packages: chacha20@0.10.2, zeroize_derive@1.5.0
 
 ```text
 Copyright (c) 2019-2026 The RustCrypto Project Developers
@@ -4154,7 +4448,39 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 52
+### License text 57
+
+Packages: chacha20poly1305@0.10.1
+
+```text
+Copyright (c) 2019 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 58
 
 Packages: chrono@0.4.45
 
@@ -4400,7 +4726,39 @@ limitations under the License.
 ~~~~
 ```
 
-### License text 53
+### License text 59
+
+Packages: cipher@0.4.4
+
+```text
+Copyright (c) 2016-2020 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 60
 
 Packages: cipher@0.5.2
 
@@ -4432,9 +4790,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 54
+### License text 61
 
-Packages: cmov@0.5.4, ctutils@0.4.8, embed_plist@1.2.2, flume@0.12.0, qrcode@0.14.1, rustls-platform-verifier@0.7.1, serialize-to-javascript-impl@0.1.2, serialize-to-javascript@0.1.2, siphasher@1.0.4, tinyvec@1.13.3, ureq-proto@0.6.5, ureq@3.5.0, utf8_iter@1.1.0, utf_types@1.0.0, zeroize@1.9.1
+Packages: cmov@0.5.4, ctutils@0.4.8, embed_plist@1.2.2, flume@0.12.0, ntapi@0.4.3, qrcode@0.14.1, rustls-platform-verifier@0.7.1, serialize-to-javascript-impl@0.1.2, serialize-to-javascript@0.1.2, siphasher@1.0.4, tinyvec@1.13.3, ureq-proto@0.6.5, ureq@3.5.0, utf8_iter@1.1.0, utf_types@1.0.0, zeroize@1.9.1, zeroize_derive@1.5.0
 
 ```text
 Apache License
@@ -4640,7 +4998,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 55
+### License text 62
 
 Packages: cmov@0.5.4, hybrid-array@0.4.15
 
@@ -4672,7 +5030,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 56
+### License text 63
 
 Packages: combine@4.6.9
 
@@ -4700,7 +5058,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 57
+### License text 64
 
 Packages: const-oid@0.9.6
 
@@ -4732,7 +5090,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 58
+### License text 65
 
 Packages: const-oid@0.10.3, cpufeatures@0.3.1
 
@@ -4764,7 +5122,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 59
+### License text 66
 
 Packages: cookie@0.18.3
 
@@ -4973,7 +5331,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 60
+### License text 67
 
 Packages: cookie@0.18.3
 
@@ -5006,7 +5364,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 61
+### License text 68
 
 Packages: core-foundation-sys@0.8.7, core-foundation@0.10.1, core-foundation@0.9.4, core-graphics-types@0.2.0, core-graphics@0.25.0, string_cache@0.9.0, string_cache_codegen@0.6.1
 
@@ -5038,7 +5396,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 62
+### License text 69
 
 Packages: core-graphics@0.25.0
 
@@ -5050,7 +5408,7 @@ option. All files in the project carrying such notice may not be
 copied, modified, or distributed except according to those terms.
 ```
 
-### License text 63
+### License text 70
 
 Packages: cpubits@0.1.1
 
@@ -5082,7 +5440,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 64
+### License text 71
 
 Packages: cpufeatures@0.2.17
 
@@ -5114,7 +5472,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 65
+### License text 72
 
 Packages: crc32fast@1.5.3, ctor@1.0.13, dpi@0.1.2, fallible-iterator@0.3.0, fallible-streaming-iterator@0.1.9, foreign-types-macros@0.2.4, foreign-types-shared@0.3.1, foreign-types@0.5.0, hex@0.4.3, jni-sys@0.3.1, jni-sys@0.4.1, json-patch@4.2.0, notify-rust@4.19.0, r2d2@0.8.10, scheduled-thread-pool@0.2.8, serde_spanned@0.6.9, tao@0.37.2, toml@0.8.2, toml_edit@0.19.15, toml_edit@0.20.2, winapi@0.3.9
 
@@ -5322,7 +5680,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 66
+### License text 73
 
 Packages: crc32fast@1.5.3
 
@@ -5350,7 +5708,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 67
+### License text 74
 
 Packages: crossbeam-channel@0.5.17, crossbeam-utils@0.8.23
 
@@ -5384,7 +5742,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 68
+### License text 75
 
 Packages: crossbeam-channel@0.5.17
 
@@ -5984,7 +6342,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 69
+### License text 76
 
 Packages: crypto-common@0.1.7
 
@@ -6016,7 +6374,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 70
+### License text 77
 
 Packages: crypto-common@0.2.2
 
@@ -6048,7 +6406,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 71
+### License text 78
 
 Packages: cssparser-macros@0.7.1, cssparser@0.37.0
 
@@ -6428,7 +6786,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ```
 
-### License text 72
+### License text 79
 
 Packages: ctor@1.0.13, tinyvec@1.13.3
 
@@ -6440,7 +6798,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 73
+### License text 80
 
 Packages: ctutils@0.4.8
 
@@ -6472,9 +6830,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 74
+### License text 81
 
-Packages: curve25519-dalek@4.1.3
+Packages: curve25519-dalek@4.1.4
 
 ```text
 Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
@@ -6544,7 +6902,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 75
+### License text 82
 
 Packages: darling@0.24.1, darling_core@0.24.1, darling_macro@0.24.1
 
@@ -6572,7 +6930,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 76
+### License text 83
 
 Packages: data-encoding@2.11.1
 
@@ -6601,7 +6959,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 77
+### License text 84
 
 Packages: dbus@0.9.12, libdbus-sys@0.2.7
 
@@ -6809,7 +7167,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 78
+### License text 85
 
 Packages: dbus@0.9.12, libdbus-sys@0.2.7
 
@@ -6835,7 +7193,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 79
+### License text 86
 
 Packages: defmt-macros@1.2.0, defmt-parser@1.1.0, defmt@1.2.0
 
@@ -6867,7 +7225,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 80
+### License text 87
 
 Packages: der@0.7.10, pkcs8@0.10.2
 
@@ -6899,7 +7257,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 81
+### License text 88
 
 Packages: deranged@0.5.9
 
@@ -7107,7 +7465,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 82
+### License text 89
 
 Packages: deranged@0.5.9
 
@@ -7133,7 +7491,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 83
+### License text 90
 
 Packages: derive_more-impl@2.1.1, derive_more@2.1.1
 
@@ -7161,9 +7519,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 84
+### License text 91
 
-Packages: digest@0.10.7, hmac@0.13.0
+Packages: digest@0.10.7, hmac@0.12.1, hmac@0.13.0
 
 ```text
 Copyright (c) 2017 Artyom Pavlov
@@ -7193,7 +7551,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 85
+### License text 92
 
 Packages: digest@0.11.3
 
@@ -7226,7 +7584,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 86
+### License text 93
 
 Packages: dirs-sys@0.5.0, dirs@6.0.0, dirs@7.0.0
 
@@ -7407,7 +7765,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
    of your accepting any such warranty or additional liability.
 ```
 
-### License text 87
+### License text 94
 
 Packages: dirs-sys@0.5.0, dirs@6.0.0, dirs@7.0.0
 
@@ -7433,7 +7791,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 88
+### License text 95
 
 Packages: dispatch2@0.3.1
 
@@ -7459,7 +7817,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 89
+### License text 96
 
 Packages: dlopen2@0.8.2
 
@@ -7578,7 +7936,7 @@ This code is licensed under the [MIT](./LICENSE) license.
 Special thanks to [Simonas Kazlauskas](https://github.com/nagisa) whose [libloading](https://github.com/nagisa/rust_libloading) became code base for my project.
 ````
 
-### License text 90
+### License text 97
 
 Packages: dlopen2_derive@0.4.3
 
@@ -7697,7 +8055,7 @@ This code is licensed under the [MIT](./LICENSE) license.
 Special thanks to [Simonas Kazlauskas](https://github.com/nagisa) whose [libloading](https://github.com/nagisa/rust_libloading) became code base for my project.
 ````
 
-### License text 91
+### License text 98
 
 Packages: doctest-file@1.1.1
 
@@ -7718,7 +8076,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### License text 92
+### License text 99
 
 Packages: dom_query@0.28.0
 
@@ -7752,7 +8110,7 @@ derived from the "nipper" project (https://github.com/importcjj/nipper),
 developed by Chen Jiaju, licensed under the MIT License and the Apache License 2.0 (dual licensed).
 ```
 
-### License text 93
+### License text 100
 
 Packages: dpi@0.1.2
 
@@ -7810,7 +8168,7 @@ have been licensed under extremely permissive terms.
 ------------------------------------------------------------------------------
 ```
 
-### License text 94
+### License text 101
 
 Packages: dtoa-short@0.3.5
 
@@ -8190,135 +8548,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ```
 
-### License text 95
-
-Packages: dunce@1.0.5
-
-```text
-Creative Commons Legal Code
-
-CC0 1.0 Universal
-
-    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
-    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
-    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
-    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
-    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
-    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
-    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
-    HEREUNDER.
-
-Statement of Purpose
-
-The laws of most jurisdictions throughout the world automatically confer
-exclusive Copyright and Related Rights (defined below) upon the creator
-and subsequent owner(s) (each and all, an "owner") of an original work of
-authorship and/or a database (each, a "Work").
-
-Certain owners wish to permanently relinquish those rights to a Work for
-the purpose of contributing to a commons of creative, cultural and
-scientific works ("Commons") that the public can reliably and without fear
-of later claims of infringement build upon, modify, incorporate in other
-works, reuse and redistribute as freely as possible in any form whatsoever
-and for any purposes, including without limitation commercial purposes.
-These owners may contribute to the Commons to promote the ideal of a free
-culture and the further production of creative, cultural and scientific
-works, or to gain reputation or greater distribution for their Work in
-part through the use and efforts of others.
-
-For these and/or other purposes and motivations, and without any
-expectation of additional consideration or compensation, the person
-associating CC0 with a Work (the "Affirmer"), to the extent that he or she
-is an owner of Copyright and Related Rights in the Work, voluntarily
-elects to apply CC0 to the Work and publicly distribute the Work under its
-terms, with knowledge of his or her Copyright and Related Rights in the
-Work and the meaning and intended legal effect of CC0 on those rights.
-
-1. Copyright and Related Rights. A Work made available under CC0 may be
-protected by copyright and related or neighboring rights ("Copyright and
-Related Rights"). Copyright and Related Rights include, but are not
-limited to, the following:
-
-  i. the right to reproduce, adapt, distribute, perform, display,
-     communicate, and translate a Work;
- ii. moral rights retained by the original author(s) and/or performer(s);
-iii. publicity and privacy rights pertaining to a person's image or
-     likeness depicted in a Work;
- iv. rights protecting against unfair competition in regards to a Work,
-     subject to the limitations in paragraph 4(a), below;
-  v. rights protecting the extraction, dissemination, use and reuse of data
-     in a Work;
- vi. database rights (such as those arising under Directive 96/9/EC of the
-     European Parliament and of the Council of 11 March 1996 on the legal
-     protection of databases, and under any national implementation
-     thereof, including any amended or successor version of such
-     directive); and
-vii. other similar, equivalent or corresponding rights throughout the
-     world based on applicable law or treaty, and any national
-     implementations thereof.
-
-2. Waiver. To the greatest extent permitted by, but not in contravention
-of, applicable law, Affirmer hereby overtly, fully, permanently,
-irrevocably and unconditionally waives, abandons, and surrenders all of
-Affirmer's Copyright and Related Rights and associated claims and causes
-of action, whether now known or unknown (including existing as well as
-future claims and causes of action), in the Work (i) in all territories
-worldwide, (ii) for the maximum duration provided by applicable law or
-treaty (including future time extensions), (iii) in any current or future
-medium and for any number of copies, and (iv) for any purpose whatsoever,
-including without limitation commercial, advertising or promotional
-purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
-member of the public at large and to the detriment of Affirmer's heirs and
-successors, fully intending that such Waiver shall not be subject to
-revocation, rescission, cancellation, termination, or any other legal or
-equitable action to disrupt the quiet enjoyment of the Work by the public
-as contemplated by Affirmer's express Statement of Purpose.
-
-3. Public License Fallback. Should any part of the Waiver for any reason
-be judged legally invalid or ineffective under applicable law, then the
-Waiver shall be preserved to the maximum extent permitted taking into
-account Affirmer's express Statement of Purpose. In addition, to the
-extent the Waiver is so judged Affirmer hereby grants to each affected
-person a royalty-free, non transferable, non sublicensable, non exclusive,
-irrevocable and unconditional license to exercise Affirmer's Copyright and
-Related Rights in the Work (i) in all territories worldwide, (ii) for the
-maximum duration provided by applicable law or treaty (including future
-time extensions), (iii) in any current or future medium and for any number
-of copies, and (iv) for any purpose whatsoever, including without
-limitation commercial, advertising or promotional purposes (the
-"License"). The License shall be deemed effective as of the date CC0 was
-applied by Affirmer to the Work. Should any part of the License for any
-reason be judged legally invalid or ineffective under applicable law, such
-partial invalidity or ineffectiveness shall not invalidate the remainder
-of the License, and in such case Affirmer hereby affirms that he or she
-will not (i) exercise any of his or her remaining Copyright and Related
-Rights in the Work or (ii) assert any associated claims and causes of
-action with respect to the Work, in either case contrary to Affirmer's
-express Statement of Purpose.
-
-4. Limitations and Disclaimers.
-
- a. No trademark or patent rights held by Affirmer are waived, abandoned,
-    surrendered, licensed or otherwise affected by this document.
- b. Affirmer offers the Work as-is and makes no representations or
-    warranties of any kind concerning the Work, express, implied,
-    statutory or otherwise, including without limitation warranties of
-    title, merchantability, fitness for a particular purpose, non
-    infringement, or the absence of latent or other defects, accuracy, or
-    the present or absence of errors, whether or not discoverable, all to
-    the greatest extent permissible under applicable law.
- c. Affirmer disclaims responsibility for clearing rights of other persons
-    that may apply to the Work or any use thereof, including without
-    limitation any person's Copyright and Related Rights in the Work.
-    Further, Affirmer disclaims responsibility for obtaining any necessary
-    consents, permissions or other rights required for any use of the
-    Work.
- d. Affirmer understands and acknowledges that Creative Commons is not a
-    party to this document and has no duty or obligation with respect to
-    this CC0 or use of the Work.
-```
-
-### License text 96
+### License text 102
 
 Packages: ed25519@2.2.3
 
@@ -8526,7 +8756,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 97
+### License text 103
 
 Packages: ed25519@2.2.3, signature@2.2.0
 
@@ -8558,7 +8788,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 98
+### License text 104
 
 Packages: ed25519-dalek@2.2.0
 
@@ -8593,7 +8823,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 99
+### License text 105
 
 Packages: embed_plist@1.2.2
 
@@ -8621,7 +8851,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 100
+### License text 106
 
 Packages: embed-resource@3.0.12
 
@@ -8649,7 +8879,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 101
+### License text 107
 
 Packages: enumflags2@0.7.12
 
@@ -8724,7 +8954,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 102
+### License text 108
 
 Packages: enumflags2@0.7.12
 
@@ -8756,7 +8986,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 103
+### License text 109
 
 Packages: enumflags2_derive@0.7.12
 
@@ -8831,7 +9061,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 104
+### License text 110
 
 Packages: enumflags2_derive@0.7.12
 
@@ -8863,7 +9093,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 105
+### License text 111
 
 Packages: equivalent@1.0.3
 
@@ -8895,7 +9125,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 106
+### License text 112
 
 Packages: errno@0.3.14
 
@@ -8927,7 +9157,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 107
+### License text 113
 
 Packages: fallible-iterator@0.3.0
 
@@ -8953,7 +9183,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 108
+### License text 114
 
 Packages: fallible-streaming-iterator@0.1.9
 
@@ -8979,9 +9209,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 109
+### License text 115
 
-Packages: @tauri-apps/api@2.12.4, fdeflate@0.3.7, field-offset@0.3.6, miniz_oxide@0.8.9, miniz_oxide@0.9.1, num-conv@0.2.2, pin-project-lite@0.2.19, portable-atomic-util@0.2.8, portable-atomic@1.15.0, raw-window-handle@0.6.2, simdutf8@0.1.5, sync_wrapper@1.0.2, tauri-build@2.7.6, tauri-codegen@2.7.6, tauri-macros@2.7.6, tauri-plugin-autostart@2.7.0, tauri-plugin-dialog@2.8.4, tauri-plugin-fs@2.7.1, tauri-plugin-notification@2.8.1, tauri-plugin-single-instance@2.5.5, tauri-plugin-updater@2.14.1, tauri-runtime-wry@2.12.5, tauri-runtime@2.12.4, tauri-utils@2.10.4, tauri-winrt-notification@0.8.1, tauri@2.12.7, time-core@0.1.9, time-macros@0.2.32, time@0.3.55, widestring@1.2.1
+Packages: @tauri-apps/api@2.12.4, fdeflate@0.3.7, field-offset@0.3.8, miniz_oxide@0.8.9, miniz_oxide@0.9.1, num-conv@0.2.2, pin-project-lite@0.2.19, portable-atomic-util@0.2.8, portable-atomic@1.15.0, raw-window-handle@0.6.2, simdutf8@0.1.5, sync_wrapper@1.0.2, tauri-build@2.7.6, tauri-codegen@2.7.6, tauri-macros@2.7.6, tauri-plugin-autostart@2.7.0, tauri-plugin-dialog@2.8.4, tauri-plugin-fs@2.7.1, tauri-plugin-notification@2.8.1, tauri-plugin-single-instance@2.5.5, tauri-plugin-updater@2.14.1, tauri-runtime-wry@2.12.5, tauri-runtime@2.12.4, tauri-utils@2.10.4, tauri-winrt-notification@0.8.1, tauri@2.12.7, time-core@0.1.9, time-macros@0.2.32, time@0.3.55, widestring@1.2.1
 
 ```text
 Apache License
@@ -9162,7 +9392,7 @@ Apache License
    END OF TERMS AND CONDITIONS
 ```
 
-### License text 110
+### License text 116
 
 Packages: fdeflate@0.3.7
 
@@ -9194,7 +9424,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 111
+### License text 117
 
 Packages: fiat-crypto@0.2.9
 
@@ -9208,7 +9438,7 @@ the BSD 1-Clause License <LICENSE-BSD-1> or
 <https://spdx.org/licenses/BSD-1-Clause.html>, at your option.
 ```
 
-### License text 112
+### License text 118
 
 Packages: fiat-crypto@0.2.9
 
@@ -9230,7 +9460,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 113
+### License text 119
 
 Packages: fiat-crypto@0.2.9
 
@@ -9260,7 +9490,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 114
+### License text 120
 
 Packages: fiat-crypto@0.2.9
 
@@ -9288,9 +9518,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 115
+### License text 121
 
-Packages: field-offset@0.3.6
+Packages: field-offset@0.3.8
 
 ```text
 MIT License
@@ -9316,7 +9546,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 116
+### License text 122
 
 Packages: flate2@1.1.10
 
@@ -9348,7 +9578,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 117
+### License text 123
 
 Packages: fnv@1.0.7
 
@@ -9380,7 +9610,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 118
+### License text 124
 
 Packages: foldhash@0.2.0
 
@@ -9406,7 +9636,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### License text 119
+### License text 125
 
 Packages: foreign-types-macros@0.2.4, foreign-types-shared@0.3.1, foreign-types@0.5.0
 
@@ -9432,7 +9662,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 120
+### License text 126
 
 Packages: form_urlencoded@1.2.3
 
@@ -9464,7 +9694,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 121
+### License text 127
 
 Packages: futures-channel@0.3.34, futures-core@0.3.34, futures-executor@0.3.34, futures-io@0.3.34, futures-macro@0.3.34, futures-sink@0.3.34, futures-task@0.3.34, futures-util@0.3.34
 
@@ -9673,7 +9903,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 122
+### License text 128
 
 Packages: futures-channel@0.3.34, futures-core@0.3.34, futures-executor@0.3.34, futures-io@0.3.34, futures-macro@0.3.34, futures-sink@0.3.34, futures-task@0.3.34, futures-util@0.3.34
 
@@ -9706,7 +9936,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 123
+### License text 129
 
 Packages: generic-array@0.14.7
 
@@ -9734,7 +9964,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 124
+### License text 130
 
 Packages: getrandom@0.2.17, getrandom@0.3.4, getrandom@0.4.3
 
@@ -9942,7 +10172,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 125
+### License text 131
 
 Packages: getrandom@0.2.17
 
@@ -9975,7 +10205,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 126
+### License text 132
 
 Packages: getrandom@0.3.4
 
@@ -10008,7 +10238,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 127
+### License text 133
 
 Packages: getrandom@0.4.3
 
@@ -10041,7 +10271,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 128
+### License text 134
 
 Packages: hashbrown@0.12.3, hashbrown@0.17.1
 
@@ -10073,7 +10303,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 129
+### License text 135
 
 Packages: hashlink@0.12.2
 
@@ -10106,9 +10336,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 130
+### License text 136
 
-Packages: heck@0.4.1, heck@0.5.0, unicode-segmentation@1.13.3
+Packages: heck@0.4.1, heck@0.5.0, unicode-normalization@0.1.26, unicode-segmentation@1.13.3
 
 ```text
 Copyright (c) 2015 The Rust Project Developers
@@ -10138,7 +10368,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 131
+### License text 137
 
 Packages: hex@0.4.3
 
@@ -10165,9 +10395,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 132
+### License text 138
 
-Packages: hkdf@0.13.0
+Packages: hkdf@0.12.4, hkdf@0.13.0
 
 ```text
 Copyright (c) 2015-2018 Vlad Filippov
@@ -10198,7 +10428,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 133
+### License text 139
 
 Packages: html5ever@0.39.0, markup5ever@0.39.0, web_atoms@0.2.6
 
@@ -10230,7 +10460,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 134
+### License text 140
 
 Packages: http@1.5.0
 
@@ -10438,7 +10668,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 135
+### License text 141
 
 Packages: http@1.5.0
 
@@ -10470,7 +10700,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 136
+### License text 142
 
 Packages: http-body-util@0.1.5, http-body@1.1.0
 
@@ -10502,7 +10732,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 137
+### License text 143
 
 Packages: httparse@1.10.1
 
@@ -10528,7 +10758,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 138
+### License text 144
 
 Packages: httpdate@1.0.3
 
@@ -10736,7 +10966,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 139
+### License text 145
 
 Packages: httpdate@1.0.3
 
@@ -10762,7 +10992,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 140
+### License text 146
 
 Packages: hyper@1.12.0
 
@@ -10788,7 +11018,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 141
+### License text 147
 
 Packages: hyper-rustls@0.27.10, rustls-native-certs@0.8.5, rustls@0.23.46
 
@@ -10810,7 +11040,7 @@ ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
 
-### License text 142
+### License text 148
 
 Packages: hyper-rustls@0.27.10, rustls-native-certs@0.8.5, rustls@0.23.46
 
@@ -10842,7 +11072,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 143
+### License text 149
 
 Packages: hyper-util@0.1.21
 
@@ -10868,7 +11098,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 144
+### License text 150
 
 Packages: iana-time-zone-haiku@0.1.2, iana-time-zone@0.1.65
 
@@ -11076,7 +11306,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 145
+### License text 151
 
 Packages: iana-time-zone-haiku@0.1.2, iana-time-zone@0.1.65
 
@@ -11108,7 +11338,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 146
+### License text 152
 
 Packages: ico@0.6.0
 
@@ -11136,7 +11366,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 147
+### License text 153
 
 Packages: icu_collections@2.4.0, icu_locale_core@2.4.0, icu_normalizer@2.4.0, icu_normalizer_data@2.4.0, icu_properties@2.4.0, icu_properties_data@2.4.0, icu_provider@2.4.0, litemap@0.8.3, potential_utf@0.1.6, tinystr@0.8.5, writeable@0.6.4, yoke-derive@0.8.4, yoke@0.8.4, zerofrom-derive@0.1.8, zerofrom@0.1.8, zerotrie@0.2.5, zerovec-derive@0.11.7, zerovec@0.11.9
 
@@ -11189,7 +11419,7 @@ Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
 ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
 ```
 
-### License text 148
+### License text 154
 
 Packages: ident_case@1.0.1, pdf-writer@0.15.0, simdutf8@0.1.5, widestring@1.2.1
 
@@ -11215,7 +11445,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 149
+### License text 155
 
 Packages: idna@1.1.0, percent-encoding@2.3.2, url@2.5.9
 
@@ -11247,7 +11477,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 150
+### License text 156
 
 Packages: idna_adapter@1.2.2
 
@@ -11279,7 +11509,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 151
+### License text 157
 
 Packages: if-addrs@0.15.0
 
@@ -11298,7 +11528,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 152
+### License text 158
 
 Packages: if-addrs@0.15.0
 
@@ -11313,7 +11543,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 153
+### License text 159
 
 Packages: indexmap@1.9.3, indexmap@2.14.2
 
@@ -11345,7 +11575,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 154
+### License text 160
 
 Packages: infer@0.22.0
 
@@ -11373,7 +11603,40 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 155
+### License text 161
+
+Packages: inout@0.1.4
+
+```text
+Copyright (c) 2022 The RustCrypto Project Developers
+Copyright (c) 2022 Artyom Pavlov
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 162
 
 Packages: inout@0.2.6
 
@@ -11406,7 +11669,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 156
+### License text 163
 
 Packages: interprocess@2.4.11
 
@@ -11427,7 +11690,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### License text 157
+### License text 164
 
 Packages: interprocess@2.4.11
 
@@ -11610,7 +11873,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### License text 158
+### License text 165
 
 Packages: ipnet@2.12.2
 
@@ -11818,7 +12081,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 159
+### License text 166
 
 Packages: ipnet@2.12.2
 
@@ -11832,7 +12095,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 160
+### License text 167
 
 Packages: javascriptcore-rs@1.1.2
 
@@ -11861,7 +12124,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 161
+### License text 168
 
 Packages: javascriptcore-rs-sys@1.1.1, soup3-sys@0.5.0, soup3@0.5.0
 
@@ -11889,7 +12152,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 162
+### License text 169
 
 Packages: jni@0.21.1
 
@@ -11917,7 +12180,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 163
+### License text 170
 
 Packages: jni@0.22.4
 
@@ -11963,7 +12226,7 @@ Licensed under either of
 at your option.
 ````
 
-### License text 164
+### License text 171
 
 Packages: jni-macros@0.22.4
 
@@ -11999,7 +12262,7 @@ for inclusion in this project by you, as defined in the Apache-2.0 license, shal
 dual licensed as above, without any additional terms or conditions.
 ```
 
-### License text 165
+### License text 172
 
 Packages: jni-sys@0.3.1, jni-sys@0.4.1
 
@@ -12025,7 +12288,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 166
+### License text 173
 
 Packages: jni-sys-macros@0.4.1
 
@@ -12040,7 +12303,7 @@ No standalone licence file was supplied by this package.
 Internal proc macros for the [jni-sys](https://crates.io/crates/jni-sys) crate.
 ```
 
-### License text 167
+### License text 174
 
 Packages: json-patch@4.2.0
 
@@ -12068,7 +12331,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 168
+### License text 175
 
 Packages: jsonptr@0.7.1
 
@@ -12276,7 +12539,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 169
+### License text 176
 
 Packages: jsonptr@0.7.1
 
@@ -12304,7 +12567,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 170
+### License text 177
 
 Packages: keyboard-types@0.8.3
 
@@ -12330,7 +12593,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 171
+### License text 178
 
 Packages: libappindicator@0.9.0
 
@@ -12359,7 +12622,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 172
+### License text 179
 
 Packages: libappindicator-sys@0.9.0
 
@@ -12370,7 +12633,7 @@ Source:
 No standalone licence file was supplied by this package.
 ```
 
-### License text 173
+### License text 180
 
 Packages: libc@0.2.191
 
@@ -12402,7 +12665,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 174
+### License text 181
 
 Packages: libloading@0.7.4
 
@@ -12421,7 +12684,7 @@ NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE US
 THIS SOFTWARE.
 ```
 
-### License text 175
+### License text 182
 
 Packages: libredox@0.1.25
 
@@ -12449,7 +12712,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 176
+### License text 183
 
 Packages: libsqlite3-sys@0.40.0, rusqlite@0.42.0
 
@@ -12475,7 +12738,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 177
+### License text 184
 
 Packages: linux-raw-sys@0.12.1
 
@@ -12511,7 +12774,7 @@ is licensed under:
 at your option.
 ```
 
-### License text 178
+### License text 185
 
 Packages: linux-raw-sys@0.12.1, rustix@1.1.6, target-lexicon@0.12.16, wasi@0.11.1+wasi-snapshot-preview1, wasip2@1.0.4+wasi-0.2.12, wit-bindgen@0.57.1
 
@@ -12736,7 +12999,7 @@ the License, but only in their entirety and only with respect to the Combined
 Software.
 ```
 
-### License text 179
+### License text 186
 
 Packages: lock_api@0.4.14, lock_api@0.5.0, parking_lot@0.12.5, parking_lot@0.13.0, parking_lot_core@0.10.0, parking_lot_core@0.9.12, rustc_version@0.4.1, thread_local@1.1.10
 
@@ -12768,7 +13031,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 180
+### License text 187
 
 Packages: mac-notification-sys@0.6.15
 
@@ -12860,7 +13123,7 @@ Unless you explicitly state otherwise, any contribution intentionally submitted 
 The Changelog of this library is generated from its commit log, there any commit message must conform with https://www.conventionalcommits.org/en/v1.0.0/. For simplicity you could make your commits with [convco](https://crates.io/crates/convco).
 ````
 
-### License text 181
+### License text 188
 
 Packages: matchers@0.2.0
 
@@ -12886,7 +13149,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 182
+### License text 189
 
 Packages: matchit@0.8.4
 
@@ -12914,7 +13177,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 183
+### License text 190
 
 Packages: matchit@0.8.4
 
@@ -12950,7 +13213,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 184
+### License text 191
 
 Packages: mdns-sd@0.21.7
 
@@ -13158,7 +13421,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 185
+### License text 192
 
 Packages: mdns-sd@0.21.7
 
@@ -13186,7 +13449,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 186
+### License text 193
 
 Packages: memoffset@0.9.1
 
@@ -13212,7 +13475,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 187
+### License text 194
 
 Packages: mime@0.3.17
 
@@ -13238,7 +13501,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 188
+### License text 195
 
 Packages: minimal-lexical@0.2.1
 
@@ -13282,7 +13545,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 189
+### License text 196
 
 Packages: minisign-verify@0.3.0
 
@@ -13348,7 +13611,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 190
+### License text 197
 
 Packages: miniz_oxide@0.8.9, miniz_oxide@0.9.1
 
@@ -13380,7 +13643,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 191
+### License text 198
 
 Packages: miniz_oxide@0.8.9, miniz_oxide@0.9.1
 
@@ -13411,7 +13674,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 192
+### License text 199
 
 Packages: miniz_oxide@0.8.9, miniz_oxide@0.9.1
 
@@ -13432,7 +13695,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### License text 193
+### License text 200
 
 Packages: mio@1.2.4
 
@@ -13458,7 +13721,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 194
+### License text 201
 
 Packages: muda@0.20.0, tray-icon@0.25.1
 
@@ -13486,7 +13749,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 195
+### License text 202
 
 Packages: muda@0.20.0
 
@@ -13512,29 +13775,51 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/muda.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 196
+### License text 203
 
-Packages: nb-capability@1.0.0
+Packages: nb-backup@1.1.0
 
 ```text
-Package: nb-capability@1.0.0
+Package: nb-backup@1.1.0
 Declared licence: Apache-2.0
 Source: 
 No standalone licence file was supplied by this package.
 ```
 
-### License text 197
+### License text 204
 
-Packages: nb-protocol@1.0.0
+Packages: nb-capability@1.1.0
 
 ```text
-Package: nb-protocol@1.0.0
+Package: nb-capability@1.1.0
 Declared licence: Apache-2.0
 Source: 
 No standalone licence file was supplied by this package.
 ```
 
-### License text 198
+### License text 205
+
+Packages: nb-protocol@1.1.0
+
+```text
+Package: nb-protocol@1.1.0
+Declared licence: Apache-2.0
+Source: 
+No standalone licence file was supplied by this package.
+```
+
+### License text 206
+
+Packages: nb-suite@1.1.0
+
+```text
+Package: nb-suite@1.1.0
+Declared licence: Apache-2.0
+Source: 
+No standalone licence file was supplied by this package.
+```
+
+### License text 207
 
 Packages: ndk@0.9.0
 
@@ -13567,7 +13852,7 @@ See these [`ndk-examples`](https://github.com/rust-mobile/cargo-apk/tree/main/ex
 > cargo-apk | https://github.com/rust-mobile/cargo-apk | ⛔ _deprecated_ - see [xbuild](https://github.com/rust-mobile/xbuild)
 ```
 
-### License text 199
+### License text 208
 
 Packages: ndk-context@0.1.1
 
@@ -13585,7 +13870,7 @@ but could also be initialized by Java or Kotlin code when embedding in an existi
 project.
 ```
 
-### License text 200
+### License text 209
 
 Packages: ndk-sys@0.6.0+11769913
 
@@ -13618,7 +13903,7 @@ See these [`ndk-examples`](https://github.com/rust-mobile/cargo-apk/tree/main/ex
 > cargo-apk | https://github.com/rust-mobile/cargo-apk | ⛔ _deprecated_ - see [xbuild](https://github.com/rust-mobile/xbuild)
 ```
 
-### License text 201
+### License text 210
 
 Packages: new_debug_unreachable@1.0.6
 
@@ -13650,7 +13935,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 202
+### License text 211
 
 Packages: nix@0.31.3
 
@@ -13678,7 +13963,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 203
+### License text 212
 
 Packages: nom@7.1.3
 
@@ -13705,7 +13990,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 204
+### License text 213
 
 Packages: notify-rust@4.19.0
 
@@ -13733,7 +14018,31 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 205
+### License text 214
+
+Packages: ntapi@0.4.3
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"),to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE 
+SOFTWARE.
+```
+
+### License text 215
 
 Packages: nu-ansi-term@0.50.3
 
@@ -13762,7 +14071,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 206
+### License text 216
 
 Packages: num_enum@0.7.6, num_enum_derive@0.7.6
 
@@ -13796,7 +14105,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 207
+### License text 217
 
 Packages: num-conv@0.2.2
 
@@ -13822,7 +14131,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 208
+### License text 218
 
 Packages: objc2@0.6.5
 
@@ -13851,7 +14160,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 209
+### License text 219
 
 Packages: objc2-app-kit@0.3.2
 
@@ -13877,7 +14186,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 210
+### License text 220
 
 Packages: objc2-cloud-kit@0.3.2
 
@@ -13903,7 +14212,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 211
+### License text 221
 
 Packages: objc2-core-data@0.3.2
 
@@ -13929,7 +14238,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 212
+### License text 222
 
 Packages: objc2-core-foundation@0.3.2
 
@@ -13955,7 +14264,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 213
+### License text 223
 
 Packages: objc2-core-graphics@0.3.2
 
@@ -13981,7 +14290,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 214
+### License text 224
 
 Packages: objc2-core-image@0.3.2
 
@@ -14007,7 +14316,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 215
+### License text 225
 
 Packages: objc2-core-location@0.3.2
 
@@ -14033,7 +14342,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 216
+### License text 226
 
 Packages: objc2-core-text@0.3.2
 
@@ -14059,7 +14368,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 217
+### License text 227
 
 Packages: objc2-encode@4.1.0
 
@@ -14087,7 +14396,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 218
+### License text 228
 
 Packages: objc2-exception-helper@0.1.1
 
@@ -14109,7 +14418,7 @@ External helper function for catching Objective-C exceptions.
 You should not need to use this crate directly, it's an implementation detail of [`objc2`](https://github.com/madsmtm/objc2).
 ```
 
-### License text 219
+### License text 229
 
 Packages: objc2-foundation@0.3.2
 
@@ -14135,7 +14444,33 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 220
+### License text 230
+
+Packages: objc2-io-kit@0.3.2
+
+```text
+Package: objc2-io-kit@0.3.2
+Declared licence: Zlib OR Apache-2.0 OR MIT
+Source: https://github.com/madsmtm/objc2
+No standalone licence file was supplied by this package.
+
+# `objc2-io-kit`
+
+[![Latest version](https://badgen.net/crates/v/objc2-io-kit)](https://crates.io/crates/objc2-io-kit)
+[![License](https://badgen.net/badge/license/Zlib%20OR%20Apache-2.0%20OR%20MIT/blue)](../../LICENSE.md)
+[![Documentation](https://docs.rs/objc2-io-kit/badge.svg)](https://docs.rs/objc2-io-kit/)
+[![CI](https://github.com/madsmtm/objc2/actions/workflows/ci.yml/badge.svg)](https://github.com/madsmtm/objc2/actions/workflows/ci.yml)
+
+Rust bindings to Apple's framework IOKit.
+
+This README is kept intentionally small to consolidate the documentation, see
+[the Rust docs](https://docs.rs/objc2-io-kit/) for more details on this crate.
+
+This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
+see that for related crates.
+```
+
+### License text 231
 
 Packages: objc2-io-surface@0.3.2
 
@@ -14161,7 +14496,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 221
+### License text 232
 
 Packages: objc2-osa-kit@0.3.2
 
@@ -14187,7 +14522,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 222
+### License text 233
 
 Packages: objc2-quartz-core@0.3.2
 
@@ -14213,7 +14548,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 223
+### License text 234
 
 Packages: objc2-security@0.3.2
 
@@ -14239,7 +14574,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 224
+### License text 235
 
 Packages: objc2-service-management@0.3.2
 
@@ -14265,7 +14600,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 225
+### License text 236
 
 Packages: objc2-ui-kit@0.3.2
 
@@ -14291,7 +14626,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 226
+### License text 237
 
 Packages: objc2-user-notifications@0.3.2
 
@@ -14317,7 +14652,7 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 227
+### License text 238
 
 Packages: objc2-web-kit@0.3.2
 
@@ -14343,7 +14678,39 @@ This crate is part of the [`objc2` project](https://github.com/madsmtm/objc2),
 see that for related crates.
 ```
 
-### License text 228
+### License text 239
+
+Packages: opaque-debug@0.3.1
+
+```text
+Copyright (c) 2018-2024 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 240
 
 Packages: option-ext@0.2.0
 
@@ -14723,7 +15090,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ```
 
-### License text 229
+### License text 241
 
 Packages: os_info@3.15.0
 
@@ -14751,7 +15118,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 230
+### License text 242
 
 Packages: osakit@0.3.1
 
@@ -14783,7 +15150,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 231
+### License text 243
 
 Packages: parking@2.2.1
 
@@ -14799,7 +15166,7 @@ option. All files in the project carrying such notice may not be
 copied, modified, or distributed except according to those terms.
 ```
 
-### License text 232
+### License text 244
 
 Packages: pem@4.0.0
 
@@ -14827,7 +15194,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 233
+### License text 245
 
 Packages: phf@0.13.1, phf_codegen@0.13.1, phf_generator@0.13.1, phf_macros@0.13.1, phf_shared@0.13.1
 
@@ -14854,7 +15221,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 234
+### License text 246
 
 Packages: plist@1.10.3
 
@@ -14880,7 +15247,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 235
+### License text 247
 
 Packages: png@0.18.1
 
@@ -14912,7 +15279,39 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 236
+### License text 248
+
+Packages: poly1305@0.8.0
+
+```text
+Copyright (c) 2015-2019 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 249
 
 Packages: powerfmt@0.2.1
 
@@ -15120,7 +15519,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 237
+### License text 250
 
 Packages: powerfmt@0.2.1
 
@@ -15146,7 +15545,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 238
+### License text 251
 
 Packages: ppv-lite86@0.2.21
 
@@ -15354,7 +15753,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 239
+### License text 252
 
 Packages: ppv-lite86@0.2.21
 
@@ -15386,7 +15785,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 240
+### License text 253
 
 Packages: precomputed-hash@0.1.1
 
@@ -15414,7 +15813,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 241
+### License text 254
 
 Packages: proc-macro-error-attr@1.0.4, proc-macro-error@1.0.4
 
@@ -15622,7 +16021,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 242
+### License text 255
 
 Packages: proc-macro-error-attr@1.0.4, proc-macro-error@1.0.4
 
@@ -15650,7 +16049,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 243
+### License text 256
 
 Packages: qrcode@0.14.1
 
@@ -15675,7 +16074,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 244
+### License text 257
 
 Packages: quick-xml@0.42.0
 
@@ -15705,7 +16104,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 245
+### License text 258
 
 Packages: r-efi@5.3.0
 
@@ -15816,7 +16215,7 @@ will not compile on non-UEFI systems.
  - See AUTHORS file for details.
 ````
 
-### License text 246
+### License text 259
 
 Packages: r-efi@6.0.0
 
@@ -15927,7 +16326,7 @@ will not compile on non-UEFI systems.
  - See AUTHORS file for details.
 ````
 
-### License text 247
+### License text 260
 
 Packages: r2d2@0.8.10
 
@@ -15955,7 +16354,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 248
+### License text 261
 
 Packages: r2d2_sqlite@0.37.1
 
@@ -15983,7 +16382,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 249
+### License text 262
 
 Packages: rand@0.10.3, rand@0.9.5, rand_chacha@0.9.0, rand_core@0.6.4, rand_core@0.9.5
 
@@ -16002,7 +16401,7 @@ The Rand project includes code from the Rust project
 published under these same licenses.
 ```
 
-### License text 250
+### License text 263
 
 Packages: rand@0.10.3, rand@0.9.5, rand_chacha@0.9.0
 
@@ -16185,7 +16584,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### License text 251
+### License text 264
 
 Packages: rand@0.10.3, rand@0.9.5, rand_chacha@0.9.0, rand_core@0.6.4, rand_core@0.9.5
 
@@ -16218,7 +16617,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 252
+### License text 265
 
 Packages: rand_core@0.10.1, rand_core@0.6.4, rand_core@0.9.5
 
@@ -16412,7 +16811,7 @@ APPENDIX: How to apply the Apache License to your work.
    identification within third-party archives.
 ```
 
-### License text 253
+### License text 266
 
 Packages: rand_core@0.10.1
 
@@ -16428,7 +16827,7 @@ licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 <LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
 ```
 
-### License text 254
+### License text 267
 
 Packages: rand_core@0.10.1
 
@@ -16460,7 +16859,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 255
+### License text 268
 
 Packages: raw-window-handle@0.6.2
 
@@ -16488,7 +16887,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 256
+### License text 269
 
 Packages: raw-window-handle@0.6.2
 
@@ -16506,7 +16905,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### License text 257
+### License text 270
 
 Packages: rcgen@0.14.10
 
@@ -16727,7 +17126,7 @@ Apache License, version 2.0
    END OF TERMS AND CONDITIONS
 ```
 
-### License text 258
+### License text 271
 
 Packages: recvmsg@1.0.0
 
@@ -16748,7 +17147,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### License text 259
+### License text 272
 
 Packages: redox_syscall@0.5.18, redox_syscall@0.9.5
 
@@ -16777,7 +17176,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 260
+### License text 273
 
 Packages: redox_users@0.5.3
 
@@ -16805,7 +17204,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 261
+### License text 274
 
 Packages: reqwest@0.13.5
 
@@ -17013,7 +17412,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 262
+### License text 275
 
 Packages: reqwest@0.13.5
 
@@ -17039,7 +17438,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 263
+### License text 276
 
 Packages: rfd@0.17.2
 
@@ -17067,7 +17466,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 264
+### License text 277
 
 Packages: ring@0.17.14
 
@@ -17083,7 +17482,7 @@ See src/polyfill/once_cell/LICENSE-APACHE and src/polyfill/once_cell/LICENSE-MIT
 for the license to code that was sourced from the once_cell project.
 ```
 
-### License text 265
+### License text 278
 
 Packages: ring@0.17.14
 
@@ -17361,7 +17760,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 266
+### License text 279
 
 Packages: ring@0.17.14
 
@@ -17381,7 +17780,7 @@ OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### License text 267
+### License text 280
 
 Packages: rsqlite-vfs@0.2.0
 
@@ -17405,7 +17804,7 @@ cargo run -p rsqlite-vfs --example implement-a-vfs
 [API documentation](https://docs.rs/rsqlite-vfs)
 ````
 
-### License text 268
+### License text 281
 
 Packages: rustix@1.1.6
 
@@ -17441,7 +17840,7 @@ is licensed under:
 at your option.
 ```
 
-### License text 269
+### License text 282
 
 Packages: rustls-native-certs@0.8.5
 
@@ -17457,7 +17856,7 @@ respectively.  You may use this software under the terms of any
 of these licenses, at your option.
 ```
 
-### License text 270
+### License text 283
 
 Packages: rustls-pki-types@1.15.1
 
@@ -17665,7 +18064,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 271
+### License text 284
 
 Packages: rustls-pki-types@1.15.1
 
@@ -17697,7 +18096,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 272
+### License text 285
 
 Packages: rustls-platform-verifier@0.7.1
 
@@ -17725,7 +18124,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 273
+### License text 286
 
 Packages: rustls-platform-verifier-android@0.2.0
 
@@ -17736,7 +18135,7 @@ Source: https://github.com/rustls/rustls-platform-verifier
 No standalone licence file was supplied by this package.
 ```
 
-### License text 274
+### License text 287
 
 Packages: rustls-webpki@0.103.16
 
@@ -17762,7 +18161,7 @@ The files under third-party/chromium are licensed as described in
 third-party/chromium/LICENSE.
 ```
 
-### License text 275
+### License text 288
 
 Packages: ryu@1.0.23
 
@@ -17792,7 +18191,7 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 276
+### License text 289
 
 Packages: same-file@1.0.6, winapi-util@0.1.11
 
@@ -17820,7 +18219,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 277
+### License text 290
 
 Packages: schannel@0.1.30
 
@@ -17834,7 +18233,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 278
+### License text 291
 
 Packages: scheduled-thread-pool@0.2.8
 
@@ -17862,7 +18261,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 279
+### License text 292
 
 Packages: schemars@0.8.22, schemars@0.9.0, schemars@1.2.3, schemars_derive@0.8.22
 
@@ -17890,7 +18289,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 280
+### License text 293
 
 Packages: scopeguard@1.2.0
 
@@ -17922,7 +18321,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 281
+### License text 294
 
 Packages: secret-service@5.2.0
 
@@ -17954,7 +18353,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 282
+### License text 295
 
 Packages: security-framework-sys@2.17.0, security-framework@3.7.0
 
@@ -17981,7 +18380,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 283
+### License text 296
 
 Packages: selectors@0.38.0
 
@@ -18017,7 +18416,7 @@ If you don’t already have a tree data structure,
 consider using [Kuchiki](https://github.com/kuchiki-rs/kuchiki) itself.
 ```
 
-### License text 284
+### License text 297
 
 Packages: serde_spanned@0.6.9, serde_spanned@1.1.2, toml@0.8.2, toml@1.1.8+spec-1.1.0, toml_datetime@1.1.2+spec-1.1.0, toml_edit@0.19.15, toml_edit@0.20.2, toml_edit@0.25.17+spec-1.1.0, toml_parser@1.1.5+spec-1.1.0, toml_writer@1.1.3+spec-1.1.0
 
@@ -18043,7 +18442,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 285
+### License text 298
 
 Packages: serde_spanned@1.1.2, toml@1.1.8+spec-1.1.0, toml_datetime@1.1.2+spec-1.1.0, toml_edit@0.25.17+spec-1.1.0, toml_parser@1.1.5+spec-1.1.0, toml_writer@1.1.3+spec-1.1.0
 
@@ -18251,7 +18650,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 286
+### License text 299
 
 Packages: serde_urlencoded@0.7.1
 
@@ -18283,7 +18682,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 287
+### License text 300
 
 Packages: serde_with@3.24.0, serde_with_macros@3.24.0
 
@@ -18315,7 +18714,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 288
+### License text 301
 
 Packages: serialize-to-javascript-impl@0.1.2, serialize-to-javascript@0.1.2
 
@@ -18343,7 +18742,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 289
+### License text 302
 
 Packages: sha1@0.10.7, sha2@0.10.9
 
@@ -18377,7 +18776,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 290
+### License text 303
 
 Packages: sha2@0.11.1
 
@@ -18412,7 +18811,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 291
+### License text 304
 
 Packages: sharded-slab@0.1.7
 
@@ -18438,7 +18837,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 292
+### License text 305
 
 Packages: shlex@2.0.1
 
@@ -18458,7 +18857,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 293
+### License text 306
 
 Packages: shlex@2.0.1
 
@@ -18486,7 +18885,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 294
+### License text 307
 
 Packages: signal-hook-registry@1.4.8
 
@@ -18518,7 +18917,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 295
+### License text 308
 
 Packages: simd-adler32@0.3.10
 
@@ -18546,7 +18945,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 296
+### License text 309
 
 Packages: siphasher@1.0.4
 
@@ -18560,7 +18959,7 @@ http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 option.
 ```
 
-### License text 297
+### License text 310
 
 Packages: slab@0.4.12
 
@@ -18592,7 +18991,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 298
+### License text 311
 
 Packages: smallvec@1.16.4
 
@@ -18624,7 +19023,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 299
+### License text 312
 
 Packages: smappservice-rs@0.1.3
 
@@ -18652,7 +19051,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 300
+### License text 313
 
 Packages: socket-pktinfo@0.4.2
 
@@ -18680,7 +19079,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 301
+### License text 314
 
 Packages: softbuffer@0.4.8
 
@@ -18888,7 +19287,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 302
+### License text 315
 
 Packages: softbuffer@0.4.8
 
@@ -18914,7 +19313,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 303
+### License text 316
 
 Packages: spin@0.9.9, zip@9.1.3
 
@@ -18942,7 +19341,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 304
+### License text 317
 
 Packages: spki@0.7.3
 
@@ -18974,7 +19373,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 305
+### License text 318
 
 Packages: sqlite-wasm-rs@0.6.3
 
@@ -19002,7 +19401,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 306
+### License text 319
 
 Packages: stable_deref_trait@1.2.1
 
@@ -19034,7 +19433,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 307
+### License text 320
 
 Packages: static_vcruntime@3.0.0
 
@@ -19042,7 +19441,7 @@ Packages: static_vcruntime@3.0.0
 MIT OR Apache-2.0 OR Zlib
 ```
 
-### License text 308
+### License text 321
 
 Packages: static_vcruntime@3.0.0
 
@@ -19058,7 +19457,7 @@ The above copyright notice and this permission notice (including the next paragr
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 309
+### License text 322
 
 Packages: static_vcruntime@3.0.0
 
@@ -19076,7 +19475,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### License text 310
+### License text 323
 
 Packages: strsim@0.11.1
 
@@ -19106,7 +19505,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 311
+### License text 324
 
 Packages: subtle@2.6.1
 
@@ -19142,7 +19541,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 312
+### License text 325
 
 Packages: swift-rs@1.0.9
 
@@ -19350,7 +19749,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 313
+### License text 326
 
 Packages: swift-rs@1.0.9
 
@@ -19376,7 +19775,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 314
+### License text 327
 
 Packages: symlink@0.1.0
 
@@ -19386,7 +19785,7 @@ This project is dual-licensed under the terms of the MIT and Apache (version 2.0
 Copyright (c) 2014 Chris Morgan and the Teepee project developers
 ```
 
-### License text 315
+### License text 328
 
 Packages: symlink@0.1.0
 
@@ -19418,7 +19817,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 316
+### License text 329
 
 Packages: synstructure@0.13.2, synstructure@0.14.0
 
@@ -19432,7 +19831,35 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 317
+### License text 330
+
+Packages: sysinfo@0.40.5
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2015 Guillaume Gomez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### License text 331
 
 Packages: system-configuration-sys@0.6.0, system-configuration@0.7.0
 
@@ -19464,7 +19891,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 318
+### License text 332
 
 Packages: tao@0.37.2
 
@@ -19489,7 +19916,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tao.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 319
+### License text 333
 
 Packages: tao-macros@0.1.4
 
@@ -19517,7 +19944,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 320
+### License text 334
 
 Packages: tao-macros@0.1.4
 
@@ -19543,7 +19970,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tao.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 321
+### License text 335
 
 Packages: tar@0.4.46
 
@@ -19575,7 +20002,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 322
+### License text 336
 
 Packages: @tauri-apps/api@2.12.4, tauri-build@2.7.6, tauri-codegen@2.7.6, tauri-macros@2.7.6, tauri-plugin-autostart@2.7.0, tauri-plugin-dialog@2.8.4, tauri-plugin-fs@2.7.1, tauri-plugin-notification@2.8.1, tauri-plugin-updater@2.14.1, tauri-runtime-wry@2.12.5, tauri-runtime@2.12.4, tauri-utils@2.10.4, tauri-winrt-notification@0.8.1, tauri@2.12.7
 
@@ -19603,7 +20030,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 323
+### License text 337
 
 Packages: tauri-plugin@2.7.2
 
@@ -19614,7 +20041,7 @@ Source: https://github.com/tauri-apps/tauri
 No standalone licence file was supplied by this package.
 ```
 
-### License text 324
+### License text 338
 
 Packages: tauri-plugin-autostart@2.7.0, tauri-plugin-dialog@2.8.4, tauri-plugin-fs@2.7.1, tauri-plugin-notification@2.8.1, tauri-plugin-single-instance@2.5.5, tauri-plugin-updater@2.14.1
 
@@ -19641,7 +20068,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tauri.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 325
+### License text 339
 
 Packages: tauri-plugin-single-instance@2.5.5
 
@@ -19669,7 +20096,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 326
+### License text 340
 
 Packages: tauri-winres@0.3.7
 
@@ -19704,7 +20131,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 327
+### License text 341
 
 Packages: tauri-winrt-notification@0.8.1
 
@@ -19730,7 +20157,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/winrt-notification.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 328
+### License text 342
 
 Packages: tempfile@3.27.0, xattr@1.7.0
 
@@ -19762,7 +20189,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 329
+### License text 343
 
 Packages: tendril@0.5.1
 
@@ -19794,7 +20221,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 330
+### License text 344
 
 Packages: time-core@0.1.9, time-macros@0.2.32, time@0.3.55
 
@@ -19820,7 +20247,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 331
+### License text 345
 
 Packages: tokio-util@0.7.20, tokio@1.54.1
 
@@ -19848,7 +20275,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 332
+### License text 346
 
 Packages: tokio-macros@2.7.2
 
@@ -19877,7 +20304,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 333
+### License text 347
 
 Packages: tokio-rustls@0.26.6
 
@@ -20085,7 +20512,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 334
+### License text 348
 
 Packages: tokio-rustls@0.26.6
 
@@ -20117,7 +20544,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 335
+### License text 349
 
 Packages: tokio-tungstenite@0.29.0
 
@@ -20144,7 +20571,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 336
+### License text 350
 
 Packages: tower-layer@0.3.3, tower-service@0.3.3, tower@0.5.3
 
@@ -20176,7 +20603,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 337
+### License text 351
 
 Packages: tower-http@0.6.11
 
@@ -20208,7 +20635,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 338
+### License text 352
 
 Packages: tracing-appender@0.2.5, tracing-attributes@0.1.31, tracing-core@0.1.36, tracing-log@0.2.0, tracing-subscriber@0.3.23, tracing@0.1.44
 
@@ -20240,7 +20667,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 339
+### License text 353
 
 Packages: tray-icon@0.25.1
 
@@ -20266,7 +20693,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tray-icon.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 340
+### License text 354
 
 Packages: try-lock@0.2.5
 
@@ -20293,7 +20720,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 341
+### License text 355
 
 Packages: ts-rs@12.0.1
 
@@ -20442,7 +20869,7 @@ The Minimum Supported Rust Version for this crate is 1.88.0
 License: MIT
 ````
 
-### License text 342
+### License text 356
 
 Packages: ts-rs-macros@12.0.1
 
@@ -20453,7 +20880,7 @@ Source: https://github.com/Aleph-Alpha/ts-rs
 No standalone licence file was supplied by this package.
 ```
 
-### License text 343
+### License text 357
 
 Packages: tungstenite@0.29.0
 
@@ -20480,7 +20907,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 344
+### License text 358
 
 Packages: typenum@1.20.1
 
@@ -20488,7 +20915,7 @@ Packages: typenum@1.20.1
 MIT OR Apache-2.0
 ```
 
-### License text 345
+### License text 359
 
 Packages: typenum@1.20.1
 
@@ -20696,7 +21123,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 346
+### License text 360
 
 Packages: typenum@1.20.1
 
@@ -20724,7 +21151,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 347
+### License text 361
 
 Packages: uds_windows@1.2.1
 
@@ -20752,9 +21179,9 @@ MIT License
     SOFTWARE
 ```
 
-### License text 348
+### License text 362
 
-Packages: unicode-ident@1.0.27
+Packages: unicode-ident@1.0.27, unicode-normalization@0.1.26
 
 ```text
 UNICODE LICENSE V3
@@ -20798,9 +21225,9 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
-### License text 349
+### License text 363
 
-Packages: unicode-segmentation@1.13.3
+Packages: unicode-normalization@0.1.26, unicode-segmentation@1.13.3
 
 ```text
 Licensed under the Apache License, Version 2.0
@@ -20812,7 +21239,39 @@ notice may not be copied, modified, or distributed except
 according to those terms.
 ```
 
-### License text 350
+### License text 364
+
+Packages: universal-hash@0.5.1
+
+```text
+Copyright (c) 2019-2020 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 365
 
 Packages: untrusted@0.9.0
 
@@ -20832,7 +21291,7 @@ Packages: untrusted@0.9.0
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### License text 351
+### License text 366
 
 Packages: ureq@3.5.0
 
@@ -20860,7 +21319,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 352
+### License text 367
 
 Packages: ureq-proto@0.6.5
 
@@ -20874,7 +21333,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 353
+### License text 368
 
 Packages: urlpattern@0.6.0
 
@@ -20902,7 +21361,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 354
+### License text 369
 
 Packages: utf_types@1.0.0
 
@@ -20929,7 +21388,7 @@ Test code is dedicated to the Public Domain when so designated (see
 the individual files for PD/CC0-dedicated sections).
 ```
 
-### License text 355
+### License text 370
 
 Packages: utf8_iter@1.1.0, utf_types@1.0.0
 
@@ -20961,7 +21420,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 356
+### License text 371
 
 Packages: utf8_iter@1.1.0
 
@@ -21010,7 +21469,7 @@ licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 <LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
 ```
 
-### License text 357
+### License text 372
 
 Packages: uuid@1.29.0
 
@@ -21043,7 +21502,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 358
+### License text 373
 
 Packages: valuable@0.1.1
 
@@ -21069,7 +21528,7 @@ for inclusion in Valuable by you, shall be licensed as MIT, without any addition
 terms or conditions.
 ```
 
-### License text 359
+### License text 374
 
 Packages: vcpkg@0.2.15
 
@@ -21101,7 +21560,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 360
+### License text 375
 
 Packages: version_check@0.9.5
 
@@ -21127,7 +21586,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 361
+### License text 376
 
 Packages: version-compare@0.2.1
 
@@ -21153,7 +21612,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 362
+### License text 377
 
 Packages: vswhom-sys@0.1.3, vswhom@0.1.0
 
@@ -21181,7 +21640,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 363
+### License text 378
 
 Packages: want@0.3.2
 
@@ -21207,7 +21666,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 364
+### License text 379
 
 Packages: web-time@1.1.0
 
@@ -21415,7 +21874,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 365
+### License text 380
 
 Packages: web-time@1.1.0
 
@@ -21443,7 +21902,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 366
+### License text 381
 
 Packages: webkit2gtk@2.0.2
 
@@ -21470,7 +21929,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 367
+### License text 382
 
 Packages: webkit2gtk-sys@2.0.2
 
@@ -21495,7 +21954,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 368
+### License text 383
 
 Packages: webpki-root-certs@1.0.11, webpki-roots@1.0.11
 
@@ -21563,7 +22022,7 @@ of Data, including for example machine learning models and models'
 insights.
 ```
 
-### License text 369
+### License text 384
 
 Packages: webview2-com@0.39.1
 
@@ -21599,7 +22058,7 @@ There are also some utilities for dealing with `PWSTR` in/out-params that may be
 The Windows crate requires a Windows Metadata (`winmd`) file describing the API. The one used in this crate was generated with the [webview2-win32md](https://github.com/wravery/webview2-win32md) project. This crate needs it to use the `#[implement]` macro from the Windows crate.
 ````
 
-### License text 370
+### License text 385
 
 Packages: webview2-com-macros@0.8.1
 
@@ -21616,7 +22075,7 @@ This crate implements macros which generate callback implementations for WebView
 This crate is only intended for use in [webview2-com](https://crates.io/crates/webview2-com).
 ```
 
-### License text 371
+### License text 386
 
 Packages: webview2-com-sys@0.39.1
 
@@ -21633,7 +22092,7 @@ This crate implements unsafe Rust bindings for the [WebView2](https://aka.ms/web
 This crate has a friendlier wrapper in [webview2-com](https://crates.io/crates/webview2-com).
 ```
 
-### License text 372
+### License text 387
 
 Packages: win32-min@0.1.3, windows-token@0.2.1
 
@@ -21661,7 +22120,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 373
+### License text 388
 
 Packages: winapi@0.3.9
 
@@ -21687,7 +22146,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 374
+### License text 389
 
 Packages: winapi-i686-pc-windows-gnu@0.4.0
 
@@ -21698,7 +22157,7 @@ Source: https://github.com/retep998/winapi-rs
 No standalone licence file was supplied by this package.
 ```
 
-### License text 375
+### License text 390
 
 Packages: winapi-x86_64-pc-windows-gnu@0.4.0
 
@@ -21709,7 +22168,7 @@ Source: https://github.com/retep998/winapi-rs
 No standalone licence file was supplied by this package.
 ```
 
-### License text 376
+### License text 391
 
 Packages: window-vibrancy@0.8.1
 
@@ -21737,7 +22196,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 377
+### License text 392
 
 Packages: window-vibrancy@0.8.1
 
@@ -21763,9 +22222,9 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/window-vibrancy.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 378
+### License text 393
 
-Packages: windows-collections@0.3.2, windows-core@0.62.2, windows-future@0.3.2, windows-implement@0.60.2, windows-interface@0.59.3, windows-link@0.2.1, windows-numerics@0.3.1, windows-registry@0.6.1, windows-result@0.4.1, windows-strings@0.5.1, windows-sys@0.45.0, windows-sys@0.52.0, windows-sys@0.61.2, windows-targets@0.42.2, windows-targets@0.52.6, windows-threading@0.2.1, windows-version@0.1.7, windows@0.62.2, windows_aarch64_gnullvm@0.42.2, windows_aarch64_gnullvm@0.52.6, windows_aarch64_msvc@0.42.2, windows_aarch64_msvc@0.52.6, windows_i686_gnu@0.42.2, windows_i686_gnu@0.52.6, windows_i686_gnullvm@0.52.6, windows_i686_msvc@0.42.2, windows_i686_msvc@0.52.6, windows_x86_64_gnu@0.42.2, windows_x86_64_gnu@0.52.6, windows_x86_64_gnullvm@0.42.2, windows_x86_64_gnullvm@0.52.6, windows_x86_64_msvc@0.42.2, windows_x86_64_msvc@0.52.6
+Packages: windows-collections@0.3.2, windows-core@0.62.2, windows-future@0.3.2, windows-implement@0.60.2, windows-interface@0.59.3, windows-link@0.101.0, windows-link@0.2.1, windows-numerics@0.3.1, windows-registry@0.6.1, windows-result@0.4.1, windows-strings@0.5.1, windows-sys@0.101.0, windows-sys@0.45.0, windows-sys@0.52.0, windows-sys@0.61.2, windows-targets@0.42.2, windows-targets@0.52.6, windows-threading@0.2.1, windows-version@0.1.7, windows@0.62.2, windows_aarch64_gnullvm@0.42.2, windows_aarch64_gnullvm@0.52.6, windows_aarch64_msvc@0.42.2, windows_aarch64_msvc@0.52.6, windows_i686_gnu@0.42.2, windows_i686_gnu@0.52.6, windows_i686_gnullvm@0.52.6, windows_i686_msvc@0.42.2, windows_i686_msvc@0.52.6, windows_x86_64_gnu@0.42.2, windows_x86_64_gnu@0.52.6, windows_x86_64_gnullvm@0.42.2, windows_x86_64_gnullvm@0.52.6, windows_x86_64_msvc@0.42.2, windows_x86_64_msvc@0.52.6
 
 ```text
 Apache License
@@ -21971,9 +22430,9 @@ Apache License
    limitations under the License.
 ```
 
-### License text 379
+### License text 394
 
-Packages: @types/estree@1.0.9, windows-collections@0.3.2, windows-core@0.62.2, windows-future@0.3.2, windows-implement@0.60.2, windows-interface@0.59.3, windows-link@0.2.1, windows-numerics@0.3.1, windows-registry@0.6.1, windows-result@0.4.1, windows-strings@0.5.1, windows-sys@0.45.0, windows-sys@0.52.0, windows-sys@0.61.2, windows-targets@0.42.2, windows-targets@0.52.6, windows-threading@0.2.1, windows-version@0.1.7, windows@0.62.2, windows_aarch64_gnullvm@0.42.2, windows_aarch64_gnullvm@0.52.6, windows_aarch64_msvc@0.42.2, windows_aarch64_msvc@0.52.6, windows_i686_gnu@0.42.2, windows_i686_gnu@0.52.6, windows_i686_gnullvm@0.52.6, windows_i686_msvc@0.42.2, windows_i686_msvc@0.52.6, windows_x86_64_gnu@0.42.2, windows_x86_64_gnu@0.52.6, windows_x86_64_gnullvm@0.42.2, windows_x86_64_gnullvm@0.52.6, windows_x86_64_msvc@0.42.2, windows_x86_64_msvc@0.52.6
+Packages: @types/estree@1.0.9, windows-collections@0.3.2, windows-core@0.62.2, windows-future@0.3.2, windows-implement@0.60.2, windows-interface@0.59.3, windows-link@0.101.0, windows-link@0.2.1, windows-numerics@0.3.1, windows-registry@0.6.1, windows-result@0.4.1, windows-strings@0.5.1, windows-sys@0.101.0, windows-sys@0.45.0, windows-sys@0.52.0, windows-sys@0.61.2, windows-targets@0.42.2, windows-targets@0.52.6, windows-threading@0.2.1, windows-version@0.1.7, windows@0.62.2, windows_aarch64_gnullvm@0.42.2, windows_aarch64_gnullvm@0.52.6, windows_aarch64_msvc@0.42.2, windows_aarch64_msvc@0.52.6, windows_i686_gnu@0.42.2, windows_i686_gnu@0.52.6, windows_i686_gnullvm@0.52.6, windows_i686_msvc@0.42.2, windows_i686_msvc@0.52.6, windows_x86_64_gnu@0.42.2, windows_x86_64_gnu@0.52.6, windows_x86_64_gnullvm@0.42.2, windows_x86_64_gnullvm@0.52.6, windows_x86_64_msvc@0.42.2, windows_x86_64_msvc@0.52.6
 
 ```text
 MIT License
@@ -21999,7 +22458,7 @@ MIT License
     SOFTWARE
 ```
 
-### License text 380
+### License text 395
 
 Packages: winnow@0.5.40, winnow@1.0.4
 
@@ -22024,7 +22483,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 381
+### License text 396
 
 Packages: winreg@0.56.0
 
@@ -22050,7 +22509,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 382
+### License text 397
 
 Packages: wry@0.57.1
 
@@ -22078,7 +22537,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 383
+### License text 398
 
 Packages: wry@0.57.1
 
@@ -22105,7 +22564,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/wry.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 384
+### License text 399
 
 Packages: yasna@0.6.0
 
@@ -22119,9 +22578,9 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 385
+### License text 400
 
-Packages: zbus@5.19.0, zbus@6.2.0, zbus_macros@5.19.0, zbus_macros@6.2.0, zbus_names@4.3.5, zbus_utils@6.1.0, zvariant@5.15.1, zvariant_derive@5.15.1
+Packages: zbus@5.19.2, zbus@6.10.0, zbus_macros@5.19.2, zbus_macros@6.11.1, zbus_names@4.3.5, zbus_utils@6.2.2, zvariant@5.15.2, zvariant_derive@5.15.1
 
 ```text
 Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
@@ -22151,9 +22610,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 386
+### License text 401
 
-Packages: zcheapstr@1.2.0
+Packages: zcheapstr@1.4.0
 
 ```text
 Copyright (c) 2026 Zeeshan Ali Khan & zcheapstr contributors
@@ -22183,7 +22642,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 387
+### License text 402
 
 Packages: zerocopy-derive@0.8.64, zerocopy@0.8.64
 
@@ -22391,7 +22850,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 388
+### License text 403
 
 Packages: zerocopy-derive@0.8.64, zerocopy@0.8.64
 
@@ -22422,7 +22881,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### License text 389
+### License text 404
 
 Packages: zerocopy-derive@0.8.64, zerocopy@0.8.64
 
@@ -22454,7 +22913,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 390
+### License text 405
 
 Packages: zeroize@1.9.1
 
@@ -22486,7 +22945,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 391
+### License text 406
 
 Packages: zlib-rs@0.6.8
 
@@ -22512,9 +22971,41 @@ freely, subject to the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### License text 392
+### License text 407
 
-Packages: zruntime@0.2.1
+Packages: zocket@0.2.3, zocket@0.3.0
+
+```text
+Copyright (c) 2026 Zeeshan Ali Khan & zocket contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### License text 408
+
+Packages: zruntime@0.3.1
 
 ```text
 Copyright (c) 2026 Zeeshan Ali Khan & zruntime contributors
@@ -22543,14 +23034,15 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
-The broadcast channel (`src/broadcast.rs`), its tests (`src/tests/broadcast.rs`) and its
-benchmark (`benches/broadcast.rs`) come from the async-broadcast crate
-(https://github.com/smol-rs/async-broadcast), under the license above and this notice:
+The broadcast channel (`src/broadcast/` and `src/sync/broadcast.rs`), its tests
+(`src/tests/broadcast.rs`) and its benchmark (`benches/broadcast.rs`) come from the
+async-broadcast crate (https://github.com/smol-rs/async-broadcast), under the license above and
+this notice:
 
 Copyright (c) 2020 Yoshua Wuyts, Stjepan Glavina & Zeeshan Ali Khan
 ```
 
-### License text 393
+### License text 409
 
 Packages: @iconify/types@2.0.0
 
@@ -22578,7 +23070,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 394
+### License text 410
 
 Packages: @jridgewell/gen-mapping@0.3.13, @jridgewell/remapping@2.3.5, @jridgewell/sourcemap-codec@1.6.0, @jridgewell/trace-mapping@0.3.31
 
@@ -22604,7 +23096,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 395
+### License text 411
 
 Packages: @jridgewell/resolve-uri@3.1.2
 
@@ -22630,7 +23122,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 396
+### License text 412
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22640,7 +23132,7 @@ declare const data: IconifyIcon;
 export default data;
 ```
 
-### License text 397
+### License text 413
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22653,7 +23145,7 @@ const data = {
 export default data;
 ```
 
-### License text 398
+### License text 414
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22666,7 +23158,7 @@ const data = {
 export default data;
 ```
 
-### License text 399
+### License text 415
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22679,7 +23171,7 @@ const data = {
 export default data;
 ```
 
-### License text 400
+### License text 416
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22692,7 +23184,7 @@ const data = {
 export default data;
 ```
 
-### License text 401
+### License text 417
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22705,7 +23197,7 @@ const data = {
 export default data;
 ```
 
-### License text 402
+### License text 418
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22718,7 +23210,7 @@ const data = {
 export default data;
 ```
 
-### License text 403
+### License text 419
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22731,7 +23223,7 @@ const data = {
 export default data;
 ```
 
-### License text 404
+### License text 420
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22744,7 +23236,7 @@ const data = {
 export default data;
 ```
 
-### License text 405
+### License text 421
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22757,7 +23249,7 @@ const data = {
 export default data;
 ```
 
-### License text 406
+### License text 422
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22770,7 +23262,7 @@ const data = {
 export default data;
 ```
 
-### License text 407
+### License text 423
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22783,7 +23275,7 @@ const data = {
 export default data;
 ```
 
-### License text 408
+### License text 424
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22796,7 +23288,7 @@ const data = {
 export default data;
 ```
 
-### License text 409
+### License text 425
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22809,7 +23301,7 @@ const data = {
 export default data;
 ```
 
-### License text 410
+### License text 426
 
 Packages: @ktibow/iconset-material-symbols@0.0.1764827375
 
@@ -22822,7 +23314,7 @@ const data = {
 export default data;
 ```
 
-### License text 411
+### License text 427
 
 Packages: @ktibow/material-color-utilities-nightly@0.4.01772748028000
 
@@ -23019,7 +23511,7 @@ Apache License
    limitations under the License.
 ```
 
-### License text 412
+### License text 428
 
 Packages: @sveltejs/acorn-typescript@1.0.13
 
@@ -23048,7 +23540,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### License text 413
+### License text 429
 
 Packages: @tauri-apps/api@2.12.4
 
@@ -23075,7 +23567,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tauri.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-### License text 414
+### License text 430
 
 Packages: acorn@8.19.0
 
@@ -23103,7 +23595,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### License text 415
+### License text 431
 
 Packages: aria-query@5.3.1, axobject-query@4.1.0
 
@@ -23311,7 +23803,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### License text 416
+### License text 432
 
 Packages: clsx@2.1.1
 
@@ -23327,7 +23819,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 417
+### License text 433
 
 Packages: devalue@5.9.4
 
@@ -23341,7 +23833,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 418
+### License text 434
 
 Packages: esm-env@1.2.2
 
@@ -23355,7 +23847,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 419
+### License text 435
 
 Packages: esrap@2.4.0
 
@@ -23369,7 +23861,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 420
+### License text 436
 
 Packages: is-reference@3.0.3
 
@@ -23442,7 +23934,7 @@ references.forEach(node => console.log(node.name)); // a, b
 MIT
 ````
 
-### License text 421
+### License text 437
 
 Packages: locate-character@3.0.0
 
@@ -23520,7 +24012,7 @@ There's also an `offsetColumn` option which is less useful in real-world situati
 MIT
 ````
 
-### License text 422
+### License text 438
 
 Packages: m3-svelte@7.2.1
 
@@ -24377,7 +24869,7 @@ Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
 ```
 
-### License text 423
+### License text 439
 
 Packages: magic-string@0.30.21
 
@@ -24391,7 +24883,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 424
+### License text 440
 
 Packages: svelte@5.57.3
 
@@ -24405,7 +24897,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### License text 425
+### License text 441
 
 Packages: zimmerframe@1.1.5
 

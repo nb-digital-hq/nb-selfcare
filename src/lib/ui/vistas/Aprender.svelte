@@ -1,10 +1,13 @@
 <script lang="ts">
   import * as ipc from '#lib/core/ipc/escritorio.ts';
   import { Recurso } from '#lib/core/recurso.svelte.ts';
-  import { textos } from '#lib/i18n/index.ts';
+  import { baseDeEjercicio } from '#lib/core/sesiones/ejercicios.ts';
+  import { textosExperiencias as x } from '#lib/i18n/experiencias/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import Icon from '#lib/ui/Icon.svelte';
+  import Boton from '#lib/ui/Boton.svelte';
+  import FiguraViva from '#lib/ui/experiencias/FiguraViva.svelte';
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import MapaCorporal from '#lib/ui/escritorio/MapaCorporal.svelte';
 
@@ -22,6 +25,19 @@
   });
   const nombres = $derived(t.zonas as Record<ipc.Zona, string>);
   const guia = $derived(t.aprender.guias[zona]);
+  /** Primero los que la figura sabe enseñar y no necesitan nada; ninguno más de seis. */
+  const elegidos = $derived.by(() => {
+    const peso = (e: ipc.Ejercicio) =>
+      (baseDeEjercicio(e.id) ? 0 : 4) +
+      // Colgarse de una barra no es para empezar, por mucho que el catálogo lo diga.
+      (baseDeEjercicio(e.id) === 'dominada' ? 6 : 0) +
+      (e.categoria === 'strength' ? 0 : 1) +
+      (e.equipo === null || e.equipo === 'body only' ? 0 : 1);
+    return [...(recomendados.datos ?? [])].sort((a, b) => peso(a) - peso(b)).slice(0, 6);
+  });
+  let visto = $state<string | null>(null);
+  const actual = $derived(elegidos.find((e) => e.id === visto) ?? elegidos[0]);
+  const base = $derived(actual ? baseDeEjercicio(actual.id) : null);
 </script>
 
 <div class="explorador">
@@ -57,12 +73,29 @@
       reintentar={() => void cargar(zona)}
     />
     {#if recomendados.datos?.length === 0}<p class="ayuda">{t.aprender.sinEjercicios}</p>{/if}
-    <ul class="ejercicios">
-      {#each (recomendados.datos ?? []).slice(0, 6) as e (e.id)}<li>
-          <span class="icono-ej" aria-hidden="true"><Icon nombre="pesa" tamano={16} /></span
-          >{e.nombre}
-        </li>{/each}
-    </ul>
+    <div class="demostracion">
+      {#if actual}
+        <figure class="escenario">
+          <div class="dibujo">
+            {#if base}<FiguraViva {base} />{:else}<Icon nombre="pesa" tamano={64} />{/if}
+          </div>
+          <figcaption aria-live="polite">
+            <strong>{actual.nombre}</strong>
+            <small>{actual.zonas.map((z) => nombres[z]).join(' · ')}</small>
+          </figcaption>
+        </figure>
+      {/if}
+      <ul class="ejercicios">
+        {#each elegidos as e (e.id)}<li>
+            <Boton
+              class={e.id === actual?.id ? 'ejercicio activo' : 'ejercicio'}
+              aria-pressed={e.id === actual?.id}
+              title={x.guia.ver(e.nombre)}
+              onclick={() => (visto = e.id)}>{e.nombre}</Boton
+            >
+          </li>{/each}
+      </ul>
+    </div>
     <a class="enlace-discreto" href="/cuerpo?vista=rutinas"
       >{t.aprender.armaRutina}<Icon nombre="derecha" tamano={16} /></a
     >
@@ -116,32 +149,59 @@
     margin-top: 0.2rem;
     color: var(--m3c-primary);
   }
-  .ejercicios {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  .demostracion {
     display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--sc-espacio-4);
+    align-items: stretch;
+    margin-bottom: var(--sc-espacio-4);
+  }
+  .escenario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sc-espacio-2);
+    margin: 0;
+    padding: var(--sc-espacio-3);
+    border-radius: var(--nb-radio-tarjeta);
+    background: var(--m3c-surface-container);
+    text-align: center;
+  }
+  .dibujo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    color: var(--m3c-on-surface-variant);
+  }
+  figcaption {
+    display: grid;
+  }
+  figcaption small {
+    color: var(--m3c-on-surface-variant);
+  }
+  .ejercicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    align-content: start;
+    gap: var(--sc-espacio-2);
     margin: 0;
     padding: 0;
     list-style: none;
-    gap: var(--sc-espacio-2);
   }
-  .ejercicios li {
-    display: flex;
-    align-items: center;
-    gap: var(--sc-espacio-2);
-    padding: var(--sc-espacio-2) var(--sc-espacio-3);
-    border-radius: var(--sc-radio-md);
+  .ejercicios :global(.ejercicio) {
+    justify-content: flex-start;
+    width: 100%;
+    height: auto;
+    min-height: 3rem;
     background: var(--m3c-surface-container);
-    font-weight: 600;
+    text-align: left;
+    white-space: normal;
   }
-  .icono-ej {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--sc-radio-pleno);
+  .ejercicios :global(.ejercicio.activo) {
     background: var(--m3c-primary-container);
     color: var(--m3c-on-primary-container);
+  }
+  :global(.carcasa[data-ancho='compacto']) .demostracion {
+    grid-template-columns: minmax(0, 1fr);
   }
   .comida-limpia {
     container: fichas / inline-size;
@@ -170,13 +230,6 @@
   }
   :global(.carcasa:not([data-ancho='amplio'])) .explorador {
     grid-template-columns: 1fr;
-  }
-  .claves {
-    display: flex;
-    flex-direction: column;
-  }
-  .explorador > :global(.panel) {
-    margin-bottom: 0;
   }
   :global(.carcasa:not([data-ancho='compacto'])) .fichas {
     grid-template-columns: repeat(2, minmax(0, 1fr));

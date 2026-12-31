@@ -8,6 +8,8 @@
   import { precargarFotoPerfil } from '#lib/core/foto-perfil.svelte.ts';
   import { resumen, actualizarResumen } from '#lib/core/resumen.svelte.ts';
   import { escuchar, type AvisoEscritorio } from '#lib/core/ipc/index.ts';
+  import type { DestinoSuite } from '#lib/bindings/index.ts';
+  import { buscarAlimentos, fijarBusquedaContextual } from '#lib/core/busqueda.svelte.ts';
   import { rutaGuardadaValida, rutaDeArranque } from '#lib/core/navegacion.ts';
   import { notificar } from '#lib/core/notificaciones.svelte.ts';
   import { textos } from '#lib/i18n/index.ts';
@@ -98,6 +100,15 @@
     void pantalla.sincronizar();
     suscribir<string>('avisos:empezar', () => {
       void goto('/cuidado');
+    });
+    // NB Hub (tablero o NB Spotlight) pide abrir una sección: el runtime ya la validó
+    // contra su lista cerrada; aquí solo se aceptan rutas internas simples.
+    suscribir<DestinoSuite>('suite:abrir', (d) => {
+      if (!/^\/[a-z]*$/.test(d.ruta)) return;
+      if (d.busqueda && d.alcance === 'alimentos') buscarAlimentos(d.busqueda);
+      else if (d.busqueda && (d.alcance === 'recetas' || d.alcance === 'ejercicios'))
+        fijarBusquedaContextual(d.alcance, d.busqueda);
+      void goto(d.ruta);
     });
     void (async () => {
       try {
@@ -220,6 +231,8 @@
   }
   .lateral-contenedor {
     grid-area: lateral;
+    /* La barra se mide a sí misma: con poca altura aprieta los destinos. */
+    container: lateral / size;
     min-height: 0;
   }
   .superior-contenedor {

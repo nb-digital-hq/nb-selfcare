@@ -33,7 +33,7 @@ describe('texto de un movimiento del historial', () => {
   it('la tensión, la cintura y la intensidad del entrenamiento se leen con sus rótulos', () => {
     expect(valorMovimiento({ ...base, tipo: 'signo', valor: 118, detalle: '76.0' })).toBe('118/76');
     expect(valorMovimiento({ ...base, tipo: 'peso', valor: 79.4, detalle: 'waist:84.5' })).toBe(
-      '79,4 · Cintura 84,5'
+      '79,4 kg · Cintura 84,5'
     );
     expect(valorMovimiento({ ...base, valor: null })).toBe('—');
     expect(valorMovimiento({ ...base, valor: 45, detalle: 'moderate' })).toBe('45 min · Moderada');

@@ -48,6 +48,10 @@ pub struct Hoy {
 ///
 /// [`crate::error::ScError::StorageFailure`] si una consulta falla.
 pub fn hoy(db: &BaseDeDatos) -> ScResult<Hoy> {
+    // «Leer» lo marca NB Books (función opcional): cuenta como un hábito más del día.
+    // Se lee antes de tomar la conexión de la lectura coherente: consulta su
+    // preferencia con otra del pool, y anidarlas podría esperar por sí misma.
+    let leer = crate::puentes::lectura_books(db);
     let ahora = fechas::ahora();
     let dia = fechas::clave(ahora.date());
     // Una sola conexión y una sola foto de la base para todo el panel: antes eran
@@ -142,8 +146,10 @@ pub fn hoy(db: &BaseDeDatos) -> ScResult<Hoy> {
         sesiones: cuidado::sesiones_de_hoy(&tx)?,
         diario: diario::entradas(&tx, 1)?.into_iter().find(|e| e.dia == dia),
         cafeina: Some(diario::cafeina(&tx)?),
-        habitos_hechos: habitos.iter().filter(|h| h.toca_hoy && h.hecho_hoy).count() as i64,
-        habitos_del_dia: habitos.iter().filter(|h| h.toca_hoy).count() as i64,
+        habitos_hechos: habitos.iter().filter(|h| h.toca_hoy && h.hecho_hoy).count() as i64
+            + i64::from(leer.as_ref().is_some_and(|l| l.hecho)),
+        habitos_del_dia: habitos.iter().filter(|h| h.toca_hoy).count() as i64
+            + i64::from(leer.is_some()),
         tendencia_7: peso
             .zip(tendencia_antes)
             .map(|((_, t), a)| crate::formulas::fijo(t - a, 2)),

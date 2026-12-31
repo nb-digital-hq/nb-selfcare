@@ -8,7 +8,7 @@
       // Semana, tendencias e historial se mudaron a Análisis.
       return guardada && !['semana', 'tendencias', 'historial'].includes(guardada)
         ? guardada
-        : 'objetivos';
+        : 'tu';
     },
     set vista(valor: string) {
       estadoVistas.recordarPestana('perfil', valor);
@@ -17,6 +17,8 @@
 </script>
 
 <script lang="ts">
+  import { textosExperiencias as x } from '#lib/i18n/experiencias/index.ts';
+  import PerfilTu from '#lib/ui/escritorio/PerfilTu.svelte';
   import IdentidadPerfil from '#lib/ui/escritorio/IdentidadPerfil.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import Boton from '#lib/ui/Boton.svelte';
@@ -28,27 +30,26 @@
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { diaLocal, numero } from '#lib/core/dia.ts';
+  import { mezclarBorrador } from '#lib/core/borrador.ts';
+  import { pasoDe } from '#lib/core/paso.ts';
   import Secciones from '#lib/ui/Secciones.svelte';
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
-  const modulos = [
-    ['treatments', 'tratamientos'],
-    ['pelvic_floor', 'sueloPelvico'],
-    ['active_breaks', 'pausas'],
-    ['symptoms', 'sintomas'],
-    ['checkups', 'chequeos'],
-    ['habits', 'habitos'],
-    ['substances', 'consumo'],
-    ['quit', 'libre']
-  ] as const;
   const acciones = new Acciones();
   const ciclo = new Recurso<ipc.Ciclo | null>();
-  const SECCIONES = ['objetivos', 'salud', 'macros', 'ciclo', 'plan', 'importar'];
+  const anio = new Recurso<ipc.Anio>();
+  $effect(() => {
+    void cambios.version;
+    void anio.cargar(() => ipc.anio(new Date().getFullYear()));
+    return () => anio.cancelar();
+  });
+  const SECCIONES = ['tu', 'objetivos', 'salud', 'macros', 'ciclo', 'plan', 'importar'];
   const pedida = page.url.searchParams.get('vista') ?? page.url.searchParams.get('seccion');
   let vista = $state(pedida && SECCIONES.includes(pedida) ? pedida : memoria.vista);
   $effect(() => {
     memoria.vista = vista;
   });
   const secciones = $derived([
+    { id: 'tu', titulo: x.perfil.tu },
     { id: 'objetivos', titulo: textos.ui.datosObjetivos },
     { id: 'salud', titulo: textos.ui.saludDispositivos },
     { id: 'macros', titulo: textos.ui.macrosManuales },
@@ -57,29 +58,29 @@
     { id: 'importar', titulo: textos.nav.importar }
   ]);
   $effect(() => {
-    if (vista === 'ciclo' && resumen.datos && !resumen.datos.perfil?.cicloActivo) vista = 'salud';
+    if (vista === 'ciclo' && resumen.datos && !resumen.datos.perfil?.cicloActivo) vista = 'tu';
   });
   let cambio = $state<ipc.CambioPerfil>({});
   let inicio = $state(diaLocal());
   let largo = $state(28);
-  let kcal = $state(2000);
-  let proteina = $state(100);
-  let carbohidratos = $state(250);
-  let grasa = $state(65);
+  let macros = $state({ kcal: 2000, proteina: 100, carbohidratos: 250, grasa: 65 });
+  /** El perfil confirmado del que parte cada borrador; no se pinta. */
+  let baseCambio: ipc.CambioPerfil | null = null;
+  let baseMacros: typeof macros | null = null;
   /*
    * El formulario se rellena con el perfil confirmado y se vuelve a rellenar
    * cuando llega otro (un `datos:cambio` desde el teléfono, una restauración o el
    * propio guardado): cada lectura del resumen trae un objeto nuevo. No depende de
    * `cambios.version`, que llega antes que el resumen y repintaría un instante los
-   * valores anteriores. Antes lo hacía remontar toda la vista con `{#key}` en la
-   * carcasa; ahora solo se reescribe este borrador.
+   * valores anteriores. El resumen también se relee al volver a la ventana, así que
+   * solo se renuevan los campos sin tocar: reescribirlos todos borraba lo escrito.
    */
   $effect(() => {
     const p = resumen.datos?.perfil;
+    const metas = resumen.datos?.metas;
     if (!p) return;
     untrack(() => {
-      cambio = {
-        modulos: [...p.modulos],
+      const confirmado: ipc.CambioPerfil = {
         aparatos: [...p.aparatos],
         nombre: p.nombre,
         alturaCm: p.alturaCm,
@@ -90,12 +91,23 @@
         suenoMetaH: p.suenoMetaH,
         arquetipo: p.arquetipo,
         fase: p.fase,
-        cicloActivo: p.cicloActivo,
-        ayunoActivo: p.ayunoActivo,
         antecedentesTca: p.antecedentesTca,
         tomaHipoglucemiantes: p.tomaHipoglucemiantes,
         avisosDiscretos: p.avisosDiscretos
       };
+      cambio = mezclarBorrador($state.snapshot(cambio), baseCambio, confirmado);
+      baseCambio = confirmado;
+      // Lo fijado a mano; si no hay nada fijado, los objetivos calculados de hoy (sin el
+      // ejercicio, que se suma cada día aparte).
+      const vigentes = {
+        kcal: p.kcalAMano ?? (metas ? metas.kcal - metas.ejercicio : macros.kcal),
+        proteina: p.proteinaAMano ?? Math.round(metas?.proteinaG ?? macros.proteina),
+        carbohidratos:
+          p.carbohidratosAMano ?? Math.round(metas?.carbohidratosG ?? macros.carbohidratos),
+        grasa: p.grasaAMano ?? Math.round(metas?.grasaG ?? macros.grasa)
+      };
+      macros = mezclarBorrador($state.snapshot(macros), baseMacros, vigentes);
+      baseMacros = vigentes;
     });
   });
   $effect(() => {
@@ -106,10 +118,12 @@
   });
 </script>
 
-<IdentidadPerfil />
+<IdentidadPerfil dias={anio.datos?.dias.length ?? 0} />
 <Secciones clave="perfil" opciones={secciones} bind:actual={vista} etiqueta={textos.nav.perfil} />
 <div id="perfil-contenido" role="tabpanel" aria-labelledby={`perfil-${vista}`}>
-  {#if vista === 'importar'}{#await import('./Importar.svelte')}<EstadoCarga
+  {#if vista === 'tu'}<PerfilTu
+      totales={anio.datos?.totales ?? []}
+    />{:else if vista === 'importar'}{#await import('./Importar.svelte')}<EstadoCarga
         cargando
         fallo={null}
         reintentar={() => {}}
@@ -131,7 +145,7 @@
               bind:value={cambio.alturaCm}
               min="100"
               max="250"
-              step="0.1"
+              step={pasoDe(cambio.alturaCm, 0.1, 100)}
               required
             /></label
           ><label
@@ -140,7 +154,7 @@
               bind:value={cambio.pesoMetaKg}
               min="25"
               max="350"
-              step="0.1"
+              step={pasoDe(cambio.pesoMetaKg, 0.1, 25)}
               required
             /></label
           ><label
@@ -149,7 +163,7 @@
               bind:value={cambio.ritmoSemanalKg}
               min="-1.5"
               max="1"
-              step="0.1"
+              step={pasoDe(cambio.ritmoSemanalKg, 0.1, -1.5)}
               required
             /></label
           ><label
@@ -158,7 +172,7 @@
               bind:value={cambio.aguaMetaMl}
               min="500"
               max="6000"
-              step="100"
+              step={pasoDe(cambio.aguaMetaMl, 100, 500, 1)}
               required
             /></label
           ><label
@@ -175,7 +189,7 @@
               bind:value={cambio.suenoMetaH}
               min="3"
               max="14"
-              step="0.5"
+              step={pasoDe(cambio.suenoMetaH, 0.5, 3)}
               required
             /></label
           >
@@ -202,51 +216,15 @@
           </div>
         </div>
       {:else}
-        {#each [['cicloActivo', 'ciclo'], ['ayunoActivo', 'habilitarAyuno'], ['antecedentesTca', 'tca'], ['tomaHipoglucemiantes', 'hipoglucemiantes'], ['avisosDiscretos', 'discretos']] as [campo, etiqueta]}<label
+        {#each [['antecedentesTca', 'tca'], ['tomaHipoglucemiantes', 'hipoglucemiantes'], ['avisosDiscretos', 'discretos']] as [campo, etiqueta]}<label
             class="check"
             ><input
               type="checkbox"
               bind:checked={
-                cambio[
-                  campo as
-                    | 'cicloActivo'
-                    | 'ayunoActivo'
-                    | 'antecedentesTca'
-                    | 'tomaHipoglucemiantes'
-                    | 'avisosDiscretos'
-                ]
+                cambio[campo as 'antecedentesTca' | 'tomaHipoglucemiantes' | 'avisosDiscretos']
               }
-            />{textos.ui[
-              etiqueta as 'ciclo' | 'habilitarAyuno' | 'tca' | 'hipoglucemiantes' | 'discretos'
-            ]}</label
+            />{textos.ui[etiqueta as 'tca' | 'hipoglucemiantes' | 'discretos']}</label
           >{/each}
-        <fieldset class="bloque-campo">
-          <legend>{textos.ui.modulos}</legend>
-          <div class="opciones-salud">
-            {#each modulos as [clave, rotulo]}
-              <label class="check"
-                ><input
-                  type="checkbox"
-                  checked={cambio.modulos?.includes(clave) ?? false}
-                  onchange={(e) => {
-                    const resto = (cambio.modulos ?? []).filter((k) => k !== clave);
-                    cambio.modulos = e.currentTarget.checked ? [...resto, clave] : resto;
-                  }}
-                />{textos.ui[
-                  rotulo as
-                    | 'tratamientos'
-                    | 'sueloPelvico'
-                    | 'pausas'
-                    | 'sintomas'
-                    | 'chequeos'
-                    | 'habitos'
-                    | 'consumo'
-                    | 'libre'
-                ]}</label
-              >
-            {/each}
-          </div>
-        </fieldset>
         <fieldset class="bloque-campo">
           <legend>{textos.ui.aparatos}</legend>
           <div class="opciones-salud">
@@ -275,10 +253,10 @@
           void acciones.hacer(() =>
             ipc.perfilCambiar({
               macrosAMano: {
-                kcal,
-                proteinaG: proteina,
-                carbohidratosG: carbohidratos,
-                grasaG: grasa
+                kcal: macros.kcal,
+                proteinaG: macros.proteina,
+                carbohidratosG: macros.carbohidratos,
+                grasaG: macros.grasa
               }
             })
           );
@@ -288,15 +266,15 @@
           <label
             >{textos.ui.kcal}<input
               type="number"
-              bind:value={kcal}
-              min="500"
-              max="10000"
+              bind:value={macros.kcal}
+              min="800"
+              max="6000"
               required
             /></label
           ><label
             >{textos.ui.proteina}<input
               type="number"
-              bind:value={proteina}
+              bind:value={macros.proteina}
               min="0"
               max="1000"
               required
@@ -304,7 +282,7 @@
           ><label
             >{textos.ui.carbohidratos}<input
               type="number"
-              bind:value={carbohidratos}
+              bind:value={macros.carbohidratos}
               min="0"
               max="2000"
               required
@@ -312,7 +290,7 @@
           ><label
             >{textos.ui.grasa}<input
               type="number"
-              bind:value={grasa}
+              bind:value={macros.grasa}
               min="0"
               max="1000"
               required

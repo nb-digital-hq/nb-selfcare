@@ -7,4 +7,8 @@ export type Bloque = { ejercicio: string,
 /**
  * 1 = lunes … 7 = domingo.
  */
-dia: number, series: number, repeticiones: number, descansoS: number, };
+dia: number, series: number, 
+/**
+ * Repeticiones, o segundos en un ejercicio que se sostiene.
+ */
+repeticiones: number, descansoS: number, };

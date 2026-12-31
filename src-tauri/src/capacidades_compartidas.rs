@@ -1,4 +1,4 @@
-//! Registro cerrado de adaptadores reales de SelfCare sobre nb-shared.
+//! Registro cerrado de adaptadores reales de SelfCare sobre `nb-capability`.
 //!
 //! Añadir una capacidad exige propietario, revisión y permiso propios. NB Cloud y NB Turbo
 //! pertenecen exclusivamente a NB Hub: este registro nunca despacha su administración,

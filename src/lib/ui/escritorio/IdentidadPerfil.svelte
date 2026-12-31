@@ -7,7 +7,11 @@
   import { resumen, actualizarResumen } from '#lib/core/resumen.svelte.ts';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
+  import { textosExperiencias as x } from '#lib/i18n/experiencias/index.ts';
   import Icon from '#lib/ui/Icon.svelte';
+
+  /** Días con algo para la persona en este año; sin el dato, la línea dice solo la edad. */
+  let { dias = 0 }: { dias?: number } = $props();
 
   const perfil = $derived(resumen.datos?.perfil ?? null);
   const acciones = new Acciones();
@@ -91,6 +95,9 @@
             ></button
           >
         </h1>
+        <p class="resumen">
+          {[x.perfil.edades(perfil.edad), ...(dias ? [x.anio.diasConAlgo(dias)] : [])].join(' · ')}
+        </p>
       {/if}
     </div>
   </header>
@@ -162,6 +169,10 @@
     margin: 0;
     font-size: var(--sc-texto-2xl);
     line-height: 1.05;
+  }
+  .resumen {
+    margin: 0;
+    color: var(--m3c-on-surface-variant);
   }
   .nombre {
     text-align: left;

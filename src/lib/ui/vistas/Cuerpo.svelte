@@ -12,8 +12,9 @@
   import * as ipc from '#lib/core/ipc/index.ts';
   import { Recurso, Acciones } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { diaLocal, numero } from '#lib/core/dia.ts';
+  import { diaLegible, diaLocal, numero } from '#lib/core/dia.ts';
   import { notificar } from '#lib/core/notificaciones.svelte.ts';
+  import { pasoDe } from '#lib/core/paso.ts';
   import Boton from '#lib/ui/Boton.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import Segmentado from '#lib/ui/Segmentado.svelte';
@@ -47,7 +48,6 @@
   let categoria = $state<ipc.Categoria>('cardio');
   let intensidad = $state<ipc.Intensidad>('moderada');
   let minutos = $state(30);
-  let resultado = $state<ipc.ResultadoPesaje | null>(null);
   let rango = $state(90);
   const datos = $derived(recurso.datos);
   const cargar = () => recurso.cargar(ipc.cuerpoResumen);
@@ -65,10 +65,12 @@
   });
   const serie = $derived((datos?.serie ?? []).filter((p) => p.dia >= desde));
   async function guardarPesaje(valor: number) {
-    resultado = await ipc.cuerpoPesar(valor);
+    const resultado = await ipc.cuerpoPesar(valor);
     confirmarPeso = null;
     peso = undefined;
     registro = null;
+    // El cajón ya está cerrado: dentro de él, este aviso no llegaba a verse.
+    if (resultado.falsaSubida) notificar.informacion(textos.ui.falsaSubida, resultado.falsaSubida);
   }
 </script>
 
@@ -140,7 +142,7 @@
             onchange={(v) => (rango = v)}
           />
         </div>
-        {#if serie.length >= 2}<GraficaPeso
+        {#if serie.length >= 1}<GraficaPeso
             {serie}
             meta={datos.pesoMetaKg}
             etiqueta={textos.ui.tendencia}
@@ -167,7 +169,8 @@
             <h2>{textos.ui.hitos}</h2>
             <div class="hitos">
               {#each datos.hitos.filter((h) => h.logrado) as h}<span class="hito tabular"
-                  >{numero(h.pesoKg, 1)} {textos.unidades.kg} · {h.dia}</span
+                  >{numero(h.pesoKg, 1)}
+                  {textos.unidades.kg}{h.dia ? ` · ${diaLegible(h.dia)}` : ''}</span
                 >{:else}<p class="ayuda">{textos.comun.vacio}</p>{/each}
             </div>
           </section>
@@ -204,12 +207,12 @@
           bind:value={peso}
           min="25"
           max="350"
-          step="0.1"
+          step={pasoDe(peso, 0.1, 25)}
           required
         /></label
       ><Boton type="submit" variante="primario" disabled={acciones.ocupado}
         >{textos.comun.registrar}</Boton
-      >{#if resultado?.falsaSubida}<p class="ayuda">{textos.ui.falsaSubida}</p>{/if}
+      >
     </form></Cajon
   >{/if}
 {#if registro === 'cinta'}<Cajon
@@ -220,9 +223,14 @@
       class="registro-formulario"
       onsubmit={(e) => {
         e.preventDefault();
-        void acciones.hacer(() =>
-          ipc.cuerpoCinta({ cinturaCm: cintura, cuelloCm: cuello, caderaCm: cadera ?? null })
-        );
+        void acciones.hacer(async () => {
+          await ipc.cuerpoCinta({
+            cinturaCm: cintura,
+            cuelloCm: cuello,
+            caderaCm: cadera ?? null
+          });
+          registro = null;
+        });
       }}
     >
       <div class="campos">
@@ -230,7 +238,7 @@
           >{textos.ui.cintura}<input
             type="number"
             bind:value={cintura}
-            min="30"
+            min="40"
             max="250"
             step="0.1"
             required
@@ -239,8 +247,8 @@
           >{textos.ui.cuello}<input
             type="number"
             bind:value={cuello}
-            min="15"
-            max="100"
+            min="20"
+            max="80"
             step="0.1"
             required
           /></label
@@ -248,7 +256,7 @@
           >{textos.ui.cadera}<input
             type="number"
             bind:value={cadera}
-            min="30"
+            min="50"
             max="250"
             step="0.1"
           /></label
@@ -266,7 +274,11 @@
     ><form
       onsubmit={(e) => {
         e.preventDefault();
-        void acciones.hacer(() => ipc.cuerpoEntrenar(categoria, intensidad, minutos));
+        // Se cierra al guardar: con el cajón abierto, pulsar otra vez anotaba dos entrenos.
+        void acciones.hacer(async () => {
+          await ipc.cuerpoEntrenar(categoria, intensidad, minutos);
+          registro = null;
+        });
       }}
     >
       <div class="campos">

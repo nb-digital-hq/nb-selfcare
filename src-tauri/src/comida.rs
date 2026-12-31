@@ -15,11 +15,11 @@ use crate::db::{self, fallo, BaseDeDatos};
 use crate::error::{ScError, ScResult};
 use crate::fechas;
 use crate::formulas::{self, Metas};
+use crate::frase::{self, Leido};
 use crate::idioma::{self, Idioma};
 use crate::net::{Red, Servicio};
 use crate::nibi::{self, Accion};
 use crate::perfil;
-use crate::texto;
 
 /// La semilla de alimentos, con sus nombres en los tres idiomas.
 const SEMILLA: &str = include_str!("../semilla/alimentos.json");
@@ -106,6 +106,7 @@ pub fn sembrar(db: &BaseDeDatos) -> ScResult<()> {
         )
         .map_err(fallo)?;
     }
+    let mut sin_nivel = Vec::new();
     for s in &semilla {
         let nombre = s.nombre.en(lengua);
         let existe: bool = tx
@@ -118,6 +119,7 @@ pub fn sembrar(db: &BaseDeDatos) -> ScResult<()> {
             .map_err(fallo)?
             .unwrap_or(false);
         if existe {
+            sin_nivel.push((s.nova_group, nombre));
             continue;
         }
         tx.execute(
@@ -152,8 +154,41 @@ pub fn sembrar(db: &BaseDeDatos) -> ScResult<()> {
         )
         .map_err(fallo)?;
     }
+    completar_nivel(&tx, &sin_nivel)?;
     nibi::asegurar(&tx)?;
     tx.commit().map_err(fallo)?;
+    Ok(())
+}
+
+/// Pone el nivel de procesamiento a los alimentos sembrados que no lo tienen: hasta
+/// la 1.0.0 el catálogo no lo traía. Es un dato del catálogo y no una edición de la
+/// persona, así que no se anota para sincronizar.
+fn completar_nivel(
+    tx: &rusqlite::Transaction<'_>,
+    sembrados: &[(Option<i64>, &str)],
+) -> ScResult<()> {
+    let faltan: bool = tx
+        .query_row(
+            "SELECT EXISTS (SELECT 1 FROM food_items WHERE source = 'usda_seed' AND nova_group IS NULL)",
+            [],
+            |f| f.get(0),
+        )
+        .map_err(fallo)?;
+    if !faltan {
+        return Ok(());
+    }
+    tx.execute("UPDATE sc_sync_control SET aplicando = 1 WHERE id = 1", [])
+        .map_err(fallo)?;
+    for (nivel, nombre) in sembrados {
+        tx.execute(
+            "UPDATE food_items SET nova_group = ?1
+             WHERE source = 'usda_seed' AND name = ?2 AND nova_group IS NULL",
+            params![nivel, nombre],
+        )
+        .map_err(fallo)?;
+    }
+    tx.execute("UPDATE sc_sync_control SET aplicando = 0 WHERE id = 1", [])
+        .map_err(fallo)?;
     Ok(())
 }
 
@@ -494,10 +529,66 @@ pub fn sembrado_por_clave(conn: &Connection, clave: &str) -> ScResult<i64> {
 #[ts(export, export_to = "../../src/lib/bindings/")]
 #[serde(rename_all = "camelCase")]
 pub struct Propuesta {
-    pub leido: texto::Leido,
+    pub leido: Leido,
     /// El alimento del catálogo con el que se enlazaría, si hay uno.
     pub alimento: Option<Alimento>,
     pub kcal: f64,
+}
+
+/// Enlaza lo leído de una frase con el catálogo. Cuando la frase no dijo cuánto
+/// pesaba, los gramos salen de la porción del alimento encontrado.
+fn enlazar(conn: &Connection, frase: &str) -> ScResult<Vec<(Leido, Option<Alimento>)>> {
+    let lengua = idioma::actual();
+    let leidos = frase::leer(frase, lengua);
+    if leidos.is_empty() {
+        return Ok(Vec::new());
+    }
+    let catalogo: Vec<(frase::Candidato, f64)> = {
+        let mut st = conn
+            .prepare("SELECT id, name, is_favorite, source = 'ai_fallback', kcal_per100g FROM food_items")
+            .map_err(fallo)?;
+        let v = st
+            .query_map([], |f| {
+                Ok((
+                    frase::Candidato {
+                        id: f.get(0)?,
+                        nombre: f.get(1)?,
+                        favorito: f.get(2)?,
+                        estimado: f.get(3)?,
+                    },
+                    f.get(4)?,
+                ))
+            })
+            .map_err(fallo)?
+            .collect::<Result<_, _>>()
+            .map_err(fallo)?;
+        v
+    };
+    let generico = frase::GENERICO[0];
+    // Una estimación a ciegas de antes no tapa lo que ahora sí se conoce.
+    let (ciegas, buenas): (Vec<_>, Vec<_>) = catalogo
+        .into_iter()
+        .partition(|(c, kcal)| c.estimado && *kcal == generico);
+    let ciegas: Vec<_> = ciegas.into_iter().map(|(c, _)| c).collect();
+    let buenas: Vec<_> = buenas.into_iter().map(|(c, _)| c).collect();
+    leidos
+        .into_iter()
+        .take(20)
+        .map(|mut l| {
+            let id = frase::elegir(&l.termino, &buenas, lengua).or_else(|| {
+                (l.kcal == generico)
+                    .then(|| frase::elegir(&l.termino, &ciegas, lengua))
+                    .flatten()
+            });
+            let a = id.map(|id| por_id(conn, id)).transpose()?;
+            if let (Some(a), Some(n)) = (&a, l.raciones) {
+                if a.origen != "ai_fallback" && a.porcion_g > 0.0 {
+                    l.gramos = (n * a.porcion_g).clamp(1.0, 5000.0);
+                }
+            }
+            Ok((l, a))
+        })
+        .collect()
 }
 
 /// Lee una frase y propone con qué alimento del catálogo enlazar cada parte.
@@ -507,19 +598,17 @@ pub struct Propuesta {
 /// [`ScError::StorageFailure`] si la búsqueda falla.
 pub fn proponer(db: &BaseDeDatos, frase: &str) -> ScResult<Vec<Propuesta>> {
     let conn = db.conexion()?;
-    texto::leer_comida(frase, idioma::actual())
+    Ok(enlazar(&conn, frase)?
         .into_iter()
-        .take(20)
-        .map(|l| {
-            let a = buscar(&conn, &l.termino, 1)?.into_iter().next();
+        .map(|(l, a)| {
             let kcal = a.as_ref().map_or(l.kcal, |a| a.kcal) * l.gramos / 100.0;
-            Ok(Propuesta {
+            Propuesta {
                 kcal: formulas::fijo(kcal, 0),
                 leido: l,
                 alimento: a,
-            })
+            }
         })
-        .collect()
+        .collect())
 }
 
 /// Registra lo leído de una frase: lo que no está en el catálogo entra como
@@ -529,15 +618,14 @@ pub fn proponer(db: &BaseDeDatos, frase: &str) -> ScResult<Vec<Propuesta>> {
 ///
 /// [`ScError::InvalidInput`] si no se entendió nada.
 pub fn registrar_frase(db: &BaseDeDatos, frase: &str, tipo: &str) -> ScResult<Registrado> {
-    let leidos = texto::leer_comida(frase, idioma::actual());
-    if leidos.is_empty() {
+    if frase::leer(frase, idioma::actual()).is_empty() {
         return Err(ScError::InvalidInput);
     }
     let dia = fechas::clave(fechas::hoy());
     registrar_y_premiar(db, tipo, |c| {
         let mut ids = Vec::new();
-        for l in leidos.iter().take(20) {
-            let a = match buscar(c, &l.termino, 1)?.into_iter().next() {
+        for (l, a) in enlazar(c, frase)? {
+            let a = match a {
                 Some(a) => a,
                 None => {
                     c.execute(
@@ -841,19 +929,19 @@ pub fn metas_del_dia(conn: &Connection, dia: &str) -> ScResult<Metas> {
     let lutea = fila.perfil.sexo == formulas::Sexo::Mujer
         && fila.perfil.ciclo_activo
         && {
+            // El ciclo en que cayó ese día: el diario de otro mes no lleva la fase de hoy.
             let inicio: Option<(String, i64)> = conn
             .query_row(
-                "SELECT cycle_start_date, cycle_length_days FROM female_cycle_logs ORDER BY cycle_start_date DESC LIMIT 1",
-                [],
+                "SELECT cycle_start_date, cycle_length_days FROM female_cycle_logs
+                 WHERE substr(cycle_start_date, 1, 10) <= ?1 ORDER BY cycle_start_date DESC LIMIT 1",
+                [dia],
                 |f| Ok((f.get(0)?, f.get(1)?)),
             )
             .optional()
             .map_err(fallo)?;
             inicio
-                .and_then(|(i, l)| Some((fechas::leer(&i)?.date(), l)))
-                .is_some_and(|(i, l)| {
-                    crate::cuerpo::fase_del_ciclo(i, l, fechas::hoy()).0 == "luteal"
-                })
+                .and_then(|(i, l)| Some((fechas::leer(&i)?.date(), l, fechas::de_clave(dia)?)))
+                .is_some_and(|(i, l, d)| crate::cuerpo::fase_del_ciclo(i, l, d).0 == "luteal")
         };
     if lutea {
         d.gasto_adaptativo += 150;
@@ -1545,6 +1633,69 @@ mod tests {
             )
             .unwrap();
         assert_eq!(origen, "ai_fallback");
+    }
+
+    #[test]
+    fn el_catalogo_trae_su_nivel_de_procesamiento_y_completa_el_de_antes() {
+        let db = sembrada();
+        let sin = |db: &BaseDeDatos| -> i64 {
+            db.conexion()
+                .unwrap()
+                .query_row(
+                    "SELECT count(*) FROM food_items WHERE nova_group IS NULL",
+                    [],
+                    |f| f.get(0),
+                )
+                .unwrap()
+        };
+        assert_eq!(sin(&db), 0);
+        db.conexion()
+            .unwrap()
+            .execute_batch(
+                "UPDATE food_items SET nova_group = NULL;
+                 UPDATE sc_sync_revisiones SET revision = 1;",
+            )
+            .unwrap();
+        sembrar(&db).unwrap();
+        assert_eq!(sin(&db), 0);
+        let tocadas: i64 = db
+            .conexion()
+            .unwrap()
+            .query_row(
+                "SELECT count(*) FROM sc_sync_revisiones WHERE entidad = 'alimento' AND revision > 1",
+                [],
+                |f| f.get(0),
+            )
+            .unwrap();
+        assert_eq!(tocadas, 0, "completar el catálogo no es una edición");
+    }
+
+    #[test]
+    fn una_frase_corriente_encuentra_sus_alimentos() {
+        let db = sembrada();
+        let v = proponer(&db, "Dos huevos, un café con leche y una coca cola").unwrap();
+        let v: Vec<_> = v
+            .iter()
+            .map(|p| {
+                let a = p.alimento.as_ref().expect("está en el catálogo");
+                (a.nombre.as_str(), p.leido.gramos)
+            })
+            .collect();
+        assert_eq!(
+            v,
+            [
+                ("Huevo entero cocido o revuelto", 110.0),
+                ("Café con leche", 240.0),
+                ("Gaseosa de cola", 368.0)
+            ]
+        );
+        let v = proponer(&db, "Almorcé bandeja paisa").unwrap();
+        assert_eq!(v.len(), 1);
+        assert!(v[0].alimento.is_none());
+        assert_eq!(
+            (v[0].leido.termino.as_str(), v[0].kcal),
+            ("bandeja paisa", 1260.0)
+        );
     }
 
     #[test]

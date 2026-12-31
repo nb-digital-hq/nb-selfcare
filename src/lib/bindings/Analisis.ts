@@ -11,6 +11,6 @@ export type Analisis = { seriesPorZona: Array<SeriesZona>, empuje: number, tiron
  */
 avisos: Array<string>, 
 /**
- * Minutos estimados de lunes a domingo, calentamiento incluido.
+ * Minutos estimados de lunes a domingo, lo mismo que dura la sesión guiada.
  */
 minutosPorDia: Array<number>, };

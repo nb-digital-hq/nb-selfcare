@@ -2,6 +2,10 @@
 # Etapa común para Ubuntu 22.04 local aislado y CI nativa. No instala en el anfitrión.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# El sonido de la Sala de calma dentro del AppImage, solo con complementos LGPL.
+preparado=$(node scripts/preparar-gstreamer.mjs)
+echo "$preparado"
+while IFS= read -r v; do export "${v?}"; done < <(grep '^GSTREAMER_' <<<"$preparado")
 pnpm tauri build --bundles deb,rpm,appimage --config '{"bundle":{"createUpdaterArtifacts":true}}'
 version=$(node -p 'require("./package.json").version')
 bundle="${CARGO_TARGET_DIR:-$PWD/src-tauri/target}/release/bundle"

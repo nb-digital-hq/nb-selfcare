@@ -23,6 +23,12 @@
   let { totales, momento }: { totales: Totales; momento: string } = $props();
   const acciones = new Acciones();
   const menu = new Recurso<ipc.MenuSugerido>();
+  const UNIDAD: Record<string, string> = $derived({
+    proteina: textos.unidades.g,
+    fibra: textos.unidades.g,
+    potasio: textos.unidades.mg,
+    magnesio: textos.unidades.mg
+  });
   const ayuda = new Recurso<ipc.AyudaNutriente[]>();
   const banco = new Recurso<ipc.BancoSemanal>();
   $effect(() => {
@@ -82,8 +88,8 @@
           <div class="grupo">
             <h3>
               {t.nutricion.falta(
-                t.nutrientes[a.nutriente as keyof typeof t.nutrientes],
-                numero(a.falta, 1)
+                t.nutrientes[a.nutriente as keyof typeof t.nutrientes].replace(/ \(.*\)$/, ''),
+                `${numero(a.falta)} ${UNIDAD[a.nutriente] ?? ''}`.trim()
               )}
             </h3>
             {#each a.opciones as o (o.alimentoId)}
@@ -93,7 +99,7 @@
                   <small class="tabular"
                     >· {numero(o.gramos)}
                     {textos.unidades.g} · {numero(o.kcal)}
-                    {textos.unidades.kcal}</small
+                    {textos.unidades.kcal} · {t.nutricion.cubre(numero(o.parte))}</small
                   ></span
                 >
                 <Boton
@@ -194,6 +200,9 @@
   }
   .falta {
     grid-area: falta;
+  }
+  .grupo .fila {
+    flex-wrap: nowrap;
   }
   .grupos {
     display: grid;

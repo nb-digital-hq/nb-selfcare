@@ -19,11 +19,15 @@
   }: {
     prefijoId?: string;
     opciones: readonly Opcion[];
-    valor: T;
+    /** `null` mientras no se ha elegido ninguna. */
+    valor: T | null;
     etiqueta: string;
     deshabilitado?: boolean;
     onchange: (valor: T) => void;
   } = $props();
+
+  /** Sin elección, la primera recibe el foco: si no, con el teclado no se llegaba. */
+  const sinElegir = $derived(!opciones.some((o) => o.valor === valor));
 
   function teclado(e: KeyboardEvent, indice: number) {
     const paso = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -41,7 +45,7 @@
       role="radio"
       id={prefijoId ? `${prefijoId}-${opcion.valor}` : undefined}
       aria-checked={opcion.valor === valor}
-      tabindex={opcion.valor === valor ? 0 : -1}
+      tabindex={opcion.valor === valor || (sinElegir && indice === 0) ? 0 : -1}
       class:activo={opcion.valor === valor}
       disabled={deshabilitado}
       onclick={() => onchange(opcion.valor)}

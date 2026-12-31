@@ -1,6 +1,6 @@
 [package]
 name = "nb-selfcare"
-version = "1.0.0"
+version = "1.1.0"
 description = "Aplicación de escritorio para el autocuidado: comida, cuerpo, cuidado, ayuno y pausas"
 authors = ["NB Digital"]
 license = "Apache-2.0"
@@ -21,10 +21,16 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-# El contrato local con NB Hub (ADR-015), vendorizado desde la suite y
-# comprobado por `vendor/nb-shared/verify.mjs`. Apache-2.0.
-nb-protocol = { version = "=1.0.0", path = "vendor/nb-shared/crates/nb-protocol" }
-nb-capability = { version = "=1.0.0", path = "vendor/nb-shared/crates/nb-capability", features = ["attachment"] }
+# El contrato local con NB Hub (ADR-015). Sale de la misma exportación que `nb-suite`
+# (`vendor/nb-suite`, comprobada por su `verify.mjs`): una sola versión del protocolo en el
+# binario, la 1.1 que también usa el resto de la suite. Apache-2.0.
+nb-protocol = { version = "=1.1.0", path = "vendor/nb-suite/crates/nb-protocol" }
+nb-capability = { version = "=1.1.0", path = "vendor/nb-suite/crates/nb-capability", features = ["attachment"] }
+# Módulos removibles de NB Hub 1.1 (contrato `integracion-suite.md`): sin característica,
+# buzón del tablero, Spotlight y Agenda de Vida; `copias` añade `.nbbackup` automático con la
+# Llave Soberana. `mesh` y `modelos` no se compilan: ver `docs/architecture/hub.md`.
+# Exportación fijada por contenido (perfil `copias` de `shared-export.mjs` de NB Hub), comprobada por `vendor/nb-suite/verify.mjs`. Apache-2.0.
+nb-suite = { version = "=1.1.0", path = "vendor/nb-suite/crates/nb-suite", features = ["copias", "hub"] }
 tauri = { version = "2", features = ["tray-icon"] }
 # El selector de archivos nativo, para guardar y abrir copias de seguridad. Se
 # usa desde Rust: ninguna ruta cruza el puente desde el webview (ADR-004).

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Connect to your paired SelfCare device on your local network, only when you enable sync.</string>
+	<string>Connect to your paired NB SelfCare on your local network, only when you enable sync.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_nb-selfcare._tcp</string>

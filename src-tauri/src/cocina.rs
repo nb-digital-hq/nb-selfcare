@@ -10,8 +10,8 @@
 //! catálogo es de solo lectura y no tiene sentido copiarlo a la base del
 //! usuario ni a sus copias de seguridad.
 
-use std::collections::{BTreeSet, HashMap};
-use std::sync::{Mutex, OnceLock};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::sync::{LazyLock, Mutex, OnceLock};
 
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
@@ -121,6 +121,94 @@ fn catalogo() -> ScResult<&'static Catalogo> {
     CATALOGO.get().ok_or(ScError::Internal)
 }
 
+/// Cómo se compra un ingrediente: nadie compra «arroz cocido».
+#[derive(Deserialize)]
+struct EnTienda {
+    nombre: Tri,
+    /// Gramos que hay que comprar por cada gramo de la receta.
+    factor: f64,
+    /// Lo que pesa una unidad, si se compra por unidades.
+    #[serde(default)]
+    unidad: Option<f64>,
+    /// Se mide en mililitros.
+    #[serde(default)]
+    liquido: bool,
+}
+
+/// Lo que hay que comprar de un ingrediente para `gramos` ya preparados.
+pub(crate) struct Compra {
+    pub nombre: String,
+    pub gramos: f64,
+    pub unidades: Option<u32>,
+    pub liquido: bool,
+}
+
+static EN_TIENDA: LazyLock<BTreeMap<String, EnTienda>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../semilla/compra.json")).unwrap_or_default()
+});
+
+/// Pasa un ingrediente de receta a producto de tienda, redondeado hacia arriba:
+/// unidades enteras o decenas de gramos.
+pub(crate) fn en_tienda(clave: &str, gramos: f64) -> Compra {
+    let Some(p) = EN_TIENDA.get(clave) else {
+        return Compra {
+            nombre: nombre_de_ingrediente(clave),
+            gramos: formulas::fijo(gramos, 0),
+            unidades: None,
+            liquido: false,
+        };
+    };
+    let g = gramos * p.factor;
+    // Un sobrante mínimo no obliga a comprar otra unidad.
+    let unidades = p.unidad.map(|u| (g / u - 0.15).ceil().max(1.0));
+    Compra {
+        nombre: p.nombre.en(idioma::actual()).to_owned(),
+        gramos: match (unidades, p.unidad) {
+            (Some(n), Some(u)) => formulas::fijo(n * u, 0),
+            _ if g >= 100.0 => (g / 10.0 - 0.01).ceil() * 10.0,
+            _ => (g / 5.0 - 0.01).ceil() * 5.0,
+        },
+        unidades: unidades.map(|n| n as u32),
+        liquido: p.liquido,
+    }
+}
+
+/// Un nombre en los tres idiomas, para quien puede hablar otro distinto del de este equipo.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct TresIdiomas {
+    pub es: String,
+    pub en: String,
+    pub pt: String,
+}
+
+impl From<&Tri> for TresIdiomas {
+    fn from(t: &Tri) -> Self {
+        Self {
+            es: t.es.clone(),
+            en: t.en.clone(),
+            pt: t.pt.clone(),
+        }
+    }
+}
+
+/// El nombre con que se compra un ingrediente, en los tres idiomas.
+pub(crate) fn tres_nombres_en_tienda(clave: &str) -> TresIdiomas {
+    EN_TIENDA
+        .get(clave)
+        .map(|p| TresIdiomas::from(&p.nombre))
+        .or_else(|| {
+            catalogo()
+                .ok()
+                .and_then(|c| c.alimentos.get(clave))
+                .map(|a| TresIdiomas::from(&a.nombre))
+        })
+        .unwrap_or_else(|| TresIdiomas {
+            es: clave.to_owned(),
+            en: clave.to_owned(),
+            pt: clave.to_owned(),
+        })
+}
+
 /// El nombre de un ingrediente del catálogo en el idioma de la interfaz.
 pub(crate) fn nombre_de_ingrediente(clave: &str) -> String {
     catalogo()
@@ -130,6 +218,27 @@ pub(crate) fn nombre_de_ingrediente(clave: &str) -> String {
             || clave.to_owned(),
             |a| a.nombre.en(idioma::actual()).to_owned(),
         )
+}
+
+/// Todos los nombres con que se puede llamar a un ingrediente: su clave y su nombre en los
+/// tres idiomas. Sirve para cruzarlo con los productos que la persona nombra en NB Capital.
+pub(crate) fn nombres_de_ingrediente(clave: &str) -> Vec<String> {
+    let mut v = vec![clave.to_owned()];
+    if let Some(a) = catalogo().ok().and_then(|c| c.alimentos.get(clave)) {
+        v.extend([
+            a.nombre.es.clone(),
+            a.nombre.en.clone(),
+            a.nombre.pt.clone(),
+        ]);
+    }
+    if let Some(p) = EN_TIENDA.get(clave) {
+        v.extend([
+            p.nombre.es.clone(),
+            p.nombre.en.clone(),
+            p.nombre.pt.clone(),
+        ]);
+    }
+    v
 }
 
 /// Una receta del catálogo con sus cifras por ración.
@@ -493,15 +602,11 @@ pub fn ingredientes(db: &BaseDeDatos) -> ScResult<Vec<IngredienteDespensa>> {
         .iter()
         .flat_map(|r| r.ingredientes.iter().map(|(k, _)| k))
         .collect();
-    let i = idioma::actual();
     let mut v: Vec<IngredienteDespensa> = claves
         .into_iter()
         .map(|k| IngredienteDespensa {
             clave: k.clone(),
-            nombre: c
-                .alimentos
-                .get(k)
-                .map_or_else(|| k.clone(), |a| a.nombre.en(i).to_owned()),
+            nombre: en_tienda(k, 1.0).nombre,
             categoria: categoria(k),
             en_despensa: hay.contains(k),
         })
@@ -712,11 +817,21 @@ pub struct OpcionNutriente {
     pub nombre: String,
     pub gramos: f64,
     pub kcal: f64,
+    /// Qué parte de lo que falta cubre, de 0 a 100.
+    pub parte: f64,
+}
+
+/// Los gramos que harían falta, llevados a algo que se sirve: de media porción a
+/// una y media, sin pasar de 250 g y en múltiplos de 5.
+fn cantidad_razonable(gramos: f64, porcion: f64) -> f64 {
+    let tope = (porcion * 1.5).min(250.0);
+    let g = gramos.clamp((porcion / 2.0).min(tope), tope);
+    ((g / 5.0).ceil() * 5.0).max(5.0)
 }
 
 /// Lo que falta hoy de proteína, fibra, potasio y magnesio, con hasta tres
-/// alimentos del catálogo que más aportan por caloría. Nunca propone más de
-/// 400 g de nada: si con eso no se cubre, lo dice la cifra de lo que falta.
+/// alimentos del catálogo en cantidades que alguien se come: entre media porción
+/// y porción y media. Si con eso no se cubre, lo dice la parte que aporta.
 ///
 /// # Errors
 ///
@@ -745,26 +860,47 @@ pub fn ayudante(db: &BaseDeDatos) -> ScResult<Vec<AyudaNutriente>> {
         }
         let mut st = tx
             .prepare(&format!(
-                "SELECT id, name, {columna}, kcal_per100g FROM food_items
-                 WHERE {columna} > 0 AND kcal_per100g > 20 AND (nova_group IS NULL OR nova_group < 4)
-                 ORDER BY {columna} / kcal_per100g DESC LIMIT 3"
+                "SELECT id, name, {columna}, kcal_per100g, default_serving_grams, is_favorite
+                 FROM food_items
+                 WHERE {columna} > 0 AND kcal_per100g > 20 AND default_serving_grams >= 20
+                   AND coalesce(nova_group, 3) IN (1, 3) AND source <> 'ai_fallback'
+                   AND sodium_mg_per100g < 900"
             ))
             .map_err(fallo)?;
-        let opciones = st
+        let mut opciones = st
             .query_map([], |f| {
                 let por100: f64 = f.get(2)?;
                 let kcal100: f64 = f.get(3)?;
-                let gramos = (falta / por100 * 100.0).clamp(10.0, 400.0);
-                Ok(OpcionNutriente {
-                    alimento_id: f.get(0)?,
-                    nombre: f.get(1)?,
-                    gramos: formulas::fijo(gramos, 0),
-                    kcal: formulas::fijo(kcal100 * gramos / 100.0, 0),
-                })
+                let porcion: f64 = f.get(4)?;
+                let favorito: bool = f.get(5)?;
+                let gramos = cantidad_razonable(falta / por100 * 100.0, porcion);
+                let kcal = kcal100 * gramos / 100.0;
+                let parte = (por100 * gramos / 100.0 / falta).min(1.0);
+                // Lo que cubre, menos lo que cuesta en calorías; a igualdad, lo que gusta.
+                let puntos = parte - kcal / 900.0 + if favorito { 0.1 } else { 0.0 };
+                Ok((
+                    puntos,
+                    OpcionNutriente {
+                        alimento_id: f.get(0)?,
+                        nombre: f.get(1)?,
+                        gramos,
+                        kcal: formulas::fijo(kcal, 0),
+                        parte: formulas::fijo(parte * 100.0, 0),
+                    },
+                ))
             })
             .map_err(fallo)?
             .collect::<Result<Vec<_>, _>>()
             .map_err(fallo)?;
+        opciones.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.nombre.cmp(&b.1.nombre)));
+        // Tres cosas distintas, no tres clases de frijol.
+        let mut familias = BTreeSet::new();
+        let opciones = opciones
+            .into_iter()
+            .map(|(_, o)| o)
+            .filter(|o| familias.insert(o.nombre.split_whitespace().next().map(str::to_lowercase)))
+            .take(3)
+            .collect();
         salida.push(AyudaNutriente {
             nutriente: nombre.to_owned(),
             falta: formulas::fijo(falta, 1),
@@ -801,7 +937,19 @@ pub struct BancoSemanal {
 #[must_use]
 pub fn repartir(dias: &[DiaBanco]) -> (i64, f64, f64) {
     let meta: i64 = dias.iter().map(|d| d.meta).sum();
-    let gastado: f64 = dias.iter().filter(|d| d.pasado).map(|d| d.consumido).sum();
+    // Un día pasado sin nada anotado no fue un ayuno: se da por cumplido, para no
+    // repartir calorías que seguramente ya se comieron.
+    let gastado: f64 = dias
+        .iter()
+        .filter(|d| d.pasado)
+        .map(|d| {
+            if d.consumido > 0.0 {
+                d.consumido
+            } else {
+                d.meta as f64
+            }
+        })
+        .sum();
     let quedan = dias.iter().filter(|d| !d.pasado).count().max(1);
     let total: f64 = dias.iter().map(|d| d.consumido).sum();
     (
@@ -942,6 +1090,24 @@ mod tests {
     }
 
     #[test]
+    fn lo_que_falta_se_propone_en_porciones_que_se_comen() {
+        assert_eq!(cantidad_razonable(1200.0, 30.0), 45.0, "no 400 g de queso");
+        assert_eq!(cantidad_razonable(3.0, 100.0), 50.0);
+        assert_eq!(cantidad_razonable(132.0, 100.0), 135.0);
+        assert_eq!(cantidad_razonable(900.0, 250.0), 250.0);
+        let db = base_con_perfil();
+        comida::sembrar(&db).unwrap();
+        let v = ayudante(&db).unwrap();
+        assert_eq!(v.len(), 4);
+        for a in v {
+            assert_eq!(a.opciones.len(), 3, "{}", a.nutriente);
+            for o in a.opciones {
+                assert!(o.gramos <= 250.0 && o.parte > 0.0 && o.parte <= 100.0);
+            }
+        }
+    }
+
+    #[test]
     fn el_banco_reparte_lo_que_queda_entre_los_dias_que_faltan() {
         let d = |meta, consumido, pasado| DiaBanco {
             dia: String::new(),
@@ -956,6 +1122,22 @@ mod tests {
             d(2000, 0.0, false),
         ];
         assert_eq!(repartir(&dias), (8000, 4000.0, 2000.0));
+        let dias = vec![d(2000, 0.0, true), d(2000, 0.0, false)];
+        assert_eq!(repartir(&dias).2, 2000.0, "sin anotar no es ayuno");
+    }
+
+    #[test]
+    fn todo_ingrediente_de_receta_tiene_su_producto_de_tienda() {
+        let c = catalogo().unwrap();
+        for (k, _) in c.recetas.iter().flat_map(|r| &r.ingredientes) {
+            assert!(EN_TIENDA.contains_key(k), "falta «{k}» en compra.json");
+        }
+        let arroz = en_tienda("Cooked white rice", 600.0);
+        assert_eq!((arroz.gramos, arroz.unidades), (220.0, None));
+        let huevos = en_tienda("Whole egg, boiled or scrambled", 210.0);
+        assert_eq!((huevos.gramos, huevos.unidades), (250.0, Some(5)));
+        let huevos = en_tienda("Whole egg, boiled or scrambled", 105.0);
+        assert_eq!(huevos.unidades, Some(2), "5 g no son otro huevo");
     }
 
     #[test]

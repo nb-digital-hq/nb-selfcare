@@ -8,6 +8,7 @@ import type {
   Actualizacion,
   AjustesAvisos,
   Alimento,
+  Anio,
   Apariencia,
   Aviso,
   Bienvenida,
@@ -403,6 +404,10 @@ export function libreCrear(contador: NuevoContador): Promise<number> {
   return call<number>('libre_crear', { contador });
 }
 
+export function libreEditar(id: number, contador: NuevoContador): Promise<void> {
+  return call<void>('libre_editar', { id, contador });
+}
+
 export function libreGanas(id: number): Promise<Recompensa | null> {
   return call<Recompensa | null>('libre_ganas', { id });
 }
@@ -503,6 +508,15 @@ export function sincronizacionResolver(
   usarTelefono: boolean
 ): Promise<void> {
   return call<void>('sincronizacion_resolver', { nodo, operacion, usarTelefono });
+}
+
+export function anio(anio: number): Promise<Anio> {
+  return call<Anio>('anio', { anio });
+}
+
+/** Guarda la imagen del año donde se elija; `false` si se cancela. */
+export function anioGuardarImagen(anio: number, titulo: string, png: Uint8Array): Promise<boolean> {
+  return call<boolean>('anio_guardar_imagen', { anio, titulo, png: Array.from(png) });
 }
 
 export function evolucion(dias: number): Promise<Evolucion> {

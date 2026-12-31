@@ -267,7 +267,7 @@ pub fn insertar_pesaje(
     let gasto = calibrar_si_toca(conn, false)?
         .filter(|c| c.calibro)
         .map(|c| c.nuevo);
-    let hitos = comprobar_hitos(conn, tendencia)?;
+    let hitos = comprobar_hitos(conn, tendencia, anterior.map(|a| a.1))?;
     Ok(ResultadoPesaje {
         tendencia_kg: tendencia,
         falsa_subida: explicacion,
@@ -488,8 +488,12 @@ pub fn resumen(db: &BaseDeDatos) -> ScResult<ResumenCuerpo> {
     let cambio = |dias: i64| -> Option<f64> {
         let u = ultimo.as_ref()?;
         let limite = fechas::clave(fechas::mas_dias(fechas::hoy(), -dias));
+        // Sin un pesaje de por entonces no hay cambio que contar: comparar con uno de hace
+        // medio año y llamarlo «en 30 días» engaña, y consigo mismo daría siempre cero.
+        let tope = fechas::clave(fechas::mas_dias(fechas::hoy(), -(dias + dias / 3)));
         let antes = serie.iter().rev().find(|p| p.dia <= limite)?;
-        Some(formulas::fijo(u.tendencia_kg - antes.tendencia_kg, 2))
+        (antes.dia >= tope && antes.id != u.id)
+            .then(|| formulas::fijo(u.tendencia_kg - antes.tendencia_kg, 2))
     };
     let (cambio_7, cambio_30) = (cambio(7), cambio(30));
     Ok(ResumenCuerpo {
@@ -580,34 +584,45 @@ pub fn regenerar_hitos(conn: &Connection, actual: f64, meta: f64) -> ScResult<()
     Ok(())
 }
 
+/// Margen con el que se da por alcanzada la meta, el último hito.
+const MARGEN_META_KG: f64 = 0.25;
+
 /// Marca los hitos que la tendencia ya alcanzó (la tendencia y no el peso del
 /// día: el agua no celebra ni quita hitos).
-fn comprobar_hitos(conn: &Connection, tendencia: f64) -> ScResult<Vec<f64>> {
-    let pendientes: Vec<(i64, f64)> = {
+///
+/// Los hitos se generan en orden desde el peso inicial hacia la meta, y ese orden dice si
+/// se baja o se sube, también cuando solo queda el último: mirar nada más si la tendencia
+/// está cerca dejaba la meta sin lograr para siempre a quien la pasaba de largo.
+fn comprobar_hitos(conn: &Connection, tendencia: f64, anterior: Option<f64>) -> ScResult<Vec<f64>> {
+    let todos: Vec<(i64, f64, bool)> = {
         let mut st = conn
-            .prepare("SELECT id, target_weight_kg FROM milestone_goals WHERE is_completed = 0 ORDER BY milestone_order")
+            .prepare("SELECT id, target_weight_kg, is_completed FROM milestone_goals ORDER BY milestone_order")
             .map_err(fallo)?;
         let v = st
-            .query_map([], |f| Ok((f.get(0)?, f.get(1)?)))
+            .query_map([], |f| Ok((f.get(0)?, f.get(1)?, f.get(2)?)))
             .map_err(fallo)?
             .collect::<Result<_, _>>()
             .map_err(fallo)?;
         v
     };
-    if pendientes.is_empty() {
-        return Ok(Vec::new());
-    }
-    let alcanzados: Vec<(i64, f64)> = pendientes
+    let bajando = match todos.as_slice() {
+        [a, b, ..] => Some(a.1 > b.1),
+        _ => None,
+    };
+    let quedan = todos.iter().filter(|h| !h.2).count();
+    let alcanzados: Vec<(i64, f64)> = todos
         .iter()
-        .copied()
+        .filter(|h| !h.2)
+        .map(|h| (h.0, h.1))
         .filter(|(_, p)| {
-            if pendientes.len() < 2 {
-                (tendencia - p).abs() <= 0.25
-            } else if pendientes[0].1 > pendientes[1].1 {
-                tendencia <= *p
-            } else {
-                tendencia >= *p
-            }
+            let cerca = quedan == 1 && (tendencia - p).abs() <= MARGEN_META_KG;
+            cerca
+                || match bajando {
+                    Some(true) => tendencia <= *p,
+                    Some(false) => tendencia >= *p,
+                    // Una sola meta, sin orden del que deducir: vale haberla cruzado.
+                    None => anterior.is_some_and(|a| (a - p) * (tendencia - p) < 0.0),
+                }
         })
         .collect();
     if alcanzados.is_empty() {
@@ -1060,6 +1075,48 @@ mod tests {
         }
         let r = resumen(&db).unwrap();
         assert!(r.hitos[0].logrado, "{:?}", r.hitos);
+    }
+
+    /// Los hitos de `inicial` a `meta` con todos menos el último ya logrados.
+    fn a_falta_de_la_meta(conn: &Connection, inicial: f64, meta: f64) {
+        regenerar_hitos(conn, inicial, meta).unwrap();
+        conn.execute(
+            "UPDATE milestone_goals SET is_completed = 1
+             WHERE milestone_order < (SELECT max(milestone_order) FROM milestone_goals)",
+            [],
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn pasar_de_largo_la_meta_tambien_la_cumple() {
+        let db = base_con_perfil();
+        let conn = db.conexion().unwrap();
+        a_falta_de_la_meta(&conn, 80.0, 76.0);
+        assert!(comprobar_hitos(&conn, 76.6, Some(76.9)).unwrap().is_empty());
+        assert_eq!(comprobar_hitos(&conn, 75.4, Some(76.6)).unwrap(), [76.0]);
+        // Subiendo, igual; y ya pasada, aunque el pesaje anterior también lo estuviera.
+        a_falta_de_la_meta(&conn, 60.0, 64.0);
+        assert!(comprobar_hitos(&conn, 63.5, Some(63.4)).unwrap().is_empty());
+        assert_eq!(comprobar_hitos(&conn, 65.0, Some(64.9)).unwrap(), [64.0]);
+        // Con una sola meta no hay orden: vale cruzarla o quedar a un paso.
+        regenerar_hitos(&conn, 77.0, 76.0).unwrap();
+        assert!(comprobar_hitos(&conn, 76.6, Some(77.0)).unwrap().is_empty());
+        assert_eq!(comprobar_hitos(&conn, 75.6, Some(76.6)).unwrap(), [76.0]);
+    }
+
+    #[test]
+    fn el_cambio_en_30_dias_no_se_mide_contra_un_pesaje_de_hace_medio_anio() {
+        let db = base_con_perfil();
+        let en = |dia: &str, peso: f64| {
+            let conn = db.conexion().unwrap();
+            let cuando = fechas::inicio(fechas::de_clave(dia).unwrap());
+            insertar_pesaje(&conn, peso, cuando).unwrap();
+        };
+        en("2026-06-01", 90.0);
+        assert_eq!(resumen(&db).unwrap().cambio_30, None);
+        en("2026-10-18", 84.0);
+        assert!(resumen(&db).unwrap().cambio_30.is_some());
     }
 
     #[test]

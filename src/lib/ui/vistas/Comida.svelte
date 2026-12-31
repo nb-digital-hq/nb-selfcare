@@ -17,6 +17,8 @@
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { diaLocal, numero } from '#lib/core/dia.ts';
+  import { hoyVivo, seguirHoy } from '#lib/core/hoy-vivo.svelte.ts';
+  import { momentoPorHora } from '#lib/core/momento.ts';
   import Boton from '#lib/ui/Boton.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import Secciones from '#lib/ui/Secciones.svelte';
@@ -49,9 +51,14 @@
   const datos = new Recurso<ipc.DiaComida>();
   const busqueda = new Recurso<ipc.Alimento[]>();
   const combos = new Recurso<ipc.Combo[]>();
-  const hoy = diaLocal();
-  let dia = $state(hoy);
-  const esHoy = $derived(dia === diaLocal());
+  let dia = $state(diaLocal());
+  const esHoy = $derived(dia === hoyVivo());
+  // Con la aplicación abierta de un día para otro, el diario pasa al día nuevo: antes
+  // seguía mostrando lo de ayer como si fuera de hoy.
+  seguirHoy(
+    () => dia,
+    (nuevo) => (dia = nuevo)
+  );
   let comida = $state<string>(momentoPorHora());
   let captura = $state<'frase' | 'codigo' | 'propio' | null>(null);
   let gramos = $state(100);
@@ -74,10 +81,6 @@
     sodio: 0
   });
 
-  function momentoPorHora(): Momento {
-    const h = new Date().getHours();
-    return h < 11 ? 'breakfast' : h < 16 ? 'lunch' : h < 21 ? 'dinner' : 'snack';
-  }
   const cargar = (fecha = dia) => untrack(() => datos.cargar(() => ipc.comidaDia(fecha), fecha));
   $effect(() => {
     if (!usaDia) return;

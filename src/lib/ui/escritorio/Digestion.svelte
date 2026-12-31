@@ -85,7 +85,7 @@
         onchange={(v) => (molestia = v)}
       />
     </div>
-    <label>{textos.ui.nota}<input bind:value={nota} maxlength="200" /></label>
+    <label>{t.digestion.nota}<input bind:value={nota} maxlength="200" /></label>
   </div>
   <EstadoCarga
     cargando={lista.cargando && !lista.datos}

@@ -15,7 +15,9 @@
     limite?: number;
     indice?: number;
   } = $props();
-  const corte = $derived(calcularPagina(elementos.length, limite, indice));
+  /** Una o dos filas de más caben en la misma página: no merecen una página propia. */
+  const tope = $derived(elementos.length <= limite + 2 ? limite + 2 : limite);
+  const corte = $derived(calcularPagina(elementos.length, tope, indice));
   const { pagina, ultima, inicio, fin } = $derived(corte);
   $effect(() => {
     if (indice !== pagina) indice = pagina;

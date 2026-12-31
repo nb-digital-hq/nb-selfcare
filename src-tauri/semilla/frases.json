@@ -1,0 +1,1566 @@
+{
+  "es": {
+    "miles": ".",
+    "conectores": ["y", "e", "mas", "&"],
+    "con": ["con"],
+    "modificadores": ["piel", "cascara", "hueso", "sal", "azucar", "agua", "gas", "hielo", "limon"],
+    "relleno": [
+      "hoy",
+      "ayer",
+      "me",
+      "nos",
+      "yo",
+      "he",
+      "comi",
+      "comimos",
+      "comido",
+      "como",
+      "desayune",
+      "desayunamos",
+      "desayunado",
+      "almorce",
+      "almorzamos",
+      "almorzado",
+      "cene",
+      "cenamos",
+      "cenado",
+      "merende",
+      "merendado",
+      "tome",
+      "tomamos",
+      "tomado",
+      "bebi",
+      "bebido",
+      "fue",
+      "fueron",
+      "era",
+      "solo",
+      "tambien",
+      "luego",
+      "despues",
+      "casi",
+      "en",
+      "de",
+      "para",
+      "al",
+      "por",
+      "desayuno",
+      "almuerzo",
+      "comida",
+      "cena",
+      "merienda",
+      "onces",
+      "manana",
+      "tarde",
+      "noche"
+    ],
+    "articulos": ["el", "la", "los", "las", "unos", "unas", "algo", "poco", "mi"],
+    "de": ["de", "del"],
+    "numeros": {
+      "un": 1,
+      "una": 1,
+      "uno": 1,
+      "dos": 2,
+      "tres": 3,
+      "cuatro": 4,
+      "cinco": 5,
+      "seis": 6,
+      "siete": 7,
+      "ocho": 8,
+      "nueve": 9,
+      "diez": 10,
+      "once": 11,
+      "doce": 12,
+      "quince": 15,
+      "veinte": 20,
+      "cien": 100,
+      "ciento": 100,
+      "doscientos": 200,
+      "trescientos": 300
+    },
+    "medio": ["medio", "media"],
+    "cuarto": ["cuarto"],
+    "multiplos": {
+      "par": 2,
+      "docena": 12
+    },
+    "unidades": {
+      "g": 1,
+      "gr": 1,
+      "grs": 1,
+      "gramo": 1,
+      "gramos": 1,
+      "ml": 1,
+      "mililitro": 1,
+      "mililitros": 1,
+      "cc": 1,
+      "kg": 1000,
+      "kilo": 1000,
+      "kilos": 1000,
+      "kilogramo": 1000,
+      "kilogramos": 1000,
+      "l": 1000,
+      "lt": 1000,
+      "litro": 1000,
+      "litros": 1000,
+      "onza": 28,
+      "onzas": 28,
+      "oz": 28,
+      "libra": 500,
+      "libras": 500
+    },
+    "medidas": {
+      "vaso": [250, 150],
+      "taza": [240, 160],
+      "pocillo": [150, 100],
+      "copa": [150, 150],
+      "tazon": [350, 250],
+      "bol": [350, 250],
+      "plato": [350, 250],
+      "cucharada": [15, 15],
+      "cucharadita": [5, 5],
+      "lata": [330, 120],
+      "botella": [500, 500],
+      "rebanada": [35, 35],
+      "tajada": [30, 30],
+      "loncha": [20, 20],
+      "punado": [30, 30],
+      "trozo": [80, 80],
+      "pedazo": [80, 80],
+      "filete": [120, 120]
+    },
+    "raciones": ["porcion", "racion", "unidad"],
+    "liquidos": [
+      "agua",
+      "leche",
+      "cafe",
+      "te",
+      "jugo",
+      "zumo",
+      "sopa",
+      "caldo",
+      "yogur",
+      "kefir",
+      "chocolate",
+      "gaseosa",
+      "refresco",
+      "cerveza",
+      "vino",
+      "batido",
+      "aromatica",
+      "infusion",
+      "limonada",
+      "aguapanela"
+    ],
+    "adornos": [
+      "fresco",
+      "fresca",
+      "grande",
+      "mediano",
+      "mediana",
+      "pequeno",
+      "pequena",
+      "rico",
+      "rica",
+      "delicioso",
+      "deliciosa"
+    ],
+    "compuestos": [
+      "café con leche",
+      "arroz con pollo",
+      "chocolate con leche",
+      "té con leche",
+      "galletas de sal",
+      "pan con queso",
+      "pan con mantequilla"
+    ],
+    "alias": {
+      "huevo": "huevo cocido",
+      "pollo": "pechuga de pollo",
+      "cafe": "café negro",
+      "tinto": "café negro",
+      "cafe negro": "café negro",
+      "coca cola": "gaseosa de cola",
+      "cocacola": "gaseosa de cola",
+      "coca": "gaseosa de cola",
+      "pepsi": "gaseosa de cola",
+      "gaseosa": "gaseosa de cola",
+      "refresco": "gaseosa de cola",
+      "coca cola zero": "gaseosa de cola sin azúcar",
+      "coca cola cero": "gaseosa de cola sin azúcar",
+      "coca cola light": "gaseosa de cola sin azúcar",
+      "platano": "plátano banano",
+      "banano": "plátano banano",
+      "banana": "plátano banano",
+      "palta": "aguacate",
+      "choclo": "mazorca de maíz",
+      "elote": "mazorca de maíz",
+      "frijol": "frijoles rojos",
+      "frutilla": "fresas",
+      "cacahuate": "maní tostado",
+      "cacahuete": "maní tostado",
+      "pan tajado": "pan blanco",
+      "pan integral": "pan integral",
+      "pan": "pan blanco",
+      "papa frita": "papas a la francesa",
+      "patata frita": "papas a la francesa",
+      "patata": "papa cocida",
+      "zumo de naranja": "jugo de naranja",
+      "batata": "batata camote",
+      "camote": "batata camote",
+      "te": "té verde",
+      "kepchup": "salsa de tomate",
+      "perico": "huevos pericos",
+      "huevo perico": "huevos pericos",
+      "huevo revuelto": "huevo revuelto",
+      "hamburguesa": "hamburguesa sencilla",
+      "empanada": "empanada de carne",
+      "ensalada": "ensalada mixta",
+      "sopa": "sopa de verduras",
+      "patacon": "patacón",
+      "tajada de maduro": "plátano maduro frito",
+      "pechuga": "pechuga de pollo",
+      "carne": "carne de res",
+      "carne asada": "carne de res magra",
+      "queso": "queso campesino"
+    },
+    "piezas": [
+      {
+        "raices": ["huevo"],
+        "gramos": 55,
+        "nombre": "huevo cocido"
+      },
+      {
+        "raices": ["platano", "banano", "banana"],
+        "gramos": 120,
+        "nombre": "plátano banano"
+      },
+      {
+        "raices": ["manzana"],
+        "gramos": 150,
+        "nombre": "manzana"
+      },
+      {
+        "raices": ["naranja"],
+        "gramos": 130,
+        "nombre": "naranja"
+      },
+      {
+        "raices": ["pan"],
+        "gramos": 35,
+        "nombre": "pan blanco"
+      },
+      {
+        "raices": ["arepa"],
+        "gramos": 100,
+        "nombre": "arepa"
+      },
+      {
+        "raices": ["tostada"],
+        "gramos": 30,
+        "nombre": "pan blanco"
+      },
+      {
+        "raices": ["almendra"],
+        "gramos": 1.2
+      },
+      {
+        "raices": ["nuez"],
+        "gramos": 4
+      },
+      {
+        "raices": ["pistacho"],
+        "gramos": 0.7
+      },
+      {
+        "raices": ["maranon", "anacardo"],
+        "gramos": 1.6
+      },
+      {
+        "raices": ["mani"],
+        "gramos": 0.8
+      },
+      {
+        "raices": ["uva"],
+        "gramos": 5
+      },
+      {
+        "raices": ["fresa", "frutilla"],
+        "gramos": 12
+      },
+      {
+        "raices": ["arandano"],
+        "gramos": 1.5
+      },
+      {
+        "raices": ["mora"],
+        "gramos": 5
+      },
+      {
+        "raices": ["datil"],
+        "gramos": 8
+      },
+      {
+        "raices": ["camaron"],
+        "gramos": 10
+      },
+      {
+        "raices": ["aceituna"],
+        "gramos": 4
+      },
+      {
+        "raices": ["galleta"],
+        "gramos": 5
+      },
+      {
+        "raices": ["champinon"],
+        "gramos": 18
+      },
+      {
+        "raices": ["alita"],
+        "gramos": 30
+      },
+      {
+        "raices": ["cereza"],
+        "gramos": 8
+      }
+    ],
+    "platos": [
+      {
+        "nombres": ["bandeja paisa"],
+        "gramos": 700,
+        "v": [180, 9, 17, 8.5]
+      },
+      {
+        "nombres": ["ajiaco"],
+        "gramos": 500,
+        "v": [74, 5, 9, 2]
+      },
+      {
+        "nombres": ["sancocho"],
+        "gramos": 500,
+        "v": [80, 5.5, 9, 2.5]
+      },
+      {
+        "nombres": ["tamal"],
+        "gramos": 300,
+        "v": [185, 8, 19, 8.5]
+      },
+      {
+        "nombres": ["lechona"],
+        "gramos": 300,
+        "v": [215, 12, 14, 12.4]
+      },
+      {
+        "nombres": ["pasta boloñesa", "espagueti a la boloñesa", "espaguetis boloñesa"],
+        "gramos": 350,
+        "v": [130, 7, 16, 4.2]
+      },
+      {
+        "nombres": ["lasaña"],
+        "gramos": 300,
+        "v": [151, 9, 13, 7]
+      },
+      {
+        "nombres": ["paella"],
+        "gramos": 350,
+        "v": [155, 8, 19, 5.2]
+      },
+      {
+        "nombres": ["taco"],
+        "gramos": 100,
+        "v": [215, 10, 19, 11]
+      },
+      {
+        "nombres": ["burrito"],
+        "gramos": 300,
+        "v": [200, 9, 24, 7.5]
+      },
+      {
+        "nombres": ["quesadilla"],
+        "gramos": 150,
+        "v": [290, 13, 25, 15.3]
+      },
+      {
+        "nombres": ["perro caliente", "hot dog"],
+        "gramos": 150,
+        "v": [272, 10, 22, 16]
+      },
+      {
+        "nombres": ["sándwich", "sandwich", "emparedado"],
+        "gramos": 180,
+        "v": [240, 11.5, 26, 10]
+      },
+      {
+        "nombres": ["arroz con leche"],
+        "gramos": 200,
+        "v": [130, 3.4, 22.5, 2.9]
+      },
+      {
+        "nombres": ["arroz chino"],
+        "gramos": 350,
+        "v": [170, 7, 23, 5.5]
+      },
+      {
+        "nombres": ["ceviche"],
+        "gramos": 250,
+        "v": [85, 13, 5, 1.4]
+      },
+      {
+        "nombres": ["pandebono"],
+        "gramos": 60,
+        "v": [320, 9, 40, 13.8]
+      },
+      {
+        "nombres": ["buñuelo"],
+        "gramos": 60,
+        "v": [350, 8, 38, 18.5]
+      },
+      {
+        "nombres": ["almojábana"],
+        "gramos": 60,
+        "v": [300, 10, 37, 12.4]
+      },
+      {
+        "nombres": ["calentado"],
+        "gramos": 400,
+        "v": [165, 6.5, 24, 4.8]
+      },
+      {
+        "nombres": ["mondongo"],
+        "gramos": 450,
+        "v": [90, 8, 7, 3.3]
+      },
+      {
+        "nombres": ["churrasco"],
+        "gramos": 300,
+        "v": [220, 25, 0, 13.3]
+      },
+      {
+        "nombres": ["tortilla española", "tortilla de patatas"],
+        "gramos": 150,
+        "v": [170, 6, 12, 11]
+      },
+      {
+        "nombres": ["pan con queso"],
+        "gramos": 60,
+        "v": [300, 12, 34, 12.9]
+      },
+      {
+        "nombres": ["pan con mantequilla"],
+        "gramos": 40,
+        "v": [330, 7.5, 44, 13.8]
+      },
+      {
+        "nombres": ["té con leche"],
+        "gramos": 240,
+        "v": [20, 1.2, 1.8, 0.9]
+      },
+      {
+        "nombres": ["aguapanela", "agua de panela", "agua panela"],
+        "gramos": 240,
+        "v": [40, 0, 10, 0]
+      }
+    ],
+    "categorias": [
+      {
+        "raices": ["pollo", "pavo"],
+        "v": [165, 31, 0, 3.6],
+        "gramos": 100
+      },
+      {
+        "raices": ["carne", "res", "lomo", "cerdo", "costilla"],
+        "v": [210, 26, 0, 11],
+        "gramos": 100
+      },
+      {
+        "raices": ["huevo"],
+        "v": [155, 13, 1.1, 11],
+        "gramos": 100
+      },
+      {
+        "raices": ["arroz"],
+        "v": [130, 2.7, 28, 0.3],
+        "gramos": 160
+      },
+      {
+        "raices": ["avena"],
+        "v": [375, 13.5, 68, 7],
+        "gramos": 40
+      },
+      {
+        "raices": ["atun", "salmon", "pescado", "trucha"],
+        "v": [180, 24, 0, 9],
+        "gramos": 100
+      },
+      {
+        "raices": ["aguacate"],
+        "v": [160, 2, 8.5, 14.7],
+        "gramos": 100
+      },
+      {
+        "raices": ["yogur", "leche"],
+        "v": [65, 4.5, 5, 3.2],
+        "gramos": 200
+      },
+      {
+        "raices": ["jugo", "zumo", "limonada", "batido"],
+        "v": [45, 0.6, 10.5, 0.2],
+        "gramos": 250
+      },
+      {
+        "raices": ["aromatica", "infusion", "te"],
+        "v": [1, 0, 0.2, 0],
+        "gramos": 240
+      },
+      {
+        "raices": ["sopa", "caldo"],
+        "v": [50, 2.5, 6.5, 1.6],
+        "gramos": 300
+      },
+      {
+        "raices": ["ensalada", "verdura"],
+        "v": [35, 1.6, 6.5, 0.3],
+        "gramos": 150
+      },
+      {
+        "raices": ["fruta"],
+        "v": [57, 0.7, 14, 0.2],
+        "gramos": 150
+      },
+      {
+        "raices": ["frijol", "lenteja", "garbanzo"],
+        "v": [127, 8.7, 22.8, 0.5],
+        "gramos": 170
+      },
+      {
+        "raices": ["pasta", "espagueti", "fideo"],
+        "v": [150, 5.5, 30, 0.9],
+        "gramos": 200
+      },
+      {
+        "raices": ["papa", "patata", "yuca"],
+        "v": [90, 2, 20, 0.2],
+        "gramos": 150
+      },
+      {
+        "raices": ["pan", "tostada"],
+        "v": [265, 9, 49, 3.2],
+        "gramos": 35
+      },
+      {
+        "raices": ["queso"],
+        "v": [300, 20, 3, 23],
+        "gramos": 30
+      },
+      {
+        "raices": ["torta", "pastel", "postre", "brownie", "ponque"],
+        "v": [370, 5, 52, 16],
+        "gramos": 80
+      },
+      {
+        "raices": ["galleta"],
+        "v": [460, 6.5, 68, 18],
+        "gramos": 25
+      },
+      {
+        "raices": ["helado"],
+        "v": [207, 3.5, 24, 11],
+        "gramos": 70
+      },
+      {
+        "raices": ["pizza"],
+        "v": [265, 11, 33, 10],
+        "gramos": 110
+      },
+      {
+        "raices": ["hamburguesa"],
+        "v": [250, 13, 24, 11.5],
+        "gramos": 200
+      }
+    ],
+    "omitir": ["media mañana"],
+    "reemplazos": [["cuchara sopera", "cucharada"], ["cuchara de sopa", "cucharada"]],
+    "porRacion": ["pizza", "torta", "pastel", "ponque", "sandia", "melon", "pina", "papaya"],
+    "corte": ["con", "sin", "en", "al"],
+    "cabezaAlFinal": false
+  },
+  "en": {
+    "miles": ",",
+    "conectores": ["and", "plus", "&"],
+    "con": ["with"],
+    "modificadores": ["skin", "peel", "bone", "salt", "sugar", "water", "ice", "lemon"],
+    "relleno": [
+      "today",
+      "yesterday",
+      "i",
+      "we",
+      "just",
+      "had",
+      "have",
+      "ate",
+      "eaten",
+      "eat",
+      "drank",
+      "drink",
+      "got",
+      "then",
+      "also",
+      "only",
+      "about",
+      "for",
+      "my",
+      "in",
+      "the",
+      "on",
+      "at",
+      "breakfast",
+      "lunch",
+      "dinner",
+      "supper",
+      "snack",
+      "this",
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "articulos": ["the", "some", "few"],
+    "de": ["of"],
+    "numeros": {
+      "a": 1,
+      "an": 1,
+      "one": 1,
+      "two": 2,
+      "three": 3,
+      "four": 4,
+      "five": 5,
+      "six": 6,
+      "seven": 7,
+      "eight": 8,
+      "nine": 9,
+      "ten": 10,
+      "eleven": 11,
+      "twelve": 12,
+      "fifteen": 15,
+      "twenty": 20
+    },
+    "medio": ["half"],
+    "cuarto": ["quarter"],
+    "multiplos": {
+      "couple": 2,
+      "pair": 2,
+      "dozen": 12
+    },
+    "unidades": {
+      "g": 1,
+      "gr": 1,
+      "gram": 1,
+      "grams": 1,
+      "ml": 1,
+      "milliliter": 1,
+      "milliliters": 1,
+      "kg": 1000,
+      "kilo": 1000,
+      "kilos": 1000,
+      "l": 1000,
+      "liter": 1000,
+      "liters": 1000,
+      "oz": 28,
+      "ounce": 28,
+      "ounces": 28,
+      "lb": 454,
+      "lbs": 454,
+      "pound": 454,
+      "pounds": 454
+    },
+    "medidas": {
+      "glass": [250, 150],
+      "cup": [240, 160],
+      "mug": [300, 200],
+      "bowl": [350, 250],
+      "plate": [350, 250],
+      "tablespoon": [15, 15],
+      "tbsp": [15, 15],
+      "teaspoon": [5, 5],
+      "tsp": [5, 5],
+      "can": [330, 120],
+      "bottle": [500, 500],
+      "slice": [35, 35],
+      "handful": [30, 30],
+      "piece": [80, 80],
+      "fillet": [120, 120],
+      "glasses": [250, 150]
+    },
+    "raciones": ["serving", "portion", "unit"],
+    "liquidos": [
+      "water",
+      "milk",
+      "coffee",
+      "tea",
+      "juice",
+      "soup",
+      "broth",
+      "yogurt",
+      "yoghurt",
+      "kefir",
+      "soda",
+      "beer",
+      "wine",
+      "smoothie",
+      "shake",
+      "cola",
+      "lemonade"
+    ],
+    "adornos": ["fresh", "large", "big", "medium", "small", "delicious"],
+    "compuestos": [
+      "mac and cheese",
+      "chicken and rice",
+      "coffee with milk",
+      "tea with milk",
+      "rice and beans",
+      "fish and chips",
+      "peanut butter and jelly sandwich"
+    ],
+    "alias": {
+      "egg": "boiled egg",
+      "chicken": "grilled chicken breast",
+      "chicken breast": "grilled chicken breast",
+      "coffee": "black coffee",
+      "coke": "cola soda",
+      "coca cola": "cola soda",
+      "cocacola": "cola soda",
+      "pepsi": "cola soda",
+      "soda": "cola soda",
+      "diet coke": "diet cola",
+      "coke zero": "diet cola",
+      "banana": "ripe banana",
+      "rice": "white rice",
+      "bread": "white bread",
+      "toast": "white bread",
+      "fries": "french fries",
+      "tea": "green tea",
+      "burger": "hamburger",
+      "salad": "mixed salad",
+      "soup": "vegetable soup",
+      "latte": "coffee with milk",
+      "beef": "lean beef",
+      "steak": "lean beef",
+      "oat": "rolled oats",
+      "shrimp": "cooked shrimp",
+      "potato": "boiled potato",
+      "pizza": "cheese pizza",
+      "orange juice": "orange juice",
+      "peanut": "roasted peanuts",
+      "fish": "white fish"
+    },
+    "piezas": [
+      {
+        "raices": ["egg"],
+        "gramos": 55,
+        "nombre": "boiled egg"
+      },
+      {
+        "raices": ["banana"],
+        "gramos": 120,
+        "nombre": "ripe banana"
+      },
+      {
+        "raices": ["apple"],
+        "gramos": 150,
+        "nombre": "apple"
+      },
+      {
+        "raices": ["orange"],
+        "gramos": 130,
+        "nombre": "orange"
+      },
+      {
+        "raices": ["bread", "toast"],
+        "gramos": 35,
+        "nombre": "white bread"
+      },
+      {
+        "raices": ["almond"],
+        "gramos": 1.2
+      },
+      {
+        "raices": ["walnut"],
+        "gramos": 4
+      },
+      {
+        "raices": ["pistachio"],
+        "gramos": 0.7
+      },
+      {
+        "raices": ["cashew"],
+        "gramos": 1.6
+      },
+      {
+        "raices": ["peanut"],
+        "gramos": 0.8
+      },
+      {
+        "raices": ["grape"],
+        "gramos": 5
+      },
+      {
+        "raices": ["strawberry"],
+        "gramos": 12
+      },
+      {
+        "raices": ["blueberry"],
+        "gramos": 1.5
+      },
+      {
+        "raices": ["blackberry"],
+        "gramos": 5
+      },
+      {
+        "raices": ["date"],
+        "gramos": 8
+      },
+      {
+        "raices": ["shrimp"],
+        "gramos": 10
+      },
+      {
+        "raices": ["olive"],
+        "gramos": 4
+      },
+      {
+        "raices": ["cookie"],
+        "gramos": 15
+      },
+      {
+        "raices": ["cracker"],
+        "gramos": 4
+      },
+      {
+        "raices": ["mushroom"],
+        "gramos": 18
+      },
+      {
+        "raices": ["wing"],
+        "gramos": 30
+      },
+      {
+        "raices": ["cherry"],
+        "gramos": 8
+      }
+    ],
+    "platos": [
+      {
+        "nombres": ["mac and cheese"],
+        "gramos": 250,
+        "v": [165, 6.5, 20, 6.5]
+      },
+      {
+        "nombres": ["rice and beans"],
+        "gramos": 300,
+        "v": [130, 4.5, 24, 1.8]
+      },
+      {
+        "nombres": ["fish and chips"],
+        "gramos": 400,
+        "v": [230, 10, 22, 11.3]
+      },
+      {
+        "nombres": ["peanut butter and jelly sandwich"],
+        "gramos": 100,
+        "v": [350, 11, 45, 14]
+      },
+      {
+        "nombres": ["spaghetti bolognese"],
+        "gramos": 350,
+        "v": [130, 7, 16, 4.2]
+      },
+      {
+        "nombres": ["lasagna", "lasagne"],
+        "gramos": 300,
+        "v": [151, 9, 13, 7]
+      },
+      {
+        "nombres": ["paella"],
+        "gramos": 350,
+        "v": [155, 8, 19, 5.2]
+      },
+      {
+        "nombres": ["taco"],
+        "gramos": 100,
+        "v": [215, 10, 19, 11]
+      },
+      {
+        "nombres": ["burrito"],
+        "gramos": 300,
+        "v": [200, 9, 24, 7.5]
+      },
+      {
+        "nombres": ["quesadilla"],
+        "gramos": 150,
+        "v": [290, 13, 25, 15.3]
+      },
+      {
+        "nombres": ["hot dog"],
+        "gramos": 150,
+        "v": [272, 10, 22, 16]
+      },
+      {
+        "nombres": ["sandwich"],
+        "gramos": 180,
+        "v": [240, 11.5, 26, 10]
+      },
+      {
+        "nombres": ["fried rice"],
+        "gramos": 350,
+        "v": [170, 7, 23, 5.5]
+      },
+      {
+        "nombres": ["pancake"],
+        "gramos": 40,
+        "v": [227, 6.4, 28, 9.7]
+      },
+      {
+        "nombres": ["waffle"],
+        "gramos": 75,
+        "v": [290, 8, 33, 14]
+      },
+      {
+        "nombres": ["bagel"],
+        "gramos": 100,
+        "v": [265, 10.5, 52, 1.6]
+      },
+      {
+        "nombres": ["muffin"],
+        "gramos": 110,
+        "v": [375, 5.5, 50, 17]
+      },
+      {
+        "nombres": ["donut", "doughnut"],
+        "gramos": 60,
+        "v": [420, 5, 50, 22.2]
+      },
+      {
+        "nombres": ["chili"],
+        "gramos": 350,
+        "v": [110, 8, 10, 4.2]
+      },
+      {
+        "nombres": ["caesar salad"],
+        "gramos": 250,
+        "v": [150, 7, 7, 10.4]
+      },
+      {
+        "nombres": ["tea with milk"],
+        "gramos": 240,
+        "v": [20, 1.2, 1.8, 0.9]
+      }
+    ],
+    "categorias": [
+      {
+        "raices": ["chicken", "turkey"],
+        "v": [165, 31, 0, 3.6],
+        "gramos": 100
+      },
+      {
+        "raices": ["beef", "steak", "meat", "pork", "lamb"],
+        "v": [210, 26, 0, 11],
+        "gramos": 100
+      },
+      {
+        "raices": ["egg"],
+        "v": [155, 13, 1.1, 11],
+        "gramos": 100
+      },
+      {
+        "raices": ["rice"],
+        "v": [130, 2.7, 28, 0.3],
+        "gramos": 160
+      },
+      {
+        "raices": ["oat"],
+        "v": [375, 13.5, 68, 7],
+        "gramos": 40
+      },
+      {
+        "raices": ["oatmeal", "porridge"],
+        "v": [71, 2.5, 12, 1.5],
+        "gramos": 234
+      },
+      {
+        "raices": ["tuna", "salmon", "fish"],
+        "v": [180, 24, 0, 9],
+        "gramos": 100
+      },
+      {
+        "raices": ["avocado"],
+        "v": [160, 2, 8.5, 14.7],
+        "gramos": 100
+      },
+      {
+        "raices": ["yogurt", "yoghurt", "milk"],
+        "v": [65, 4.5, 5, 3.2],
+        "gramos": 200
+      },
+      {
+        "raices": ["juice", "smoothie", "lemonade"],
+        "v": [45, 0.6, 10.5, 0.2],
+        "gramos": 250
+      },
+      {
+        "raices": ["tea"],
+        "v": [1, 0, 0.2, 0],
+        "gramos": 240
+      },
+      {
+        "raices": ["soup", "broth"],
+        "v": [50, 2.5, 6.5, 1.6],
+        "gramos": 300
+      },
+      {
+        "raices": ["salad", "vegetable"],
+        "v": [35, 1.6, 6.5, 0.3],
+        "gramos": 150
+      },
+      {
+        "raices": ["fruit"],
+        "v": [57, 0.7, 14, 0.2],
+        "gramos": 150
+      },
+      {
+        "raices": ["bean", "lentil", "chickpea"],
+        "v": [127, 8.7, 22.8, 0.5],
+        "gramos": 170
+      },
+      {
+        "raices": ["pasta", "spaghetti", "noodle"],
+        "v": [150, 5.5, 30, 0.9],
+        "gramos": 200
+      },
+      {
+        "raices": ["potato"],
+        "v": [90, 2, 20, 0.2],
+        "gramos": 150
+      },
+      {
+        "raices": ["bread", "toast"],
+        "v": [265, 9, 49, 3.2],
+        "gramos": 35
+      },
+      {
+        "raices": ["cheese"],
+        "v": [300, 20, 3, 23],
+        "gramos": 30
+      },
+      {
+        "raices": ["cake", "pie", "dessert", "brownie"],
+        "v": [370, 5, 52, 16],
+        "gramos": 80
+      },
+      {
+        "raices": ["cookie", "cracker"],
+        "v": [460, 6.5, 68, 18],
+        "gramos": 25
+      },
+      {
+        "raices": ["cream"],
+        "v": [207, 3.5, 24, 11],
+        "gramos": 70
+      },
+      {
+        "raices": ["pizza"],
+        "v": [265, 11, 33, 10],
+        "gramos": 110
+      },
+      {
+        "raices": ["burger", "hamburger"],
+        "v": [250, 13, 24, 11.5],
+        "gramos": 200
+      }
+    ],
+    "omitir": [],
+    "reemplazos": [],
+    "porRacion": ["pizza", "cake", "pie", "watermelon", "melon", "pineapple", "papaya"],
+    "corte": ["with", "without", "in", "no"],
+    "cabezaAlFinal": true
+  },
+  "pt": {
+    "miles": ".",
+    "conectores": ["e", "mais", "&"],
+    "con": ["com"],
+    "modificadores": ["pele", "casca", "osso", "sal", "acucar", "agua", "gas", "gelo", "limao"],
+    "relleno": [
+      "hoje",
+      "ontem",
+      "eu",
+      "nos",
+      "comi",
+      "comemos",
+      "comido",
+      "almocei",
+      "almocamos",
+      "jantei",
+      "jantamos",
+      "tomei",
+      "tomamos",
+      "bebi",
+      "bebemos",
+      "lanchei",
+      "foi",
+      "so",
+      "tambem",
+      "depois",
+      "quase",
+      "no",
+      "na",
+      "em",
+      "ao",
+      "de",
+      "para",
+      "pro",
+      "almoco",
+      "jantar",
+      "janta",
+      "lanche",
+      "ceia",
+      "manha",
+      "tarde",
+      "noite"
+    ],
+    "articulos": ["o", "a", "os", "as", "uns", "umas", "alguns", "algumas", "meu", "minha"],
+    "de": ["de", "do", "da", "dos", "das"],
+    "numeros": {
+      "um": 1,
+      "uma": 1,
+      "dois": 2,
+      "duas": 2,
+      "tres": 3,
+      "quatro": 4,
+      "cinco": 5,
+      "seis": 6,
+      "sete": 7,
+      "oito": 8,
+      "nove": 9,
+      "dez": 10,
+      "onze": 11,
+      "doze": 12,
+      "quinze": 15,
+      "vinte": 20,
+      "cem": 100,
+      "duzentos": 200,
+      "duzentas": 200,
+      "trezentos": 300
+    },
+    "medio": ["meio", "meia"],
+    "cuarto": ["quarto"],
+    "multiplos": {
+      "par": 2,
+      "duzia": 12
+    },
+    "unidades": {
+      "g": 1,
+      "gr": 1,
+      "grama": 1,
+      "gramas": 1,
+      "ml": 1,
+      "mililitro": 1,
+      "mililitros": 1,
+      "kg": 1000,
+      "quilo": 1000,
+      "quilos": 1000,
+      "l": 1000,
+      "litro": 1000,
+      "litros": 1000
+    },
+    "medidas": {
+      "copo": [250, 150],
+      "xicara": [240, 160],
+      "taca": [150, 150],
+      "tigela": [350, 250],
+      "prato": [350, 250],
+      "colher": [15, 15],
+      "lata": [330, 120],
+      "garrafa": [500, 500],
+      "fatia": [35, 35],
+      "punhado": [30, 30],
+      "pedaco": [80, 80],
+      "file": [120, 120],
+      "concha": [130, 100],
+      "colherinha": [5, 5]
+    },
+    "raciones": ["porcao", "unidade"],
+    "liquidos": [
+      "agua",
+      "leite",
+      "cafe",
+      "cha",
+      "suco",
+      "sopa",
+      "caldo",
+      "iogurte",
+      "kefir",
+      "refrigerante",
+      "cerveja",
+      "vinho",
+      "vitamina",
+      "limonada"
+    ],
+    "adornos": [
+      "fresco",
+      "fresca",
+      "grande",
+      "medio",
+      "pequeno",
+      "pequena",
+      "delicioso",
+      "deliciosa"
+    ],
+    "compuestos": [
+      "café com leite",
+      "arroz com frango",
+      "chá com leite",
+      "pão com manteiga",
+      "pão com queijo",
+      "arroz e feijão"
+    ],
+    "alias": {
+      "ovo": "ovo cozido",
+      "frango": "peito de frango",
+      "cafe": "café preto",
+      "cafe preto": "café preto",
+      "cafezinho": "café preto",
+      "coca cola": "refrigerante de cola",
+      "cocacola": "refrigerante de cola",
+      "coca": "refrigerante de cola",
+      "pepsi": "refrigerante de cola",
+      "refrigerante": "refrigerante de cola",
+      "coca zero": "refrigerante de cola sem açúcar",
+      "coca cola zero": "refrigerante de cola sem açúcar",
+      "banana": "banana madura",
+      "arroz": "arroz branco",
+      "pao": "pão de forma branco",
+      "pao integral": "pão integral",
+      "batata": "batata cozida",
+      "feijao": "feijão preto",
+      "macarrao": "macarrão cozido",
+      "aipim": "mandioca cozida",
+      "macaxeira": "mandioca cozida",
+      "cha": "chá verde",
+      "salada": "salada mista",
+      "sopa": "sopa de legumes",
+      "carne": "carne bovina",
+      "bife": "carne bovina",
+      "queijo": "queijo branco",
+      "pizza": "pizza de queijo",
+      "suco de laranja": "suco de laranja",
+      "hamburguer": "hambúrguer simples",
+      "amendoim": "amendoim torrado"
+    },
+    "piezas": [
+      {
+        "raices": ["ovo"],
+        "gramos": 55,
+        "nombre": "ovo cozido"
+      },
+      {
+        "raices": ["banana"],
+        "gramos": 120,
+        "nombre": "banana madura"
+      },
+      {
+        "raices": ["maca"],
+        "gramos": 150,
+        "nombre": "maçã"
+      },
+      {
+        "raices": ["laranja"],
+        "gramos": 130,
+        "nombre": "laranja"
+      },
+      {
+        "raices": ["pao"],
+        "gramos": 35,
+        "nombre": "pão de forma branco"
+      },
+      {
+        "raices": ["torrada"],
+        "gramos": 30,
+        "nombre": "pão de forma branco"
+      },
+      {
+        "raices": ["amendoa"],
+        "gramos": 1.2
+      },
+      {
+        "raices": ["noz"],
+        "gramos": 4
+      },
+      {
+        "raices": ["castanha"],
+        "gramos": 1.6
+      },
+      {
+        "raices": ["pistache"],
+        "gramos": 0.7
+      },
+      {
+        "raices": ["uva"],
+        "gramos": 5
+      },
+      {
+        "raices": ["morango"],
+        "gramos": 12
+      },
+      {
+        "raices": ["mirtilo"],
+        "gramos": 1.5
+      },
+      {
+        "raices": ["amora"],
+        "gramos": 5
+      },
+      {
+        "raices": ["tamara"],
+        "gramos": 8
+      },
+      {
+        "raices": ["camarao"],
+        "gramos": 10
+      },
+      {
+        "raices": ["azeitona"],
+        "gramos": 4
+      },
+      {
+        "raices": ["biscoito", "bolacha"],
+        "gramos": 7
+      },
+      {
+        "raices": ["cogumelo"],
+        "gramos": 18
+      },
+      {
+        "raices": ["cereja"],
+        "gramos": 8
+      }
+    ],
+    "platos": [
+      {
+        "nombres": ["feijoada"],
+        "gramos": 400,
+        "v": [148, 9, 11, 7.5]
+      },
+      {
+        "nombres": ["arroz e feijão"],
+        "gramos": 300,
+        "v": [125, 4.6, 23.5, 1.4]
+      },
+      {
+        "nombres": ["pão de queijo"],
+        "gramos": 40,
+        "v": [330, 7, 38, 16.7]
+      },
+      {
+        "nombres": ["coxinha"],
+        "gramos": 80,
+        "v": [280, 10, 27, 14.7]
+      },
+      {
+        "nombres": ["pastel"],
+        "gramos": 90,
+        "v": [300, 8, 28, 17.3]
+      },
+      {
+        "nombres": ["moqueca"],
+        "gramos": 350,
+        "v": [110, 12, 4, 5.1]
+      },
+      {
+        "nombres": ["estrogonofe", "strogonoff"],
+        "gramos": 300,
+        "v": [170, 13, 6, 10.4]
+      },
+      {
+        "nombres": ["tapioca"],
+        "gramos": 100,
+        "v": [240, 3, 48, 4]
+      },
+      {
+        "nombres": ["açaí na tigela"],
+        "gramos": 300,
+        "v": [150, 2, 25, 4.7]
+      },
+      {
+        "nombres": ["brigadeiro"],
+        "gramos": 20,
+        "v": [390, 5, 58, 15.3]
+      },
+      {
+        "nombres": ["espaguete à bolonhesa", "macarrão à bolonhesa"],
+        "gramos": 350,
+        "v": [130, 7, 16, 4.2]
+      },
+      {
+        "nombres": ["lasanha"],
+        "gramos": 300,
+        "v": [151, 9, 13, 7]
+      },
+      {
+        "nombres": ["cachorro quente"],
+        "gramos": 150,
+        "v": [272, 10, 22, 16]
+      },
+      {
+        "nombres": ["sanduíche"],
+        "gramos": 180,
+        "v": [240, 11.5, 26, 10]
+      },
+      {
+        "nombres": ["misto quente"],
+        "gramos": 120,
+        "v": [290, 14, 27, 14]
+      },
+      {
+        "nombres": ["pão com manteiga"],
+        "gramos": 40,
+        "v": [330, 7.5, 44, 13.8]
+      },
+      {
+        "nombres": ["pão com queijo"],
+        "gramos": 60,
+        "v": [300, 12, 34, 12.9]
+      },
+      {
+        "nombres": ["chá com leite"],
+        "gramos": 240,
+        "v": [20, 1.2, 1.8, 0.9]
+      },
+      {
+        "nombres": ["cuscuz nordestino"],
+        "gramos": 150,
+        "v": [113, 2.5, 25, 0.3]
+      }
+    ],
+    "categorias": [
+      {
+        "raices": ["frango", "peru"],
+        "v": [165, 31, 0, 3.6],
+        "gramos": 100
+      },
+      {
+        "raices": ["carne", "bife", "lombo", "porco", "picanha"],
+        "v": [210, 26, 0, 11],
+        "gramos": 100
+      },
+      {
+        "raices": ["ovo"],
+        "v": [155, 13, 1.1, 11],
+        "gramos": 100
+      },
+      {
+        "raices": ["arroz"],
+        "v": [130, 2.7, 28, 0.3],
+        "gramos": 160
+      },
+      {
+        "raices": ["aveia"],
+        "v": [375, 13.5, 68, 7],
+        "gramos": 40
+      },
+      {
+        "raices": ["atum", "salmao", "peixe"],
+        "v": [180, 24, 0, 9],
+        "gramos": 100
+      },
+      {
+        "raices": ["abacate"],
+        "v": [160, 2, 8.5, 14.7],
+        "gramos": 100
+      },
+      {
+        "raices": ["iogurte", "leite"],
+        "v": [65, 4.5, 5, 3.2],
+        "gramos": 200
+      },
+      {
+        "raices": ["suco", "vitamina", "limonada"],
+        "v": [45, 0.6, 10.5, 0.2],
+        "gramos": 250
+      },
+      {
+        "raices": ["cha"],
+        "v": [1, 0, 0.2, 0],
+        "gramos": 240
+      },
+      {
+        "raices": ["sopa", "caldo"],
+        "v": [50, 2.5, 6.5, 1.6],
+        "gramos": 300
+      },
+      {
+        "raices": ["salada", "verdura", "legume"],
+        "v": [35, 1.6, 6.5, 0.3],
+        "gramos": 150
+      },
+      {
+        "raices": ["fruta"],
+        "v": [57, 0.7, 14, 0.2],
+        "gramos": 150
+      },
+      {
+        "raices": ["feijao", "lentilha"],
+        "v": [127, 8.7, 22.8, 0.5],
+        "gramos": 170
+      },
+      {
+        "raices": ["macarrao", "espaguete", "massa"],
+        "v": [150, 5.5, 30, 0.9],
+        "gramos": 200
+      },
+      {
+        "raices": ["batata", "mandioca"],
+        "v": [90, 2, 20, 0.2],
+        "gramos": 150
+      },
+      {
+        "raices": ["pao", "torrada"],
+        "v": [265, 9, 49, 3.2],
+        "gramos": 35
+      },
+      {
+        "raices": ["queijo"],
+        "v": [300, 20, 3, 23],
+        "gramos": 30
+      },
+      {
+        "raices": ["bolo", "torta", "sobremesa"],
+        "v": [370, 5, 52, 16],
+        "gramos": 80
+      },
+      {
+        "raices": ["biscoito", "bolacha"],
+        "v": [460, 6.5, 68, 18],
+        "gramos": 25
+      },
+      {
+        "raices": ["sorvete"],
+        "v": [207, 3.5, 24, 11],
+        "gramos": 70
+      },
+      {
+        "raices": ["pizza"],
+        "v": [265, 11, 33, 10],
+        "gramos": 110
+      },
+      {
+        "raices": ["hamburguer"],
+        "v": [250, 13, 24, 11.5],
+        "gramos": 200
+      }
+    ],
+    "omitir": ["café da manhã"],
+    "reemplazos": [["colher de sopa", "colher"], ["colher de chá", "colherinha"]],
+    "porRacion": ["pizza", "bolo", "torta", "melancia", "melao", "abacaxi", "mamao"],
+    "corte": ["com", "sem", "em", "no", "ao"],
+    "cabezaAlFinal": false
+  }
+}

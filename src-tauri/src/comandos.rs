@@ -679,6 +679,18 @@ pub async fn libre_crear(
 }
 
 #[tauri::command]
+pub async fn libre_editar(
+    estado: tauri::State<'_, Estado>,
+    id: i64,
+    contador: crate::cuidado::NuevoContador,
+) -> ScResult<()> {
+    en_db(&estado, move |db| {
+        crate::cuidado::editar_contador(db, id, &contador)
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn libre_ganas(
     estado: tauri::State<'_, Estado>,
     id: i64,
@@ -796,6 +808,93 @@ pub async fn hub_estado(
     tauri::async_runtime::spawn_blocking(move || servicio.estado())
         .await
         .map_err(|_| ScError::Internal)?
+}
+
+/// Ajustes → NB Hub: contrato, módulos compilados, tablero, precios de NB Capital y copia
+/// cifrada. Consulta el llavero, por eso fuera del hilo de la ventana.
+#[tauri::command]
+pub async fn suite_estado(estado: tauri::State<'_, Estado>) -> ScResult<crate::suite::EstadoSuite> {
+    let (db, rutas) = (estado.db.clone(), estado.rutas.clone());
+    tauri::async_runtime::spawn_blocking(move || Ok(crate::suite::estado(&db, &rutas)))
+        .await
+        .map_err(|_| ScError::Internal)?
+}
+
+/// Enciende o apaga una función con otra app de la suite. Encender exige que esa app esté
+/// instalada (`COMPONENT_UNAVAILABLE` si no).
+#[tauri::command]
+pub async fn suite_puente(
+    estado: tauri::State<'_, Estado>,
+    puente: crate::puentes::Puente,
+    activo: bool,
+) -> ScResult<()> {
+    en_db(&estado, move |db| crate::puentes::fijar(db, puente, activo)).await
+}
+
+/// Pide la clave de copias a NB Hub (`backup_app_key`). `false` si NB Hub no la entregó.
+#[tauri::command]
+pub async fn copia_cifrada_desde_hub() -> ScResult<bool> {
+    tauri::async_runtime::spawn_blocking(crate::copia_cifrada::pedir_a_hub)
+        .await
+        .map_err(|_| ScError::Internal)
+}
+
+/// Guarda la Llave Soberana en el llavero. La frase no se registra ni se devuelve.
+#[tauri::command]
+pub async fn copia_cifrada_llave(frase: String) -> ScResult<()> {
+    if frase.len() > 400 {
+        return Err(ScError::InvalidInput);
+    }
+    tauri::async_runtime::spawn_blocking(move || crate::copia_cifrada::guardar_llave(&frase))
+        .await
+        .map_err(|_| ScError::Internal)?
+}
+
+#[tauri::command]
+pub async fn copia_cifrada_olvidar() -> ScResult<()> {
+    tauri::async_runtime::spawn_blocking(crate::copia_cifrada::olvidar_llave)
+        .await
+        .map_err(|_| ScError::Internal)?
+}
+
+/// Elige (con el diálogo nativo) o, con `quitar`, olvida la carpeta de las copias cifradas.
+/// Devuelve `false` si la persona cerró el diálogo.
+#[tauri::command]
+pub async fn copia_cifrada_carpeta(app: AppHandle, titulo: String, quitar: bool) -> ScResult<bool> {
+    if titulo.len() > 200 {
+        return Err(ScError::InvalidInput);
+    }
+    let rutas = app.state::<Estado>().rutas.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        if quitar {
+            crate::copia_cifrada::fijar_carpeta(&rutas, None)?;
+            return Ok(true);
+        }
+        use tauri_plugin_dialog::DialogExt;
+        let Some(elegida) = app
+            .dialog()
+            .file()
+            .set_title(&titulo)
+            .blocking_pick_folder()
+            .and_then(|f| f.into_path().ok())
+        else {
+            return Ok(false);
+        };
+        crate::copia_cifrada::fijar_carpeta(&rutas, Some(&elegida))?;
+        Ok(true)
+    })
+    .await
+    .map_err(|_| ScError::Internal)?
+}
+
+/// Hace ahora la copia cifrada. Devuelve el nombre del archivo, o `None` sin llave o carpeta.
+#[tauri::command]
+pub async fn copia_cifrada_ahora(estado: tauri::State<'_, Estado>) -> ScResult<Option<String>> {
+    let rutas = estado.rutas.clone();
+    en_db(&estado, move |db| {
+        crate::copia_cifrada::si_toca(db, &rutas, true)
+    })
+    .await
 }
 
 #[tauri::command]
@@ -1187,6 +1286,39 @@ fn guardar_con_dialogo(
 
 fn hoy_para_nombre() -> String {
     crate::fechas::hoy().format("%Y-%m-%d").to_string()
+}
+
+// --- Tu año ------------------------------------------------------------------
+
+/// Lo que hubo en un año. Cota: 366 días (`anio::anio`).
+#[tauri::command]
+pub async fn anio(estado: tauri::State<'_, Estado>, anio: i32) -> ScResult<crate::anio::Anio> {
+    en_db(&estado, move |db| crate::anio::anio(db, anio)).await
+}
+
+/// Guarda la imagen del año donde la persona elija.
+#[tauri::command]
+pub async fn anio_guardar_imagen(
+    app: AppHandle,
+    anio: i32,
+    titulo: String,
+    png: Vec<u8>,
+) -> ScResult<bool> {
+    crate::anio::validar_imagen(&png)?;
+    if titulo.chars().count() > 120 {
+        return Err(ScError::InvalidInput);
+    }
+    tauri::async_runtime::spawn_blocking(move || {
+        guardar_con_dialogo(
+            &app,
+            &titulo,
+            ("PNG", &["png"]),
+            &format!("nb-selfcare-{anio}.png"),
+            &png,
+        )
+    })
+    .await
+    .map_err(|_| ScError::Internal)?
 }
 
 // --- Cocina ------------------------------------------------------------------

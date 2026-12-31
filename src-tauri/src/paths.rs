@@ -14,6 +14,15 @@ use crate::error::{ScError, ScResult};
 /// Variable que aísla el entorno durante las pruebas.
 pub const TEST_DIR_ENV: &str = "NB_SELFCARE_TEST_DIR";
 
+/// La carpeta común de la suite NB (`nb-digital`), compartida por todas las apps: Linux
+/// `$XDG_DATA_HOME` o `~/.local/share`, Windows `%LOCALAPPDATA%` y macOS
+/// `~/Library/Application Support` (`NB_SUITE_DIR` la sustituye). Ahí viven los puentes de solo lectura entre apps.
+#[must_use]
+pub fn carpeta_suite() -> Option<PathBuf> {
+    // La misma resolución que el resto de la suite, con `NB_SUITE_DIR` para pruebas.
+    nb_suite::presencia::carpeta_suite()
+}
+
 /// Directorios del runtime.
 #[derive(Debug, Clone)]
 pub struct Rutas {

@@ -10,6 +10,7 @@
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
   import { diaLegible, diaLocal, numero } from '#lib/core/dia.ts';
+  import { hoyVivo, seguirHoy } from '#lib/core/hoy-vivo.svelte.ts';
   import { tituloMovimiento, valorMovimiento } from '#lib/core/movimiento.ts';
   import EstadoCarga from '../EstadoCarga.svelte';
   import DialogoConfirmar from '../DialogoConfirmar.svelte';
@@ -21,14 +22,20 @@
   const datos = new Recurso<ipc.Evolucion>();
   const movimientos = new Recurso<ipc.Movimiento[]>();
   let rango = $state(30);
-  const hoy = diaLocal();
+  const hoy = $derived(hoyVivo());
+  // En hora local: con `toISOString` el día salía mal al este de UTC+12.
   const haceDias = (n: number) => {
-    const d = new Date(`${hoy}T12:00:00`);
+    const d = new Date();
+    d.setHours(12, 0, 0, 0);
     d.setDate(d.getDate() - n);
-    return d.toISOString().slice(0, 10);
+    return diaLocal(d);
   };
   let desde = $state(haceDias(13));
-  let hasta = $state(hoy);
+  let hasta = $state(diaLocal());
+  seguirHoy(
+    () => hasta,
+    (nuevo) => (hasta = nuevo)
+  );
   let tipo = $state<ipc.TipoDeMovimiento | 'todos'>('todos');
   let borrando = $state<ipc.Movimiento | null>(null);
 
@@ -117,15 +124,6 @@
   const serie = (dias: ipc.DiaEvolucion[], m: ipc.Medida) =>
     dias.map((d) => ({ dia: d.dia, valor: d[clave[m]] as number | null }));
 
-  function frase(r: ipc.Relacion) {
-    const base = r.coeficiente > 0 ? e.juntos : e.opuestos;
-    return (
-      base
-        .replace('{a}', nombre(r.causaPosible).toLowerCase())
-        .replace('{b}', nombre(r.efecto).toLowerCase()) +
-      (r.diaAnterior ? ` ${e.diaSiguiente}` : '')
-    );
-  }
   const filtrados = $derived(
     (movimientos.datos ?? []).filter((m) => tipo === 'todos' || m.tipo === tipo)
   );
@@ -163,14 +161,10 @@
                 : `${numero(c.anterior, dec(c.medida))} ${UNIDADES[c.medida]}`}</small
             >
             {#if delta !== null && Math.abs(delta) > 0.05}
-              <small
-                class="delta"
-                class:bien={sentido !== undefined && delta > 0 === sentido}
-                class:revisar={sentido !== undefined && delta > 0 !== sentido}
+              <small class="delta" class:bien={sentido !== undefined && delta > 0 === sentido}
                 >{delta > 0 ? '▲' : '▼'}
                 {numero(Math.abs(delta), dec(c.medida))}
-                {UNIDADES[c.medida]}{#if sentido !== undefined}
-                  · {delta > 0 === sentido ? e.mejor : e.peor}{/if}</small
+                {UNIDADES[c.medida]}{delta > 0 === sentido ? ` · ${e.mejor}` : ''}</small
               >
             {/if}
           </div>
@@ -178,22 +172,6 @@
       </div>
     {/if}
   </section>
-  {#if datos.datos}
-    <section class="panel">
-      <h2>{e.relaciones}</h2>
-      <p class="ayuda">{e.relacionesAyuda}</p>
-      {#if datos.datos.relaciones.length === 0}<p class="ayuda">{e.sinRelaciones}</p>{/if}
-      <ul class="relaciones">
-        {#each datos.datos.relaciones as r}
-          <li>
-            <span>{frase(r)}</span><small
-              >r = {numero(r.coeficiente, 2)} · {e.muestra.replace('{n}', String(r.muestra))}</small
-            >
-          </li>
-        {/each}
-      </ul>
-    </section>
-  {/if}
 {:else if vista === 'tendencias'}
   <section class="panel">
     <div class="cabecera">
@@ -339,29 +317,6 @@
   }
   .delta.bien {
     color: var(--m3c-primary);
-  }
-  .delta.revisar {
-    color: var(--m3c-tertiary);
-  }
-  .relaciones {
-    list-style: none;
-    padding: 0;
-    margin: var(--sc-espacio-3) 0 0;
-    display: grid;
-    gap: var(--sc-espacio-2);
-  }
-  .relaciones li {
-    flex-wrap: wrap;
-    display: flex;
-    justify-content: space-between;
-    gap: var(--sc-espacio-3);
-    padding: var(--sc-espacio-3) var(--sc-espacio-4);
-    border-radius: var(--sc-radio-md);
-    background: var(--m3c-surface-container);
-  }
-  .relaciones small {
-    color: var(--m3c-on-surface-variant);
-    white-space: nowrap;
   }
   .cabecera {
     display: flex;

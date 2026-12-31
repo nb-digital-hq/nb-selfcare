@@ -10,7 +10,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 165.0,
     "protein_per100g": 31.0,
@@ -40,7 +40,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 205.0,
     "protein_per100g": 27.0,
@@ -70,7 +70,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 179.0,
     "protein_per100g": 24.7,
@@ -100,7 +100,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 206.0,
     "protein_per100g": 22.0,
@@ -130,7 +130,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 100.0,
     "kcal_per100g": 116.0,
     "protein_per100g": 26.0,
@@ -160,7 +160,7 @@
       "en": "1 unit (50 g)",
       "pt": "1 unidade (50 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 50.0,
     "kcal_per100g": 143.0,
     "protein_per100g": 12.6,
@@ -190,7 +190,7 @@
       "en": "1 unit (33 g)",
       "pt": "1 unidade (33 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 33.0,
     "kcal_per100g": 52.0,
     "protein_per100g": 10.9,
@@ -220,7 +220,7 @@
       "en": "1 cup (150 g)",
       "pt": "1 xícara (150 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 73.0,
     "protein_per100g": 10.0,
@@ -250,7 +250,7 @@
       "en": "1 slice (30 g)",
       "pt": "1 fatia (30 g)"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 30.0,
     "kcal_per100g": 260.0,
     "protein_per100g": 18.0,
@@ -280,7 +280,7 @@
       "en": "1 unit (118 g)",
       "pt": "1 unidade (118 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 118.0,
     "kcal_per100g": 89.0,
     "protein_per100g": 1.1,
@@ -310,7 +310,7 @@
       "en": "1/2 unit (100 g)",
       "pt": "1/2 unidade (100 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 160.0,
     "protein_per100g": 2.0,
@@ -340,7 +340,7 @@
       "en": "1 unit (180 g)",
       "pt": "1 unidade (180 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 180.0,
     "kcal_per100g": 52.0,
     "protein_per100g": 0.3,
@@ -370,7 +370,7 @@
       "en": "1 cup (30 g)",
       "pt": "1 xícara (30 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 23.0,
     "protein_per100g": 2.9,
@@ -400,7 +400,7 @@
       "en": "1 cup (150 g)",
       "pt": "1 xícara (150 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 35.0,
     "protein_per100g": 2.4,
@@ -430,7 +430,7 @@
       "en": "1 cup (158 g)",
       "pt": "1 xícara (158 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 158.0,
     "kcal_per100g": 130.0,
     "protein_per100g": 2.7,
@@ -460,7 +460,7 @@
       "en": "1 medium unit (150 g)",
       "pt": "1 unidade média (150 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 87.0,
     "protein_per100g": 1.9,
@@ -490,7 +490,7 @@
       "en": "1/2 cup dry (40 g)",
       "pt": "1/2 xícara seca (40 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 40.0,
     "kcal_per100g": 389.0,
     "protein_per100g": 16.9,
@@ -520,7 +520,7 @@
       "en": "1 unit (100 g)",
       "pt": "1 unidade (100 g)"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 100.0,
     "kcal_per100g": 210.0,
     "protein_per100g": 4.5,
@@ -550,7 +550,7 @@
       "en": "1 cup (198 g)",
       "pt": "1 xícara (198 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 198.0,
     "kcal_per100g": 116.0,
     "protein_per100g": 9.0,
@@ -580,7 +580,7 @@
       "en": "1 tablespoon (14 g)",
       "pt": "1 colher de sopa (14 g)"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 14.0,
     "kcal_per100g": 884.0,
     "protein_per100g": 0.0,
@@ -610,7 +610,7 @@
       "en": "1 handful (30 g)",
       "pt": "1 punhado (30 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 579.0,
     "protein_per100g": 21.2,
@@ -640,7 +640,7 @@
       "en": "1 cup (240 ml)",
       "pt": "1 xícara (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 240.0,
     "kcal_per100g": 1.0,
     "protein_per100g": 0.1,
@@ -670,7 +670,7 @@
       "en": "1 glass (250 ml)",
       "pt": "1 copo (250 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 250.0,
     "kcal_per100g": 0.0,
     "protein_per100g": 0.0,
@@ -700,7 +700,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 135.0,
     "protein_per100g": 30.0,
@@ -730,7 +730,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 217.0,
     "protein_per100g": 26.1,
@@ -760,7 +760,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 254.0,
     "protein_per100g": 25.9,
@@ -790,7 +790,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 206.0,
     "protein_per100g": 27.0,
@@ -820,7 +820,7 @@
       "en": "1 chop",
       "pt": "1 costeleta"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 120.0,
     "kcal_per100g": 231.0,
     "protein_per100g": 26.0,
@@ -850,7 +850,7 @@
       "en": "2 strips",
       "pt": "2 tiras"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 16.0,
     "kcal_per100g": 541.0,
     "protein_per100g": 37.0,
@@ -880,7 +880,7 @@
       "en": "2 slices",
       "pt": "2 fatias"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 40.0,
     "kcal_per100g": 145.0,
     "protein_per100g": 21.0,
@@ -910,7 +910,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 45.0,
     "kcal_per100g": 290.0,
     "protein_per100g": 10.5,
@@ -940,7 +940,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 60.0,
     "kcal_per100g": 455.0,
     "protein_per100g": 24.0,
@@ -970,7 +970,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 175.0,
     "protein_per100g": 27.0,
@@ -1000,7 +1000,7 @@
       "en": "1 piece",
       "pt": "1 pedaço"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 120.0,
     "kcal_per100g": 239.0,
     "protein_per100g": 27.3,
@@ -1030,7 +1030,7 @@
       "en": "4 wings",
       "pt": "4 asinhas"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 120.0,
     "kcal_per100g": 290.0,
     "protein_per100g": 27.0,
@@ -1060,7 +1060,7 @@
       "en": "1 fillet",
       "pt": "1 filé"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 120.0,
     "kcal_per100g": 128.0,
     "protein_per100g": 26.0,
@@ -1090,7 +1090,7 @@
       "en": "1 fillet",
       "pt": "1 filé"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 120.0,
     "kcal_per100g": 105.0,
     "protein_per100g": 23.0,
@@ -1120,7 +1120,7 @@
       "en": "1 can",
       "pt": "1 lata"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 90.0,
     "kcal_per100g": 208.0,
     "protein_per100g": 24.6,
@@ -1150,7 +1150,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 99.0,
     "protein_per100g": 24.0,
@@ -1180,7 +1180,7 @@
       "en": "1 can",
       "pt": "1 lata"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 120.0,
     "kcal_per100g": 198.0,
     "protein_per100g": 29.0,
@@ -1210,7 +1210,7 @@
       "en": "50 g",
       "pt": "50 g"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 50.0,
     "kcal_per100g": 117.0,
     "protein_per100g": 18.3,
@@ -1240,7 +1240,7 @@
       "en": "1 glass (240 ml)",
       "pt": "1 copo (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 244.0,
     "kcal_per100g": 61.0,
     "protein_per100g": 3.2,
@@ -1270,7 +1270,7 @@
       "en": "1 glass (240 ml)",
       "pt": "1 copo (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 245.0,
     "kcal_per100g": 34.0,
     "protein_per100g": 3.4,
@@ -1300,7 +1300,7 @@
       "en": "1 glass (240 ml)",
       "pt": "1 copo (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 245.0,
     "kcal_per100g": 46.0,
     "protein_per100g": 3.3,
@@ -1330,7 +1330,7 @@
       "en": "1 glass (240 ml)",
       "pt": "1 copo (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 240.0,
     "kcal_per100g": 15.0,
     "protein_per100g": 0.6,
@@ -1360,7 +1360,7 @@
       "en": "1 cup (170 g)",
       "pt": "1 copo (170 g)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 170.0,
     "kcal_per100g": 61.0,
     "protein_per100g": 3.5,
@@ -1390,7 +1390,7 @@
       "en": "1 glass (240 ml)",
       "pt": "1 copo (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 240.0,
     "kcal_per100g": 41.0,
     "protein_per100g": 3.8,
@@ -1420,7 +1420,7 @@
       "en": "30 g",
       "pt": "30 g"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 30.0,
     "kcal_per100g": 300.0,
     "protein_per100g": 22.0,
@@ -1450,7 +1450,7 @@
       "en": "30 g",
       "pt": "30 g"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 30.0,
     "kcal_per100g": 403.0,
     "protein_per100g": 23.0,
@@ -1480,7 +1480,7 @@
       "en": "1/2 cup",
       "pt": "1/2 xícara"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 113.0,
     "kcal_per100g": 98.0,
     "protein_per100g": 11.1,
@@ -1510,7 +1510,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 15.0,
     "kcal_per100g": 342.0,
     "protein_per100g": 6.0,
@@ -1540,7 +1540,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 5.0,
     "kcal_per100g": 392.0,
     "protein_per100g": 35.8,
@@ -1570,7 +1570,7 @@
       "en": "1 teaspoon",
       "pt": "1 colher de chá"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 5.0,
     "kcal_per100g": 717.0,
     "protein_per100g": 0.9,
@@ -1600,7 +1600,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 15.0,
     "kcal_per100g": 340.0,
     "protein_per100g": 2.8,
@@ -1630,7 +1630,7 @@
       "en": "1 medium",
       "pt": "1 média"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 130.0,
     "kcal_per100g": 47.0,
     "protein_per100g": 0.9,
@@ -1660,7 +1660,7 @@
       "en": "1 medium",
       "pt": "1 média"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 75.0,
     "kcal_per100g": 53.0,
     "protein_per100g": 0.8,
@@ -1690,7 +1690,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 32.0,
     "protein_per100g": 0.7,
@@ -1720,7 +1720,7 @@
       "en": "1 cup, chopped",
       "pt": "1 xícara em pedaços"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 165.0,
     "kcal_per100g": 60.0,
     "protein_per100g": 0.8,
@@ -1750,7 +1750,7 @@
       "en": "1 cup, chopped",
       "pt": "1 xícara em pedaços"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 145.0,
     "kcal_per100g": 43.0,
     "protein_per100g": 0.5,
@@ -1780,7 +1780,7 @@
       "en": "1 cup, chopped",
       "pt": "1 xícara em pedaços"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 165.0,
     "kcal_per100g": 50.0,
     "protein_per100g": 0.5,
@@ -1810,7 +1810,7 @@
       "en": "1 slice",
       "pt": "1 fatia"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 280.0,
     "kcal_per100g": 30.0,
     "protein_per100g": 0.6,
@@ -1840,7 +1840,7 @@
       "en": "1 cup, chopped",
       "pt": "1 xícara em pedaços"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 160.0,
     "kcal_per100g": 34.0,
     "protein_per100g": 0.8,
@@ -1870,7 +1870,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 69.0,
     "protein_per100g": 0.7,
@@ -1900,7 +1900,7 @@
       "en": "1 medium",
       "pt": "1 média"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 178.0,
     "kcal_per100g": 57.0,
     "protein_per100g": 0.4,
@@ -1930,7 +1930,7 @@
       "en": "1 medium",
       "pt": "1 médio"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 39.0,
     "protein_per100g": 0.9,
@@ -1960,7 +1960,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 75.0,
     "kcal_per100g": 61.0,
     "protein_per100g": 1.1,
@@ -1990,7 +1990,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 148.0,
     "kcal_per100g": 57.0,
     "protein_per100g": 0.7,
@@ -2020,7 +2020,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 144.0,
     "kcal_per100g": 43.0,
     "protein_per100g": 1.4,
@@ -2050,7 +2050,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 55.0,
     "kcal_per100g": 68.0,
     "protein_per100g": 2.6,
@@ -2080,7 +2080,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 50.0,
     "kcal_per100g": 97.0,
     "protein_per100g": 2.2,
@@ -2110,7 +2110,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 15.0,
     "kcal_per100g": 22.0,
     "protein_per100g": 0.4,
@@ -2140,7 +2140,7 @@
       "en": "1/2 plantain",
       "pt": "1/2 banana-da-terra"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 100.0,
     "kcal_per100g": 236.0,
     "protein_per100g": 1.5,
@@ -2170,7 +2170,7 @@
       "en": "1/2 plantain",
       "pt": "1/2 banana-da-terra"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 120.0,
     "kcal_per100g": 116.0,
     "protein_per100g": 0.8,
@@ -2200,7 +2200,7 @@
       "en": "2 tostones",
       "pt": "2 unidades"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 80.0,
     "kcal_per100g": 309.0,
     "protein_per100g": 1.5,
@@ -2230,7 +2230,7 @@
       "en": "2 tablespoons",
       "pt": "2 colheres de sopa"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 20.0,
     "kcal_per100g": 354.0,
     "protein_per100g": 3.3,
@@ -2260,7 +2260,7 @@
       "en": "3 units",
       "pt": "3 unidades"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 24.0,
     "kcal_per100g": 282.0,
     "protein_per100g": 2.5,
@@ -2290,7 +2290,7 @@
       "en": "1 handful",
       "pt": "1 punhado"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 299.0,
     "protein_per100g": 3.1,
@@ -2320,7 +2320,7 @@
       "en": "1 medium",
       "pt": "1 médio"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 120.0,
     "kcal_per100g": 18.0,
     "protein_per100g": 0.9,
@@ -2350,7 +2350,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 50.0,
     "kcal_per100g": 17.0,
     "protein_per100g": 1.2,
@@ -2380,7 +2380,7 @@
       "en": "1 medium",
       "pt": "1 média"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 60.0,
     "kcal_per100g": 41.0,
     "protein_per100g": 0.9,
@@ -2410,7 +2410,7 @@
       "en": "1/2 unit",
       "pt": "1/2 unidade"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 50.0,
     "kcal_per100g": 40.0,
     "protein_per100g": 1.1,
@@ -2440,7 +2440,7 @@
       "en": "1/2 unit",
       "pt": "1/2 unidade"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 75.0,
     "kcal_per100g": 31.0,
     "protein_per100g": 1.0,
@@ -2470,7 +2470,7 @@
       "en": "1/2 unit",
       "pt": "1/2 unidade"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 15.0,
     "protein_per100g": 0.7,
@@ -2500,7 +2500,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 120.0,
     "kcal_per100g": 17.0,
     "protein_per100g": 1.2,
@@ -2530,7 +2530,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 70.0,
     "kcal_per100g": 22.0,
     "protein_per100g": 3.1,
@@ -2560,7 +2560,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 124.0,
     "kcal_per100g": 23.0,
     "protein_per100g": 1.8,
@@ -2590,7 +2590,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 125.0,
     "kcal_per100g": 35.0,
     "protein_per100g": 1.9,
@@ -2620,7 +2620,7 @@
       "en": "1/2 cup",
       "pt": "1/2 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 85.0,
     "kcal_per100g": 44.0,
     "protein_per100g": 1.7,
@@ -2650,7 +2650,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 245.0,
     "kcal_per100g": 20.0,
     "protein_per100g": 0.7,
@@ -2680,7 +2680,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 40.0,
     "kcal_per100g": 35.0,
     "protein_per100g": 2.9,
@@ -2710,7 +2710,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 70.0,
     "kcal_per100g": 25.0,
     "protein_per100g": 1.3,
@@ -2740,7 +2740,7 @@
       "en": "1 cob",
       "pt": "1 espiga"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 96.0,
     "protein_per100g": 3.4,
@@ -2770,7 +2770,7 @@
       "en": "6 units",
       "pt": "6 unidades"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 90.0,
     "kcal_per100g": 22.0,
     "protein_per100g": 2.4,
@@ -2800,7 +2800,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 100.0,
     "kcal_per100g": 35.0,
     "protein_per100g": 0.8,
@@ -2830,7 +2830,7 @@
       "en": "1/2 cup",
       "pt": "1/2 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 80.0,
     "kcal_per100g": 84.0,
     "protein_per100g": 5.4,
@@ -2860,7 +2860,7 @@
       "en": "1 clove",
       "pt": "1 dente"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 5.0,
     "kcal_per100g": 149.0,
     "protein_per100g": 6.4,
@@ -2890,7 +2890,7 @@
       "en": "1 medium",
       "pt": "1 média"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 90.0,
     "protein_per100g": 2.0,
@@ -2920,7 +2920,7 @@
       "en": "1 piece",
       "pt": "1 pedaço"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 112.0,
     "protein_per100g": 1.4,
@@ -2950,7 +2950,7 @@
       "en": "medium serving",
       "pt": "porção média"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 117.0,
     "kcal_per100g": 312.0,
     "protein_per100g": 3.4,
@@ -2980,7 +2980,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 210.0,
     "kcal_per100g": 106.0,
     "protein_per100g": 1.9,
@@ -3010,7 +3010,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 195.0,
     "kcal_per100g": 123.0,
     "protein_per100g": 2.7,
@@ -3040,7 +3040,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 185.0,
     "kcal_per100g": 120.0,
     "protein_per100g": 4.4,
@@ -3070,7 +3070,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 140.0,
     "kcal_per100g": 158.0,
     "protein_per100g": 5.8,
@@ -3100,7 +3100,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 140.0,
     "kcal_per100g": 149.0,
     "protein_per100g": 6.0,
@@ -3130,7 +3130,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 157.0,
     "kcal_per100g": 112.0,
     "protein_per100g": 3.8,
@@ -3160,7 +3160,7 @@
       "en": "1 slice",
       "pt": "1 fatia"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 28.0,
     "kcal_per100g": 265.0,
     "protein_per100g": 9.0,
@@ -3190,7 +3190,7 @@
       "en": "1 slice",
       "pt": "1 fatia"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 32.0,
     "kcal_per100g": 252.0,
     "protein_per100g": 12.4,
@@ -3220,7 +3220,7 @@
       "en": "1 piece",
       "pt": "1 pedaço"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 60.0,
     "kcal_per100g": 274.0,
     "protein_per100g": 10.8,
@@ -3250,7 +3250,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 57.0,
     "kcal_per100g": 406.0,
     "protein_per100g": 8.2,
@@ -3280,7 +3280,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 26.0,
     "kcal_per100g": 218.0,
     "protein_per100g": 5.7,
@@ -3310,7 +3310,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 45.0,
     "kcal_per100g": 306.0,
     "protein_per100g": 8.0,
@@ -3340,7 +3340,7 @@
       "en": "4 units",
       "pt": "4 unidades"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 12.0,
     "kcal_per100g": 421.0,
     "protein_per100g": 9.5,
@@ -3370,7 +3370,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 9.0,
     "kcal_per100g": 387.0,
     "protein_per100g": 8.2,
@@ -3400,7 +3400,7 @@
       "en": "1/2 cup",
       "pt": "1/2 xícara"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 45.0,
     "kcal_per100g": 471.0,
     "protein_per100g": 10.5,
@@ -3430,7 +3430,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 30.0,
     "kcal_per100g": 357.0,
     "protein_per100g": 7.5,
@@ -3460,7 +3460,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 234.0,
     "kcal_per100g": 71.0,
     "protein_per100g": 2.5,
@@ -3490,7 +3490,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 170.0,
     "kcal_per100g": 127.0,
     "protein_per100g": 8.7,
@@ -3520,7 +3520,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 170.0,
     "kcal_per100g": 132.0,
     "protein_per100g": 8.9,
@@ -3550,7 +3550,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 160.0,
     "kcal_per100g": 164.0,
     "protein_per100g": 8.9,
@@ -3580,7 +3580,7 @@
       "en": "2 tablespoons",
       "pt": "2 colheres de sopa"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 30.0,
     "kcal_per100g": 166.0,
     "protein_per100g": 7.9,
@@ -3610,7 +3610,7 @@
       "en": "100 g",
       "pt": "100 g"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 100.0,
     "kcal_per100g": 144.0,
     "protein_per100g": 17.3,
@@ -3640,7 +3640,7 @@
       "en": "1 cup",
       "pt": "1 xícara"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 155.0,
     "kcal_per100g": 121.0,
     "protein_per100g": 11.9,
@@ -3670,7 +3670,7 @@
       "en": "2 tablespoons",
       "pt": "2 colheres de sopa"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 32.0,
     "kcal_per100g": 588.0,
     "protein_per100g": 25.0,
@@ -3700,7 +3700,7 @@
       "en": "1 handful",
       "pt": "1 punhado"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 585.0,
     "protein_per100g": 23.7,
@@ -3730,7 +3730,7 @@
       "en": "1 handful",
       "pt": "1 punhado"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 654.0,
     "protein_per100g": 15.2,
@@ -3760,7 +3760,7 @@
       "en": "1 handful",
       "pt": "1 punhado"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 553.0,
     "protein_per100g": 18.2,
@@ -3790,7 +3790,7 @@
       "en": "1 handful",
       "pt": "1 punhado"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 560.0,
     "protein_per100g": 20.2,
@@ -3820,7 +3820,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 12.0,
     "kcal_per100g": 486.0,
     "protein_per100g": 16.5,
@@ -3850,7 +3850,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 10.0,
     "kcal_per100g": 534.0,
     "protein_per100g": 18.3,
@@ -3880,7 +3880,7 @@
       "en": "1 handful",
       "pt": "1 punhado"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 584.0,
     "protein_per100g": 20.8,
@@ -3910,7 +3910,7 @@
       "en": "1 handful",
       "pt": "1 punhado"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 30.0,
     "kcal_per100g": 559.0,
     "protein_per100g": 30.2,
@@ -3940,7 +3940,7 @@
       "en": "1 glass (240 ml)",
       "pt": "1 copo (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 248.0,
     "kcal_per100g": 45.0,
     "protein_per100g": 0.7,
@@ -3970,7 +3970,7 @@
       "en": "1 glass (240 ml)",
       "pt": "1 copo (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 240.0,
     "kcal_per100g": 19.0,
     "protein_per100g": 0.7,
@@ -4000,7 +4000,7 @@
       "en": "1 cup (240 ml)",
       "pt": "1 xícara (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 240.0,
     "kcal_per100g": 47.0,
     "protein_per100g": 2.6,
@@ -4030,7 +4030,7 @@
       "en": "1 cup (240 ml)",
       "pt": "1 xícara (240 ml)"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 240.0,
     "kcal_per100g": 1.0,
     "protein_per100g": 0.2,
@@ -4060,7 +4060,7 @@
       "en": "1 bottle (500 ml)",
       "pt": "1 garrafa (500 ml)"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 500.0,
     "kcal_per100g": 26.0,
     "protein_per100g": 0.0,
@@ -4090,7 +4090,7 @@
       "en": "1 can (355 ml)",
       "pt": "1 lata (355 ml)"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 368.0,
     "kcal_per100g": 42.0,
     "protein_per100g": 0.0,
@@ -4120,7 +4120,7 @@
       "en": "1 can (355 ml)",
       "pt": "1 lata (355 ml)"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 355.0,
     "kcal_per100g": 1.0,
     "protein_per100g": 0.1,
@@ -4150,7 +4150,7 @@
       "en": "1 can (330 ml)",
       "pt": "1 lata (330 ml)"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 330.0,
     "kcal_per100g": 43.0,
     "protein_per100g": 0.5,
@@ -4180,7 +4180,7 @@
       "en": "1 glass (150 ml)",
       "pt": "1 taça (150 ml)"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 150.0,
     "kcal_per100g": 85.0,
     "protein_per100g": 0.1,
@@ -4210,7 +4210,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 14.0,
     "kcal_per100g": 884.0,
     "protein_per100g": 0.0,
@@ -4240,7 +4240,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 14.0,
     "kcal_per100g": 862.0,
     "protein_per100g": 0.0,
@@ -4270,7 +4270,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 14.0,
     "kcal_per100g": 680.0,
     "protein_per100g": 1.0,
@@ -4300,7 +4300,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 17.0,
     "kcal_per100g": 101.0,
     "protein_per100g": 1.0,
@@ -4330,7 +4330,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 16.0,
     "kcal_per100g": 53.0,
     "protein_per100g": 8.1,
@@ -4360,7 +4360,7 @@
       "en": "1 pinch",
       "pt": "1 pitada"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 1.0,
     "kcal_per100g": 0.0,
     "protein_per100g": 0.0,
@@ -4390,7 +4390,7 @@
       "en": "1 teaspoon",
       "pt": "1 colher de chá"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 4.0,
     "kcal_per100g": 387.0,
     "protein_per100g": 0.0,
@@ -4420,7 +4420,7 @@
       "en": "1 piece",
       "pt": "1 pedaço"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 20.0,
     "kcal_per100g": 375.0,
     "protein_per100g": 0.4,
@@ -4450,7 +4450,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 2,
     "default_serving_grams": 21.0,
     "kcal_per100g": 304.0,
     "protein_per100g": 0.3,
@@ -4480,7 +4480,7 @@
       "en": "1 tablespoon",
       "pt": "1 colher de sopa"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 20.0,
     "kcal_per100g": 278.0,
     "protein_per100g": 0.4,
@@ -4510,7 +4510,7 @@
       "en": "2 squares",
       "pt": "2 quadradinhos"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 20.0,
     "kcal_per100g": 598.0,
     "protein_per100g": 7.8,
@@ -4540,7 +4540,7 @@
       "en": "1 bar",
       "pt": "1 barra"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 40.0,
     "kcal_per100g": 535.0,
     "protein_per100g": 7.7,
@@ -4570,7 +4570,7 @@
       "en": "1 scoop",
       "pt": "1 bola"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 66.0,
     "kcal_per100g": 207.0,
     "protein_per100g": 3.5,
@@ -4600,7 +4600,7 @@
       "en": "1 serving",
       "pt": "1 porção"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 135.0,
     "protein_per100g": 9.0,
@@ -4630,7 +4630,7 @@
       "en": "1 plate",
       "pt": "1 prato"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 250.0,
     "kcal_per100g": 155.0,
     "protein_per100g": 9.0,
@@ -4660,7 +4660,7 @@
       "en": "1 plate",
       "pt": "1 prato"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 250.0,
     "kcal_per100g": 28.0,
     "protein_per100g": 1.2,
@@ -4690,7 +4690,7 @@
       "en": "1 plate",
       "pt": "1 prato"
     },
-    "nova_group": null,
+    "nova_group": 1,
     "default_serving_grams": 150.0,
     "kcal_per100g": 17.0,
     "protein_per100g": 1.2,
@@ -4720,7 +4720,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 90.0,
     "kcal_per100g": 320.0,
     "protein_per100g": 10.0,
@@ -4750,7 +4750,7 @@
       "en": "1 serving",
       "pt": "1 porção"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 107.0,
     "kcal_per100g": 266.0,
     "protein_per100g": 11.4,
@@ -4780,7 +4780,7 @@
       "en": "1 unit",
       "pt": "1 unidade"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 110.0,
     "kcal_per100g": 254.0,
     "protein_per100g": 12.9,
@@ -4810,7 +4810,7 @@
       "en": "8 pieces",
       "pt": "8 peças"
     },
-    "nova_group": null,
+    "nova_group": 3,
     "default_serving_grams": 200.0,
     "kcal_per100g": 146.0,
     "protein_per100g": 5.8,
@@ -4840,7 +4840,7 @@
       "en": "1 scoop (30 g)",
       "pt": "1 medida (30 g)"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 30.0,
     "kcal_per100g": 380.0,
     "protein_per100g": 78.0,
@@ -4870,7 +4870,7 @@
       "en": "1 bar",
       "pt": "1 barra"
     },
-    "nova_group": null,
+    "nova_group": 4,
     "default_serving_grams": 60.0,
     "kcal_per100g": 350.0,
     "protein_per100g": 30.0,

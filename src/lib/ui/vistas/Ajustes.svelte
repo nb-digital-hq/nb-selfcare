@@ -10,7 +10,7 @@
   import { aparienciaActual } from '#lib/core/apariencia.svelte.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { minutos, hora } from '#lib/core/dia.ts';
+  import { hora, minutos, porcentaje } from '#lib/core/dia.ts';
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import DiasSemana from '#lib/ui/DiasSemana.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
@@ -410,14 +410,15 @@
                     .hacer(() => aparienciaActual.cambiar('escala', v))
                     .then(() =>
                       requestAnimationFrame(() => grupoEscala?.scrollIntoView({ block: 'center' }))
-                    )}>{`${v} %`}</button
+                    )}>{porcentaje(v)}</button
               >
             {/each}
           </div>
         </div>
       </section>
     {:else if seccion === 'avisos'}
-      <section>
+      <section aria-labelledby="t-avisos">
+        <h2 id="t-avisos">{textos.ui.avisos}</h2>
         <EstadoCarga
           cargando={configuracion.cargando && !borrador}
           fallo={configuracion.fallo}
@@ -512,6 +513,7 @@
       {#if aplicacion.datos}{#await import('#lib/ui/escritorio/AccesoHub.svelte') then m}<m.default
             {gestionada}
           />{/await}{/if}
+      {#await import('#lib/ui/escritorio/IntegracionSuite.svelte') then m}<m.default />{/await}
     {:else if seccion === 'permisos'}
       {#key reintento}{#await import('#lib/ui/permisos/SeccionPermisos.svelte')}
           <EstadoCarga cargando={true} fallo={null} reintentar={() => {}} />
@@ -523,7 +525,8 @@
           />
         {/await}{/key}
     {:else if seccion === 'red'}
-      <section class="red">
+      <section class="red" aria-labelledby="t-red">
+        <h2 id="t-red">{t.ajustes.privacidad}</h2>
         <p class="ayuda">{textos.ui.sinTelemetria}</p>
         <EstadoCarga
           cargando={red.cargando && !red.datos}
@@ -686,7 +689,12 @@
     margin: 0;
   }
 
+  /* Un rótulo largo salta de línea: en la ventana estrecha se cortaba a media palabra. */
   .pestana-seccion {
+    height: auto;
+    padding-block: var(--sc-espacio-2);
+    line-height: 1.25;
+    white-space: normal;
     display: flex;
     align-items: center;
     gap: var(--sc-espacio-3);
@@ -730,8 +738,18 @@
   .check input[role='switch'] {
     flex-shrink: 0;
   }
+  /* Las horas, a la altura y el cuerpo de los selectores de la misma columna. */
   .filas-ajuste > input {
     width: 100%;
+    /* Altura fija: WebKit suma la del selector de hora interno y lo dejaba más alto. */
+    height: 2.25rem;
+    min-height: 0;
+    padding-block: 0;
+    font-size: var(--sc-texto-sm);
+  }
+  /* Mismo tamaño que los interruptores de debajo («Avisos de tomas»), que son `label`. */
+  .filas-ajuste > span {
+    font-size: var(--sc-texto-sm);
   }
   .actualizaciones {
     border-top: 1px solid var(--m3c-outline-variant);

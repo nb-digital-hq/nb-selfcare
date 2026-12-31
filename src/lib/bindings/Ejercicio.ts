@@ -16,4 +16,8 @@ musculos: Array<string>, equipo: string | null, nivel: string, fuerza: string | 
 /**
  * Se puede hacer en casa: sin máquinas, poleas ni barras.
  */
-enCasa: boolean, };
+enCasa: boolean, 
+/**
+ * Se mide en segundos, no en repeticiones: planchas y estiramientos.
+ */
+porTiempo: boolean, };

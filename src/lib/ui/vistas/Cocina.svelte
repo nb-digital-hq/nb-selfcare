@@ -13,7 +13,7 @@
   import { busquedaGlobal } from '#lib/core/busqueda.svelte.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { notificar } from '#lib/core/notificaciones.svelte.ts';
+  import { temporizadores } from '#lib/core/temporizadores.svelte.ts';
   import { numero } from '#lib/core/dia.ts';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
@@ -22,6 +22,7 @@
   import Icon from '#lib/ui/Icon.svelte';
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import EstadoVacio from '#lib/ui/EstadoVacio.svelte';
+  import Plato from '#lib/ui/experiencias/Plato.svelte';
   import TarjetaReceta from '#lib/ui/escritorio/TarjetaReceta.svelte';
 
   const acciones = new Acciones();
@@ -80,7 +81,6 @@
     if (seleccion?.id !== receta.id) {
       racionesComidas = 1;
       momentoElegido = null;
-      temporizadores = {};
     }
     seleccion = receta;
     escala = nueva;
@@ -102,46 +102,15 @@
         ?.focus({ preventScroll: true });
   }
 
-  // Temporizadores del modo cocina: uno por paso, corren en paralelo.
-  interface Temporizador {
-    restante: number;
-    corriendo: boolean;
-  }
-  let temporizadores = $state<Record<number, Temporizador>>({});
-  let reloj: ReturnType<typeof setInterval> | undefined;
-  function asegurarReloj() {
-    if (reloj) return;
-    reloj = setInterval(() => {
-      let alguno = false;
-      for (const [k, v] of Object.entries(temporizadores)) {
-        if (!v.corriendo) continue;
-        alguno = true;
-        v.restante -= 1;
-        if (v.restante <= 0) {
-          v.restante = 0;
-          v.corriendo = false;
-          notificar.informacion(t.cocina.temporizadorListo(Number(k) + 1));
-        }
-      }
-      if (!alguno && reloj) {
-        clearInterval(reloj);
-        reloj = undefined;
-      }
-    }, 1000);
-  }
-  function alternarTemporizador(indice: number, minutos: number) {
-    const actual = temporizadores[indice];
-    if (!actual || actual.restante === 0) {
-      temporizadores[indice] = { restante: minutos * 60, corriendo: true };
-    } else {
-      actual.corriendo = !actual.corriendo;
-    }
-    asegurarReloj();
+  // Uno por paso y receta: corren en paralelo y siguen al cambiar de receta o de sección.
+  function alternarTemporizador(receta: ipc.RecetaCatalogo, indice: number, minutos: number) {
+    temporizadores.alternar(`${receta.id}:${indice}`, minutos * 60, () =>
+      t.cocina.temporizadorListo(indice + 1, receta.nombre)
+    );
   }
   const mmss = (s: number) =>
     `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   onDestroy(() => {
-    if (reloj) clearInterval(reloj);
     recetas.cancelar();
     ingredientes.cancelar();
     detalle.cancelar();
@@ -300,7 +269,8 @@
       bind:this={panel}
     >
       <header class="cabecera-detalle">
-        <div>
+        <span class="plato"><Plato receta={seleccion} /></span>
+        <div class="datos-receta">
           <h2>{seleccion.nombre}</h2>
           <p class="ayuda tabular">
             {t.cocina.resumenReceta(seleccion.minutos, seleccion.raciones * escala)} ·
@@ -354,7 +324,7 @@
         <h3>{t.espacios.pasos}</h3>
         <ol class="pasos">
           {#each abierta.pasos as paso, indice (indice)}
-            {@const tm = temporizadores[indice]}
+            {@const tm = temporizadores.de(`${r.id}:${indice}`)}
             <li class="paso">
               <span class="numero tabular">{indice + 1}</span>
               <p>{paso.texto}</p>
@@ -363,7 +333,7 @@
                   type="button"
                   class={tm?.corriendo ? 'temporizador corriendo' : 'temporizador'}
                   aria-label={t.cocina.temporizador(indice + 1)}
-                  onclick={() => alternarTemporizador(indice, paso.minutos)}
+                  onclick={() => alternarTemporizador(r, indice, paso.minutos)}
                   ><Icon nombre="temporizador" tamano={16} /><span class="tabular"
                     >{tm ? mmss(tm.restante) : mmss(paso.minutos * 60)}</span
                   ></Boton
@@ -408,6 +378,15 @@
 </div>
 
 <style>
+  .plato {
+    flex: 0 0 auto;
+    width: 6.5rem;
+    aspect-ratio: 1;
+  }
+  .datos-receta {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
   .cocina {
     align-items: start;
     display: grid;
@@ -473,10 +452,12 @@
     white-space: normal;
     text-align: left;
   }
+  /* El contenedor secundario coincide con el de la tarjeta en varios temas oscuros y el
+     filtro elegido parecía el apagado: el primario se distingue en todos. */
   .chips :global(.chip.activo),
   .chips :global(.chip.activo:hover:not(:disabled)) {
-    background: var(--m3c-secondary-container);
-    color: var(--m3c-on-secondary-container);
+    background: var(--m3c-primary-container);
+    color: var(--m3c-on-primary-container);
   }
   .rejilla {
     grid-template-columns: minmax(0, 1fr);

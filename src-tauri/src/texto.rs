@@ -1,50 +1,17 @@
-//! El analizador de texto determinista (ADR-009): de una frase a alimentos con
-//! sus gramos, y de una entrada del diario a ánimo, energía y estrés.
+//! El analizador de texto determinista (ADR-009) del diario: de una entrada a
+//! ánimo, energía y estrés. Las frases de comida las lee [`crate::frase`].
 //!
 //! Es el mismo vocabulario y las mismas reglas que NB SelfCare Mobile
 //! (`text_assistant.dart`), en español, inglés y portugués. No hay modelo de
 //! lenguaje: lo que no entiende lo deja como está, y la persona lo corrige.
 
-use regex::{Regex, RegexBuilder};
+use regex::Regex;
 use serde::Serialize;
 use ts_rs::TS;
 
 use crate::idioma::Idioma;
 
-/// Un alimento leído de la frase, con macros de respaldo por 100 g si no está
-/// en el catálogo.
-#[derive(Debug, Clone, PartialEq, Serialize, TS)]
-#[ts(export, export_to = "../../src/lib/bindings/")]
-#[serde(rename_all = "camelCase")]
-pub struct Leido {
-    pub termino: String,
-    pub gramos: f64,
-    pub kcal: f64,
-    pub proteina: f64,
-    pub carbohidratos: f64,
-    pub grasa: f64,
-}
-
-struct Pieza {
-    raices: &'static [&'static str],
-    gramos: f64,
-    nombre: &'static str,
-}
-
-struct Categoria {
-    raices: &'static [&'static str],
-    v: (f64, f64, f64, f64),
-}
-
 struct Lexico {
-    conectores: &'static [&'static str],
-    con: &'static str,
-    modificadores: &'static [&'static str],
-    unidades: &'static [&'static str],
-    de: &'static [&'static str],
-    articulos: &'static [&'static str],
-    piezas: &'static [Pieza],
-    categorias: &'static [Categoria],
     positivas: &'static [&'static str],
     negativas: &'static [&'static str],
     energia_alta: &'static [&'static str],
@@ -54,80 +21,6 @@ struct Lexico {
 }
 
 const ES: Lexico = Lexico {
-    conectores: &["y", "e"],
-    con: "con",
-    modificadores: &[
-        "piel", "cáscara", "cascara", "hueso", "sal", "azúcar", "azucar", "agua",
-    ],
-    unidades: &["g", "gr", "gramos", "ml", "mililitros"],
-    de: &["de"],
-    articulos: &["un", "una", "unos", "unas", "el", "la", "los", "las"],
-    piezas: &[
-        Pieza {
-            raices: &["huevo"],
-            gramos: 55.0,
-            nombre: "huevo cocido",
-        },
-        Pieza {
-            raices: &["platano", "plátano", "banano"],
-            gramos: 120.0,
-            nombre: "platano banano",
-        },
-        Pieza {
-            raices: &["manzana"],
-            gramos: 150.0,
-            nombre: "manzana fresca",
-        },
-        Pieza {
-            raices: &["naranja"],
-            gramos: 130.0,
-            nombre: "naranja",
-        },
-        Pieza {
-            raices: &["rebanada", "pan"],
-            gramos: 35.0,
-            nombre: "pan integral",
-        },
-        Pieza {
-            raices: &["arepa"],
-            gramos: 100.0,
-            nombre: "arepa",
-        },
-    ],
-    categorias: &[
-        Categoria {
-            raices: &["pollo", "pavo"],
-            v: (165.0, 31.0, 0.0, 3.6),
-        },
-        Categoria {
-            raices: &["carne", "res", "lomo"],
-            v: (210.0, 26.0, 0.0, 11.0),
-        },
-        Categoria {
-            raices: &["huevo"],
-            v: (155.0, 13.0, 1.1, 11.0),
-        },
-        Categoria {
-            raices: &["arroz"],
-            v: (130.0, 2.7, 28.0, 0.3),
-        },
-        Categoria {
-            raices: &["avena"],
-            v: (375.0, 13.5, 68.0, 7.0),
-        },
-        Categoria {
-            raices: &["atun", "atún", "salmon", "salmón", "pescado"],
-            v: (180.0, 24.0, 0.0, 9.0),
-        },
-        Categoria {
-            raices: &["aguacate"],
-            v: (160.0, 2.0, 8.5, 14.7),
-        },
-        Categoria {
-            raices: &["yogur", "leche"],
-            v: (65.0, 4.5, 5.0, 3.2),
-        },
-    ],
     positivas: &[
         "feliz",
         "contento",
@@ -182,73 +75,6 @@ const ES: Lexico = Lexico {
 };
 
 const EN: Lexico = Lexico {
-    conectores: &["and"],
-    con: "with",
-    modificadores: &["skin", "peel", "bone", "salt", "sugar", "water"],
-    unidades: &["g", "gr", "grams", "gram", "ml", "milliliters"],
-    de: &["of"],
-    articulos: &["a", "an", "the", "some"],
-    piezas: &[
-        Pieza {
-            raices: &["egg"],
-            gramos: 55.0,
-            nombre: "boiled egg",
-        },
-        Pieza {
-            raices: &["banana"],
-            gramos: 120.0,
-            nombre: "banana",
-        },
-        Pieza {
-            raices: &["apple"],
-            gramos: 150.0,
-            nombre: "apple",
-        },
-        Pieza {
-            raices: &["orange"],
-            gramos: 130.0,
-            nombre: "orange",
-        },
-        Pieza {
-            raices: &["slice", "bread", "toast"],
-            gramos: 35.0,
-            nombre: "whole wheat bread",
-        },
-    ],
-    categorias: &[
-        Categoria {
-            raices: &["chicken", "turkey"],
-            v: (165.0, 31.0, 0.0, 3.6),
-        },
-        Categoria {
-            raices: &["beef", "steak", "meat", "pork"],
-            v: (210.0, 26.0, 0.0, 11.0),
-        },
-        Categoria {
-            raices: &["egg"],
-            v: (155.0, 13.0, 1.1, 11.0),
-        },
-        Categoria {
-            raices: &["rice"],
-            v: (130.0, 2.7, 28.0, 0.3),
-        },
-        Categoria {
-            raices: &["oat"],
-            v: (375.0, 13.5, 68.0, 7.0),
-        },
-        Categoria {
-            raices: &["tuna", "salmon", "fish"],
-            v: (180.0, 24.0, 0.0, 9.0),
-        },
-        Categoria {
-            raices: &["avocado"],
-            v: (160.0, 2.0, 8.5, 14.7),
-        },
-        Categoria {
-            raices: &["yogurt", "yoghurt", "milk"],
-            v: (65.0, 4.5, 5.0, 3.2),
-        },
-    ],
     positivas: &[
         "happy",
         "glad",
@@ -303,75 +129,6 @@ const EN: Lexico = Lexico {
 };
 
 const PT: Lexico = Lexico {
-    conectores: &["e"],
-    con: "com",
-    modificadores: &[
-        "pele", "casca", "osso", "sal", "açúcar", "acucar", "água", "agua",
-    ],
-    unidades: &["g", "gr", "gramas", "ml", "mililitros"],
-    de: &["de", "do", "da"],
-    articulos: &["um", "uma", "uns", "umas", "o", "a", "os", "as"],
-    piezas: &[
-        Pieza {
-            raices: &["ovo"],
-            gramos: 55.0,
-            nombre: "ovo cozido",
-        },
-        Pieza {
-            raices: &["banana"],
-            gramos: 120.0,
-            nombre: "banana",
-        },
-        Pieza {
-            raices: &["maçã", "maca"],
-            gramos: 150.0,
-            nombre: "maçã",
-        },
-        Pieza {
-            raices: &["laranja"],
-            gramos: 130.0,
-            nombre: "laranja",
-        },
-        Pieza {
-            raices: &["fatia", "pão", "pao"],
-            gramos: 35.0,
-            nombre: "pão integral",
-        },
-    ],
-    categorias: &[
-        Categoria {
-            raices: &["frango", "peru"],
-            v: (165.0, 31.0, 0.0, 3.6),
-        },
-        Categoria {
-            raices: &["carne", "bife", "lombo"],
-            v: (210.0, 26.0, 0.0, 11.0),
-        },
-        Categoria {
-            raices: &["ovo"],
-            v: (155.0, 13.0, 1.1, 11.0),
-        },
-        Categoria {
-            raices: &["arroz"],
-            v: (130.0, 2.7, 28.0, 0.3),
-        },
-        Categoria {
-            raices: &["aveia"],
-            v: (375.0, 13.5, 68.0, 7.0),
-        },
-        Categoria {
-            raices: &["atum", "salmão", "salmao", "peixe"],
-            v: (180.0, 24.0, 0.0, 9.0),
-        },
-        Categoria {
-            raices: &["abacate"],
-            v: (160.0, 2.0, 8.5, 14.7),
-        },
-        Categoria {
-            raices: &["iogurte", "leite"],
-            v: (65.0, 4.5, 5.0, 3.2),
-        },
-    ],
     positivas: &[
         "feliz",
         "contente",
@@ -432,116 +189,6 @@ fn lexico(i: Idioma) -> &'static Lexico {
         Idioma::En => &EN,
         Idioma::Pt => &PT,
     }
-}
-
-fn alternativa(palabras: &[&str]) -> String {
-    palabras
-        .iter()
-        .map(|p| regex::escape(p))
-        .collect::<Vec<_>>()
-        .join("|")
-}
-
-fn re(patron: &str) -> Regex {
-    RegexBuilder::new(patron)
-        .case_insensitive(true)
-        .build()
-        .unwrap_or_else(|_| Regex::new("$^").unwrap_or_else(|_| unreachable!()))
-}
-
-/// Lee los alimentos de una frase ("200 g de pollo y una manzana").
-#[must_use]
-pub fn leer_comida(texto: &str, idioma: Idioma) -> Vec<Leido> {
-    let texto = texto.trim();
-    if texto.is_empty() {
-        return Vec::new();
-    }
-    let lx = lexico(idioma);
-    // Separa por conectores y por "con", salvo cuando "con" introduce un
-    // modificador culinario ("con piel") que es parte del alimento. El motor de
-    // `regex` no tiene búsqueda hacia delante: se protege el modificador antes.
-    let sin_conectores = re(&format!(r"\s+(?:{})\s+", alternativa(lx.conectores)))
-        .replace_all(texto, ", ")
-        .into_owned();
-    let modificador = re(&format!(
-        r"\s+{}\s+((?:{})\b)",
-        regex::escape(lx.con),
-        alternativa(lx.modificadores)
-    ));
-    let protegido = modificador
-        .replace_all(&sin_conectores, "\u{1}$1")
-        .into_owned();
-    let separado = re(&format!(r"\s+{}\s+", regex::escape(lx.con)))
-        .replace_all(&protegido, ", ")
-        .replace('\u{1}', &format!(" {} ", lx.con))
-        .replace('\n', ", ");
-
-    let gramos_re = re(&format!(
-        r"(\d+(?:[\.,]\d+)?)\s*(?:{})\s+(?:(?:{})\s+)?(.+)",
-        alternativa(lx.unidades),
-        alternativa(lx.de)
-    ));
-    let cantidad_re = re(r"(\d+)\s*(?:x\s*)?([^\d\s]\S*)(?:\s+(.*))?");
-    let articulo = re(&format!(r"^(?:{})\s+", alternativa(lx.articulos)));
-    let limpiar = Regex::new(r"[^\w\sáéíóúüñãõâêôçàÁÉÍÓÚÜÑÃÕÂÊÔÇÀ]").ok();
-
-    let mut v = Vec::new();
-    for crudo in separado.split(',') {
-        let seg = crudo.trim();
-        if seg.is_empty() {
-            continue;
-        }
-        let mut gramos = 100.0;
-        let mut nombre = seg.to_owned();
-        if let Some(m) = gramos_re.captures(seg) {
-            gramos = m[1].replace(',', ".").parse().unwrap_or(100.0);
-            nombre = m[2].trim().to_owned();
-        } else if let Some(m) = cantidad_re.captures(seg) {
-            let n: f64 = m[1].parse().unwrap_or(1.0);
-            let sustantivo = m[2].to_lowercase();
-            if let Some(p) = lx
-                .piezas
-                .iter()
-                .find(|p| p.raices.iter().any(|r| sustantivo.starts_with(r)))
-            {
-                gramos = n * p.gramos;
-                nombre = p.nombre.to_owned();
-            } else {
-                gramos = n * 100.0;
-                nombre = match m.get(3) {
-                    Some(resto) => format!("{sustantivo} {}", resto.as_str()),
-                    None => sustantivo,
-                };
-            }
-        }
-        if !gramos.is_finite() || gramos <= 0.0 {
-            continue;
-        }
-        let gramos = gramos.clamp(1.0, 5000.0);
-        let mut nombre = articulo.replace(&nombre, "").into_owned();
-        if let Some(l) = &limpiar {
-            nombre = l.replace_all(&nombre, "").into_owned();
-        }
-        let nombre = nombre.trim().to_owned();
-        if nombre.is_empty() {
-            continue;
-        }
-        let bajo = nombre.to_lowercase();
-        let (kcal, proteina, carbohidratos, grasa) = lx
-            .categorias
-            .iter()
-            .find(|c| c.raices.iter().any(|r| bajo.contains(r)))
-            .map_or((130.0, 4.0, 20.0, 3.0), |c| c.v);
-        v.push(Leido {
-            termino: nombre,
-            gramos,
-            kcal,
-            proteina,
-            carbohidratos,
-            grasa,
-        });
-    }
-    v
 }
 
 /// Lo que se sugiere para una entrada del diario.
@@ -625,48 +272,6 @@ pub fn leer_diario(texto: &str, idioma: Idioma) -> Sugerencia {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn terminos(v: &[Leido]) -> Vec<(&str, f64)> {
-        v.iter().map(|l| (l.termino.as_str(), l.gramos)).collect()
-    }
-
-    #[test]
-    fn lee_gramos_piezas_y_conectores() {
-        let v = leer_comida("200 g de pollo y 2 huevos con una manzana", Idioma::Es);
-        assert_eq!(
-            terminos(&v),
-            vec![
-                ("pollo", 200.0),
-                ("huevo cocido", 110.0),
-                ("manzana", 100.0)
-            ]
-        );
-        assert_eq!(v[0].kcal, 165.0, "el pollo trae su categoría de respaldo");
-    }
-
-    #[test]
-    fn con_piel_es_parte_del_alimento() {
-        let v = leer_comida("150 g de papa con piel", Idioma::Es);
-        assert_eq!(terminos(&v), vec![("papa con piel", 150.0)]);
-    }
-
-    #[test]
-    fn entiende_ingles_y_portugues() {
-        let en = leer_comida("2 eggs and 150 g of rice", Idioma::En);
-        assert_eq!(terminos(&en), vec![("boiled egg", 110.0), ("rice", 150.0)]);
-        let pt = leer_comida("100 g de frango e 1 banana", Idioma::Pt);
-        assert_eq!(terminos(&pt), vec![("frango", 100.0), ("banana", 120.0)]);
-    }
-
-    #[test]
-    fn cero_gramos_no_es_una_comida_y_lo_enorme_se_acota() {
-        assert!(leer_comida("0 g de arroz", Idioma::Es).is_empty());
-        assert_eq!(
-            leer_comida("90000 g de arroz", Idioma::Es)[0].gramos,
-            5000.0
-        );
-        assert!(leer_comida("   ", Idioma::Es).is_empty());
-    }
 
     #[test]
     fn el_diario_sugiere_sin_juzgar() {

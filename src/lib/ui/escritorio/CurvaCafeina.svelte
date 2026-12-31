@@ -28,9 +28,11 @@
     textoLimite: string;
   } = $props();
 
-  const W = 320;
-  const H = 140;
-  const M = { izq: 40, der: 16, arr: 12, aba: 37 };
+  /** Un píxel es un píxel: al ensanchar crece la curva, no las letras. */
+  let medido = $state(480);
+  const W = $derived(Math.max(280, medido));
+  const H = 230;
+  const M = { izq: 40, der: 16, arr: 12, aba: 48 };
   const x0 = $derived(puntos[0]?.minuto ?? 360);
   const x1 = $derived(puntos.at(-1)?.minuto ?? 1500);
   const maxY = $derived(Math.max(tolerable * 2, ...puntos.map((p) => p.mg)) * 1.1);
@@ -61,7 +63,7 @@
   }
 </script>
 
-<figure class="curva">
+<figure class="curva" bind:clientWidth={medido}>
   <!-- Las flechas recorren la curva: el gráfico es navegable con teclado. -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
   <svg
@@ -76,7 +78,7 @@
   >
     {#each [0, maxY / 2] as v (v)}
       <line class="rejilla" x1={M.izq} x2={W - M.der} y1={y(v)} y2={y(v)} />
-      <text class="eje" x={M.izq - 4} y={y(v) + 3} text-anchor="end">{numero(v)}</text>
+      <text class="eje" x={M.izq - 8} y={y(v) + 4} text-anchor="end">{numero(v)}</text>
     {/each}
     <line class="tolerable" x1={M.izq} x2={W - M.der} y1={y(tolerable)} y2={y(tolerable)} />
     {#each [{ m: limite, t: textoLimite }, { m: dormir, t: textoDormir }] as r (r.t)}
@@ -85,9 +87,9 @@
         <text
           class="eje"
           x={x(r.m)}
-          y={r.m === dormir && limite >= x0 && Math.abs(x(dormir) - x(limite)) < 75
-            ? H - 6
-            : H - 19}
+          y={r.m === dormir && limite >= x0 && Math.abs(x(dormir) - x(limite)) < 110
+            ? H - 8
+            : H - 28}
           text-anchor="middle">{r.t}</text
         >
       {/if}
@@ -135,7 +137,7 @@
   }
   .eje {
     fill: var(--m3c-on-surface-variant);
-    font-size: calc(var(--nb-texto-xs) * 0.67);
+    font-size: var(--sc-texto-xs);
   }
   .tolerable {
     stroke: var(--m3c-on-surface-variant);

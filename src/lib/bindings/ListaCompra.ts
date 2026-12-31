@@ -13,4 +13,12 @@ total: number,
 /**
  * Productos sin precio anotado: el total no los cuenta.
  */
-sinPrecio: number, };
+sinPrecio: number, 
+/**
+ * Productos cuyo precio viene de NB Capital.
+ */
+deCapital: number, 
+/**
+ * Moneda de los precios de NB Capital (ISO 4217), si se usó alguno.
+ */
+monedaCapital: string | null, };

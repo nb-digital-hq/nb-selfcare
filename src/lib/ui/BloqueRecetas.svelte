@@ -6,7 +6,8 @@
   import * as ipc from '#lib/core/ipc/index.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { diaLocal, numero } from '#lib/core/dia.ts';
+  import { numero } from '#lib/core/dia.ts';
+  import { hoyVivo } from '#lib/core/hoy-vivo.svelte.ts';
   import EstadoCarga from './EstadoCarga.svelte';
   import BotonEliminar from './BotonEliminar.svelte';
   /** Recetas: registrar raciones hoy o guardar como receta la comida elegida arriba. */
@@ -80,7 +81,7 @@
         <Boton
           type="button"
           variante="primario"
-          disabled={acciones.ocupado || dia !== diaLocal()}
+          disabled={acciones.ocupado || dia !== hoyVivo()}
           onclick={() =>
             void acciones.hacer(() => ipc.recetaRegistrar(r.id, porciones[r.id] ?? 1, comida))}
           >{t.registrar}</Boton

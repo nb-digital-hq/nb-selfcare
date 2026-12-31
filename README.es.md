@@ -30,11 +30,13 @@ Digital.
 | **Hoy** | Disposición del día con desglose de sueño/pulso/actividad, anillo de energía con barras de macros, acciones rápidas, línea temporal de hoy y registro rápido con Ctrl + K |
 | **Nutrición** | Cuatro pestañas integradas: diario de comidas, nutrientes y menú sugerido (con lector en lenguaje natural y código de barras bajo consentimiento), Cocina paso a paso con temporizadores y despensa, y Plan semanal con lista de compra |
 | **Cuerpo** | Peso con gráfica interactiva frente a meta, composición corporal, cinta métrica, bloques de actividad, estudio semanal de rutinas con mapa anatómico de empuje/tirón y cronómetro/fases de ayuno |
-| **Salud** | Cuidados diarios (tratamientos y tomas nunca premiadas, hábitos, pausas guiadas, descanso visual 20-20-20, signos vitales, escala digestiva y contadores para dejar hábitos) y Carpeta médica y bienestar (análisis, preguntas y hoja PDF) |
+| **Experiencias** | Movimiento guiado con una figura animada para tus rutinas y pausas, una sala de calma con respiración y sonido sintetizado, Tu año, y Libre, contadores para dejar hábitos sin culpa |
+| **Cuidado** | Cuidados diarios (tratamientos y tomas nunca premiadas, hábitos, pausas guiadas, descanso visual 20-20-20, signos vitales, escala digestiva y contadores para dejar hábitos) y Carpeta médica y bienestar (análisis, preguntas y hoja PDF) |
 | **Análisis** | Patrones y simuladores (hallazgos cotidianos, curva de cafeína, simulador y resumen de vida en PDF), Tendencias e historial (comparativa semanal, series a 180 días, historial y diario) y Guía del cuerpo y comida |
 | **Perfil** | Identidad con foto editable, objetivos, salud y dispositivos, macros manuales, ciclo opcional, plan de referencia e Importador de historial (XML/CSV/JSON sin duplicados) |
 | **Dispositivos** | Sincronización en vivo con NB SelfCare Mobile por la red local: vinculación con QR, certificado fijado, revisión de cambios simultáneos y comprobación del cortafuegos en Ajustes > Permisos |
-| **Interfaz** | Español, inglés y portugués, con cambio al momento; los 100 temas de la suite con Modo Papel, tres estilos de interfaz, cinco tipografías y escala de la interfaz |
+| **Suite NB Digital** | Con NB Hub: tablero con las metas y la racha del día, búsqueda Spotlight, Agenda de Vida y copias cifradas `.nbbackup` con la Llave Soberana. Puentes opcionales, apagados de fábrica, con NB Capital, NB Sound y NB Books (entre ellos el hábito «Leer» con tu lectura del día) |
+| **Interfaz** | Español, inglés y portugués, con cambio al momento; los 100 temas de la suite con Modo Papel, tres lenguajes de diseño (Tonal, Suave y Nítido), cinco tipografías y escala de la interfaz |
 
 Las fórmulas y rangos de salud son estimaciones de autocuidado, no diagnósticos ni prescripciones.
 
@@ -73,9 +75,13 @@ Las aplica el código y las comprueban pruebas automáticas, no las promesas. La
 |---|---|---|
 | ![Analíticas y preguntas para la próxima consulta](docs/assets/screenshots/es/medical-folder.webp) | ![Postura y ejercicios de inicio](docs/assets/screenshots/es/learn.webp) | ![Perfil: foto, nombre, semana y tendencias](docs/assets/screenshots/es/profile.webp) |
 
-| Ajustes |  |  |
+| Movimiento guiado | Sala de calma | Tu año |
 |---|---|---|
-| ![Ajustes: apariencia, idioma y temas](docs/assets/screenshots/es/settings.webp) |  |  |
+| ![Una figura enseña cada ejercicio de la rutina](docs/assets/screenshots/es/session.webp) | ![Sala de calma: respiración sobre un paisaje dibujado](docs/assets/screenshots/es/calm.webp) | ![Tu año: cada día con algo para ti](docs/assets/screenshots/es/year.webp) |
+
+| Libre | Movimiento | Ajustes |
+|---|---|---|
+| ![Libre: un contador con sus hitos](docs/assets/screenshots/es/free.webp) | ![Movimiento: rutinas y pausas cortas](docs/assets/screenshots/es/movement.webp) | ![Ajustes: apariencia, idioma y temas](docs/assets/screenshots/es/settings.webp) |
 
 Los nombres y registros de estas imágenes se generaron para la demostración; no son de nadie.
 

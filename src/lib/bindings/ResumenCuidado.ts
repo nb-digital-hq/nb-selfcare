@@ -4,6 +4,7 @@ import type { Consumo } from "./Consumo";
 import type { Contador } from "./Contador";
 import type { Habito } from "./Habito";
 import type { Lectura } from "./Lectura";
+import type { LecturaHoy } from "./LecturaHoy";
 import type { SesionesDeHoy } from "./SesionesDeHoy";
 import type { Sintoma } from "./Sintoma";
 import type { Toma } from "./Toma";
@@ -12,4 +13,8 @@ import type { Tratamiento } from "./Tratamiento";
 /**
  * Todo lo de Cuidado.
  */
-export type ResumenCuidado = { modulos: Array<string>, aparatos: Array<string>, tomas: Array<Toma>, tratamientos: Array<Tratamiento>, habitos: Array<Habito>, sesiones: SesionesDeHoy, lecturas: Array<Lectura>, sintomas: Array<Sintoma>, catalogoSintomas: Array<string>, chequeos: Array<Chequeo>, consumo: Consumo, contadores: Array<Contador>, bienestar: Array<[string, number]>, };
+export type ResumenCuidado = { modulos: Array<string>, aparatos: Array<string>, tomas: Array<Toma>, tratamientos: Array<Tratamiento>, habitos: Array<Habito>, 
+/**
+ * El hábito «Leer», que marca NB Books solo (nulo con la función apagada).
+ */
+lecturaBooks: LecturaHoy | null, sesiones: SesionesDeHoy, lecturas: Array<Lectura>, sintomas: Array<Sintoma>, catalogoSintomas: Array<string>, chequeos: Array<Chequeo>, consumo: Consumo, contadores: Array<Contador>, bienestar: Array<[string, number]>, };

@@ -98,7 +98,7 @@ pub struct EstadoAyuno {
 }
 
 fn horas_entre(desde: NaiveDateTime, hasta: NaiveDateTime) -> f64 {
-    (hasta - desde).num_minutes() as f64 / 60.0
+    fechas::transcurrido(desde, hasta).num_minutes() as f64 / 60.0
 }
 
 fn en_curso(conn: &Connection) -> ScResult<Option<(i64, String, i64, NaiveDateTime)>> {
@@ -256,7 +256,7 @@ pub fn comprobar(db: &BaseDeDatos, horas: i64) -> ScResult<Option<Aviso>> {
         .collect();
     if let Some((i, f)) = recientes.first() {
         let h = horas_entre(*i, *f);
-        if h >= 19.5 && (ahora - *f).num_hours() < 36 {
+        if h >= 19.5 && horas_entre(*f, ahora) < 36.0 {
             return Ok(Some(Aviso {
                 motivo: "seguidos".into(),
                 alternativa: Some(16),
@@ -298,7 +298,7 @@ pub fn empezar(db: &BaseDeDatos, protocolo: &str, horas: i64, hace_minutos: i64)
     if let Some((id, ..)) = en_curso(&tx)? {
         return Ok(id);
     }
-    let inicio = fechas::ahora() - chrono::Duration::minutes(hace_minutos);
+    let inicio = fechas::sumar(fechas::ahora(), -chrono::Duration::minutes(hace_minutos));
     tx.execute(
         "INSERT INTO fasting_sessions (protocol_name, target_hours, started_at, planned_end_at)
          VALUES (?1, ?2, ?3, ?4)",
@@ -306,7 +306,7 @@ pub fn empezar(db: &BaseDeDatos, protocolo: &str, horas: i64, hace_minutos: i64)
             protocolo,
             horas,
             fechas::texto(inicio),
-            fechas::texto(inicio + chrono::Duration::hours(horas))
+            fechas::texto(fechas::sumar(inicio, chrono::Duration::hours(horas)))
         ],
     )
     .map_err(fallo)?;
@@ -369,12 +369,12 @@ pub fn ajustar_inicio(db: &BaseDeDatos, hace_minutos: i64) -> ScResult<()> {
     let mut conn = db.conexion()?;
     let tx = db::transaccion_de_escritura(&mut conn)?;
     let (id, _, horas, _) = en_curso(&tx)?.ok_or(ScError::NotFound)?;
-    let inicio = fechas::ahora() - chrono::Duration::minutes(hace_minutos);
+    let inicio = fechas::sumar(fechas::ahora(), -chrono::Duration::minutes(hace_minutos));
     tx.execute(
         "UPDATE fasting_sessions SET started_at = ?1, planned_end_at = ?2 WHERE id = ?3",
         params![
             fechas::texto(inicio),
-            fechas::texto(inicio + chrono::Duration::hours(horas)),
+            fechas::texto(fechas::sumar(inicio, chrono::Duration::hours(horas))),
             id
         ],
     )
@@ -430,6 +430,17 @@ mod tests {
         assert!(t.recompensa.is_some());
         assert!(!t.guia);
         assert_eq!(terminar(&db), Err(ScError::NotFound));
+    }
+
+    #[test]
+    fn corregir_el_inicio_de_un_ayuno_de_mas_de_un_dia_conserva_sus_horas() {
+        let db = base_con_perfil();
+        empezar(&db, "36:0", 36, 30 * 60).unwrap();
+        ajustar_inicio(&db, 38 * 60 + 30).unwrap();
+        let horas = horas_en_curso(&db.conexion().unwrap()).unwrap().unwrap();
+        assert!((horas - 38.5).abs() < 0.05, "{horas}");
+        assert_eq!(ajustar_inicio(&db, 73 * 60), Err(ScError::InvalidInput));
+        assert!(terminar(&db).unwrap().completo);
     }
 
     #[test]

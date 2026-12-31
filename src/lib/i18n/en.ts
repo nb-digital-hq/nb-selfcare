@@ -1,6 +1,7 @@
 import type { Textos } from './es';
 export const en = {
   comun: {
+    abrir: 'Open',
     nuevoRegistro: 'New entry',
     cerrar: 'Close',
     cancelar: 'Cancel',
@@ -64,7 +65,12 @@ export const en = {
     digestion: 'Digestion',
     colapsarLateral: 'Collapse',
     expandirLateral: 'Expand sidebar',
-    bienestar: 'Your wellbeing'
+    bienestar: 'Your wellbeing',
+    experiencias: 'Experiences',
+    movimiento: 'Movement',
+    calma: 'Calm room',
+    libre: 'Free',
+    anio: 'Your year'
   },
   ui: {
     diaActivo: 'Day',
@@ -79,8 +85,6 @@ export const en = {
     verFases: 'Fasting phases',
     avanzado: 'Advanced options',
     fotoDiario: 'Journal photo',
-    vincularAlEmpezar:
-      'Already using NB SelfCare on your phone? Link it instead of creating a profile: your data will arrive here.',
     inicioHub:
       'In a copy managed by NB Hub, opening at sign-in is not available: each update changes its location.',
     recetas: 'Recipes',
@@ -92,8 +96,6 @@ export const en = {
     aparatos: 'Measurement devices',
     local: 'On your device. At your pace.',
     irContenido: 'Skip to content',
-    bienvenida: 'A space to care for yourself',
-    bienvenidaSub: 'Start with the essentials. Your records stay on this device.',
     crearPerfil: 'Create my profile',
     nombre: 'Name or nickname',
     nacimiento: 'Date of birth',
@@ -151,6 +153,8 @@ export const en = {
     objetivo: 'Goal',
     habitos: 'Habits',
     habitosMeta: 'of {n} for today',
+    leer: 'Read',
+    leerDesdeBooks: 'Marked by NB Books: {min} of {meta} min today',
     diario: 'Your journal',
     diarioSub: 'A moment to notice how you feel.',
     nota: 'How was your day?',
@@ -204,7 +208,7 @@ export const en = {
     cadera: 'Hips (cm, optional)',
     pesoAjeno: 'This differs greatly from your last weight. Confirm this is your measurement.',
     falsaSubida: 'The variation may be temporary; look at the trend.',
-    imc: 'Estimated BMI',
+    imc: 'BMI',
     entrenamiento: 'Activity blocks',
     categoria: 'Category',
     intensidad: 'Intensity',
@@ -243,6 +247,7 @@ export const en = {
     sinPremios: 'Doses are logged without rewards.',
     tomada: 'Taken',
     omitida: 'Skipped',
+    enPausa: 'paused',
     pendiente: 'Pending',
     deshacer: 'Undo',
     reponer: 'Restock units',
@@ -257,6 +262,10 @@ export const en = {
     nivel: 'Intensity (1–5)',
     chequeos: 'Preventive check-ups',
     meses: 'Interval (months)',
+    chequeoCada: 'every {n} months',
+    chequeoProximo: 'Next: {fecha}',
+    chequeoToca: 'Due since {fecha}',
+    chequeoSinFecha: 'No date recorded',
     fecha: 'Date',
     realizado: 'Mark as done',
     consumo: 'Alcohol and tobacco',
@@ -269,6 +278,8 @@ export const en = {
     reiniciar: 'Start again',
     reinicioMensaje: 'The counter starts again. Your earlier progress is kept.',
     celebrar: 'Check milestone',
+    hitoAlcanzado: 'Milestone reached: {n} days.',
+    hitoNinguno: 'No new milestone yet. Every day counts.',
     bienestar: 'Wellbeing check-in',
     bienestarAyuda:
       'Over the last two weeks (0: never, 5: all the time). A wellbeing reference, not a diagnosis.',
@@ -440,6 +451,16 @@ export const en = {
     tobacco: 'Tobacco',
     vape: 'Vaping',
     alcohol: 'Alcohol',
+    sugar: 'Sugar and sweets',
+    soda: 'Sugary drinks',
+    junk_food: 'Junk food',
+    caffeine: 'Caffeine',
+    social_media: 'Social media',
+    gaming: 'Video games',
+    gambling: 'Gambling',
+    cannabis: 'Cannabis',
+    adult_content: 'Adult content',
+    nail_biting: 'Nail biting',
     custom: 'Another habit'
   },
   dias: {

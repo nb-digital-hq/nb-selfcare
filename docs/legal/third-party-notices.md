@@ -15,4 +15,4 @@ una lista tomada de otra aplicación.
 | `src-tauri/semilla/ejercicios-nombres.json` | Nombres en español y portugués escritos por el proyecto | Apache-2.0 |
 | `src-tauri/semilla/recetas.json` | Recetas escritas por el proyecto; cifras calculadas con la tabla de alimentos incorporada | Apache-2.0 |
 | `src/lib/ui/temas_suite.json` | Catálogo de temas de la suite NB Digital | Apache-2.0 |
-| `vendor/nb-shared` | Contrato local de la suite NB Digital (`nb-protocol`, `nb-capability`) | Apache-2.0 |
+| `src-tauri/vendor/nb-suite` | Bibliotecas de la suite NB Digital (`nb-suite`, `nb-protocol`, `nb-capability`, `nb-backup`) | Apache-2.0 |

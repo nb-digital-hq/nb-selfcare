@@ -47,7 +47,18 @@ export const SECCIONES: readonly Seccion[] = [
       destino('hoy', '/', 'hoy', 'inicio'),
       destino('comida', '/comida', 'nutricion', 'comida', ['/cocina', '/semana']),
       destino('cuerpo', '/cuerpo', 'cuerpo', 'cuerpo', ['/rutinas', '/ayuno']),
-      destino('cuidado', '/cuidado', 'salud', 'cuidado', ['/carpeta'])
+      destino('cuidado', '/cuidado', 'cuidado', 'cuidado', ['/carpeta'])
+    ]
+  },
+  {
+    id: 'experiencias',
+    get etiqueta() {
+      return textos.nav.experiencias;
+    },
+    destinos: [
+      destino('movimiento', '/movimiento', 'movimiento', 'movimiento'),
+      destino('calma', '/calma', 'calma', 'calma'),
+      destino('libre', '/libre', 'libre', 'libre')
     ]
   },
   {
@@ -55,7 +66,10 @@ export const SECCIONES: readonly Seccion[] = [
     get etiqueta() {
       return textos.nav.entiende;
     },
-    destinos: [destino('causas', '/causas', 'analisis', 'tablero', ['/aprender'])]
+    destinos: [
+      destino('causas', '/causas', 'analisis', 'tablero', ['/aprender']),
+      destino('anio', '/anio', 'anio', 'plan')
+    ]
   }
 ];
 

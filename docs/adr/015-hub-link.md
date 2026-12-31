@@ -9,8 +9,8 @@ datos de salud ni ser necesario para usar NB SelfCare.
 
 ## Decisión
 
-NB SelfCare incluye `nb-shared` (`nb-protocol` y `nb-capability`) vendorizado y verificado por
-`vendor/nb-shared/verify.mjs`. El registro cerrado `capacidades_compartidas.rs` expone un único recurso de `nb.selfcare`:
+NB SelfCare incluye `nb-protocol` y `nb-capability` vendorizados en la exportación de la suite (`vendor/nb-suite`) y
+verificados por su `verify.mjs`. El registro cerrado `capacidades_compartidas.rs` expone un único recurso de `nb.selfcare`:
 `backup.frequency` / `schedule` (cada cuántos días se hace la copia automática: 0, 1, 7 o 30). NB Cloud y NB Turbo
 quedan excluidos. Cada cambio usa revisiones con comparación previa (`frecuencia_compartida.rs`) en la tabla local
 `esc_revision_de_recursos`; los permisos recordados viven en `autorizaciones-hub.sqlite3`, fuera de las copias. La

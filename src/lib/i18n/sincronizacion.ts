@@ -47,8 +47,8 @@ const es = {
     relaciones: 'Cosas que suelen ir juntas',
     relacionesAyuda:
       'Patrones observados en tus propios días. No indican causa ni sustituyen una valoración profesional.',
-    juntos: 'Cuando {a} sube, {b} también tiende a subir',
-    opuestos: 'Cuando {a} sube, {b} tiende a bajar',
+    juntos: '{A} y {b} suelen subir juntos',
+    opuestos: '{A} y {b} suelen ir al revés: cuando uno sube, el otro baja',
     diaSiguiente: '(al día siguiente)',
     muestra: '{n} días',
     sinRelaciones:
@@ -91,7 +91,8 @@ const es = {
     digestion: 'Digestión',
     sesion: 'Sesión de cuidado',
     mejor: 'mejor',
-    peor: 'a revisar'
+    relacionClara: 'Se ve claro',
+    relacionAVeces: 'Pasa a veces'
   },
   entidades: {
     perfil: 'Perfil',
@@ -218,8 +219,8 @@ const en: Forma<typeof es> = {
     relaciones: 'Things that tend to go together',
     relacionesAyuda:
       'Patterns seen in your own days. They don’t show cause and don’t replace a professional assessment.',
-    juntos: 'When {a} goes up, {b} tends to go up too',
-    opuestos: 'When {a} goes up, {b} tends to go down',
+    juntos: '{A} and {b} tend to rise together',
+    opuestos: '{A} and {b} tend to go opposite ways: when one rises, the other drops',
     diaSiguiente: '(the next day)',
     muestra: '{n} days',
     sinRelaciones:
@@ -262,7 +263,8 @@ const en: Forma<typeof es> = {
     digestion: 'Digestion',
     sesion: 'Care session',
     mejor: 'better',
-    peor: 'to review'
+    relacionClara: 'Quite clear',
+    relacionAVeces: 'Happens sometimes'
   },
   entidades: {
     perfil: 'Profile',
@@ -387,8 +389,8 @@ const pt: Forma<typeof es> = {
     relaciones: 'Coisas que costumam andar juntas',
     relacionesAyuda:
       'Padrões observados nos seus próprios dias. Não indicam causa nem substituem uma avaliação profissional.',
-    juntos: 'Quando {a} sobe, {b} também tende a subir',
-    opuestos: 'Quando {a} sobe, {b} tende a cair',
+    juntos: '{A} e {b} costumam subir juntos',
+    opuestos: '{A} e {b} costumam ir ao contrário: quando um sobe, o outro desce',
     diaSiguiente: '(no dia seguinte)',
     muestra: '{n} dias',
     sinRelaciones:
@@ -431,7 +433,8 @@ const pt: Forma<typeof es> = {
     digestion: 'Digestão',
     sesion: 'Sessão de cuidado',
     mejor: 'melhor',
-    peor: 'a revisar'
+    relacionClara: 'Bem claro',
+    relacionAVeces: 'Acontece às vezes'
   },
   entidades: {
     perfil: 'Perfil',

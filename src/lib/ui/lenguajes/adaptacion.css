@@ -110,7 +110,7 @@ nav.lateral,
 :root[data-style] .hero {
   border-radius: var(--nb-radio-hero);
 }
-:root[data-style] dialog:not(.cajon) {
+:root[data-style] dialog:not(.cajon, .sesion) {
   border-radius: var(--nb-radio-dialogo);
   box-shadow: var(--nb-sombra-dialogo);
 }
@@ -132,9 +132,9 @@ nav.lateral,
   background: color-mix(in srgb, var(--m3c-on-surface) 7%, var(--m3c-surface-container));
 }
 :root[data-style='cupertino'] :is(.segmentado button.activo, .secciones button.activa) {
-  background: var(--m3c-surface-bright);
+  background: color-mix(in srgb, var(--m3c-on-surface) 14%, var(--m3c-surface-bright));
   color: var(--m3c-on-surface);
-  font-weight: 600;
+  font-weight: 700;
   box-shadow: 0 1px 3px color-mix(in srgb, var(--m3c-shadow) 20%, transparent);
 }
 :root[data-style='cupertino'] .menu-opciones .opcion.activa,
@@ -170,11 +170,13 @@ nav.lateral,
   border-radius: var(--nb-radio-pleno);
   background: var(--m3c-primary);
 }
-:root[data-style='cupertino'] :is(button.contorno, .boton.contorno) {
+/* Con `:where`, un botón con estilo propio (el «+» de una comida, un hábito, el de la Sala
+   de calma) conserva su fondo: pisarlo dejaba texto claro sobre claro. */
+:where(:root[data-style='cupertino']) :is(button.contorno, .boton.contorno) {
   background: var(--m3c-surface-container);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--m3c-shadow) 12%, transparent);
 }
-:root[data-style='fluent'] :is(button.contorno, .boton.contorno) {
+:where(:root[data-style='fluent']) :is(button.contorno, .boton.contorno) {
   background: color-mix(in srgb, var(--m3c-surface-container-high) 85%, transparent);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--m3c-on-surface) 6%, transparent);
 }

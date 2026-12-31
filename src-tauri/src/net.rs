@@ -1302,6 +1302,7 @@ pub fn router_del_enlace(
             "/v1/resoluciones",
             axum::routing::post(resoluciones_del_par),
         )
+        .route("/v1/acompanante", axum::routing::post(acompanante_del_par))
         .layer(axum::extract::DefaultBodyLimit::max(
             MAX_CUERPO_SINCRONIZACION,
         ))
@@ -1379,6 +1380,39 @@ async fn resoluciones_del_par(
     {
         Ok(Ok(respuesta)) => {
             if respuesta.cerrados > 0 {
+                (estado.avisar)();
+            }
+            axum::Json(respuesta).into_response()
+        }
+        Ok(Err(error)) => error_del_enlace(error),
+        Err(_) => error_del_enlace(ScError::Internal),
+    }
+}
+
+/// La compra y las rutinas que el teléfono lleva consigo, y las casillas que marcó.
+async fn acompanante_del_par(
+    axum::extract::State(estado): axum::extract::State<EstadoSincronizacion>,
+    cabeceras: axum::http::HeaderMap,
+    peticion: Result<
+        axum::Json<crate::sincronizacion::acompanante::Peticion>,
+        axum::extract::rejection::JsonRejection,
+    >,
+) -> axum::response::Response {
+    use axum::response::IntoResponse as _;
+    if let Err(e) = autenticar_par(&estado.gestor, &cabeceras) {
+        return error_del_enlace(e);
+    }
+    let Ok(axum::Json(peticion)) = peticion else {
+        return error_del_enlace(ScError::InvalidInput);
+    };
+    let db = estado.db.clone();
+    match tokio::task::spawn_blocking(move || {
+        crate::sincronizacion::acompanante::atender(&db, &peticion)
+    })
+    .await
+    {
+        Ok(Ok(respuesta)) => {
+            if respuesta.aplicadas > 0 {
                 (estado.avisar)();
             }
             axum::Json(respuesta).into_response()

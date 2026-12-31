@@ -6,7 +6,9 @@
 ## Qué lleva cada paquete
 
 El binario de NB SelfCare con la interfaz incrustada, los iconos, `LICENSE`, `NOTICE` y `THIRD-PARTY-NOTICES.md`.
-No incluye intérpretes, modelos ni ejecutables auxiliares.
+No incluye intérpretes ni modelos. La AppImage añade los complementos de GStreamer que necesita el sonido
+([dependencias](../architecture/dependency-policy.md#complementos-de-gstreamer-en-la-appimage)); el `.deb` y el `.rpm`
+los declaran y el `.tar.gz` usa los del sistema.
 
 | Plataforma | Paquetes | Notas |
 |---|---|---|

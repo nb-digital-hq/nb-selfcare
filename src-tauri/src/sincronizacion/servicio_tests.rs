@@ -589,3 +589,46 @@ fn un_aviso_de_resolucion_mal_formado_se_rechaza() {
         Err(ScError::InvalidInput)
     ));
 }
+
+#[test]
+fn una_pagina_no_pasa_del_tope_ni_deja_un_registro_sin_lo_que_necesita() {
+    let db = base_con_perfil();
+    let conn = db.conexion().unwrap();
+    // Cada comida depende de un alimento sembrado distinto, que tiene que ir delante.
+    let ids: Vec<i64> = conn
+        .prepare("SELECT id FROM food_items ORDER BY id LIMIT 9")
+        .unwrap()
+        .query_map([], |f| f.get(0))
+        .unwrap()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    drop(conn);
+    for a in &ids {
+        crate::comida::registrar(&db, *a, 100.0, "snack").unwrap();
+    }
+    let mut cursor = 0;
+    let mut vistos = std::collections::HashSet::new();
+    let mut comidas = 0;
+    loop {
+        let (cambios, hasta, mas) =
+            pagina(&mut db.conexion().unwrap(), &id('f'), cursor, 5).unwrap();
+        assert!(
+            cambios.len() <= 5,
+            "{} cambios en una página",
+            cambios.len()
+        );
+        for c in &cambios {
+            if let Some(Value::String(r)) = c.datos.as_ref().and_then(|d| d.get("food_item_id")) {
+                comidas += 1;
+                assert!(vistos.contains(r), "la comida llegó antes que su alimento");
+            }
+            vistos.insert(c.registro.exponer().to_owned());
+        }
+        assert!(hasta > cursor || !mas, "la página siguiente siempre avanza");
+        cursor = hasta;
+        if !mas {
+            break;
+        }
+    }
+    assert_eq!(comidas, ids.len());
+}

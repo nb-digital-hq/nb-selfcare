@@ -4,4 +4,9 @@
  * Un alimento leído de la frase, con macros de respaldo por 100 g si no está
  * en el catálogo.
  */
-export type Leido = { termino: string, gramos: number, kcal: number, proteina: number, carbohidratos: number, grasa: number, };
+export type Leido = { termino: string, gramos: number, 
+/**
+ * Cuántas porciones son, si la frase no dijo cuánto pesaba: entonces manda
+ * la porción del alimento del catálogo y `gramos` es solo el respaldo.
+ */
+raciones: number | null, kcal: number, proteina: number, carbohidratos: number, grasa: number, };

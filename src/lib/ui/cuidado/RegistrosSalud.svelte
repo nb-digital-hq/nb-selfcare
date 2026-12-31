@@ -2,10 +2,11 @@
   import Boton from '#lib/ui/Boton.svelte';
   import MenuSelector from '#lib/ui/MenuSelector.svelte';
   import { textos } from '#lib/i18n/index.ts';
-  import { nombreCatalogo } from '#lib/i18n/catalogo.ts';
+  import { nombreCatalogo, nombreSintoma } from '#lib/i18n/catalogo.ts';
   import * as ipc from '#lib/core/ipc/index.ts';
   import { Acciones } from '#lib/core/recurso.svelte.ts';
-  import { diaLocal, numero } from '#lib/core/dia.ts';
+  import { diaLegible, diaLocal, numero } from '#lib/core/dia.ts';
+  import { hoyVivo, seguirHoy } from '#lib/core/hoy-vivo.svelte.ts';
   let {
     datos,
     parte = 'todo'
@@ -28,26 +29,28 @@
   let intensidad = $state(2);
   let notas = $state('');
   let fecha = $state(diaLocal());
+  seguirHoy(
+    () => fecha,
+    (nuevo) => (fecha = nuevo)
+  );
   let nombre = $state('');
   let meses = $state(12);
   const bandas = () => textos.ui as Readonly<Record<string, string>>;
   import Cajon from '#lib/ui/Cajon.svelte';
   import Icon from '#lib/ui/Icon.svelte';
   import ListaPaginada from '#lib/ui/ListaPaginada.svelte';
-  import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { untrack } from 'svelte';
+  // Cada cajón lo cierra su propio guardado. Cerrarlos con `cambios` los cerraba también
+  // al sincronizar el teléfono o al volver a la ventana, y se perdía lo escrito.
   let cajon0 = $state(false);
   let cajon1 = $state(false);
   let cajon2 = $state(false);
-  // Guardar cierra el cajón: cada escritura avisa en `cambios`.
-  $effect(() => {
-    void cambios.version;
-    untrack(() => {
-      cajon0 = false;
-      cajon1 = false;
-      cajon2 = false;
-    });
-  });
+  /** Lo que se sabe de un chequeo, en palabras: cuándo toca y cada cuánto. */
+  function cuandoToca(c: ipc.Chequeo): string {
+    const cada = textos.ui.chequeoCada.replace('{n}', String(c.meses));
+    if (c.proximo === null) return `${textos.ui.chequeoSinFecha} · ${cada}`;
+    const plantilla = c.estado === 'due' ? textos.ui.chequeoToca : textos.ui.chequeoProximo;
+    return `${plantilla.replace('{fecha}', diaLegible(c.proximo))} · ${cada}`;
+  }
 </script>
 
 {#if mostrarRegistros && datos.aparatos.length > 0}<section class="panel">
@@ -62,14 +65,15 @@
         ><form
           onsubmit={(e) => {
             e.preventDefault();
-            void acciones.hacer(() =>
-              ipc.vitalMedir(
+            void acciones.hacer(async () => {
+              await ipc.vitalMedir(
                 tipo,
                 principal,
                 tipo === 'blood_pressure' ? (secundario ?? null) : null,
                 tipo === 'glucose' ? contexto : null
-              )
-            );
+              );
+              cajon0 = false;
+            });
           }}
         >
           <div class="campos">
@@ -132,7 +136,9 @@
             >{textos.vitales[l.tipo as keyof typeof textos.vitales] ?? textos.ui.signos}</strong
           >
           <p>
-            {numero(l.principal, 1)}{l.secundario === null ? '' : ` / ${numero(l.secundario)}`} · {l.dia}
+            {numero(l.principal, 1)}{l.secundario === null ? '' : ` / ${numero(l.secundario)}`} · {diaLegible(
+              l.dia
+            )}
             {l.hora}
           </p>
           <p class="ayuda">{bandas()[l.banda] ?? textos.comun.estimacion}</p>
@@ -154,6 +160,7 @@
             void acciones.hacer(async () => {
               await ipc.sintomaRegistrar(sintoma, intensidad, notas || null);
               notas = '';
+              cajon1 = false;
             });
           }}
         >
@@ -181,20 +188,20 @@
         </form></Cajon
       >{/if}
     {#each datos.sintomas as s (s.id)}<div class="fila">
-        <span>{nombreCatalogo(s.clave)} · {s.intensidad}/5 · {s.dia} {s.hora}</span>
+        <span>{nombreSintoma(s.clave)} · {s.intensidad}/5 · {diaLegible(s.dia)} {s.hora}</span>
       </div>{/each}
   </section>
 {/if}
 {#if mostrarChequeos && datos.modulos.includes('checkups')}<section class="panel">
     <h2>{textos.ui.chequeos}</h2>
     <label class="fecha-chequeo"
-      >{textos.ui.fecha}<input type="date" bind:value={fecha} max={diaLocal()} required /></label
+      >{textos.ui.fecha}<input type="date" bind:value={fecha} max={hoyVivo()} required /></label
     ><ListaPaginada elementos={datos.chequeos} limite={5}>
       {#snippet contenido(filas)}
         {#each filas as c (c.id)}<div class="fila">
             <div>
               <strong>{c.nombre ?? nombreCatalogo(c.clave)}</strong>
-              <p class="detalle">{c.proximo ?? textos.ui.sinDato} · {c.meses} {textos.ui.meses}</p>
+              <p class="detalle">{cuandoToca(c)}</p>
             </div>
             <div class="acciones">
               <Boton
@@ -225,17 +232,18 @@
             void acciones.hacer(async () => {
               await ipc.chequeoAjustar(null, nombre, meses, true);
               nombre = '';
+              cajon2 = false;
             });
           }}
         >
           <div class="campos">
-            <label>{textos.ui.nombre}<input bind:value={nombre} maxlength="120" required /></label
+            <label>{textos.ui.nombre}<input bind:value={nombre} maxlength="60" required /></label
             ><label
               >{textos.ui.meses}<input
                 type="number"
                 bind:value={meses}
                 min="1"
-                max="120"
+                max="240"
                 required
               /></label
             >

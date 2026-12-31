@@ -1,6 +1,6 @@
 <!--
   @component
-  Espacio Salud: los cuidados diarios en una rejilla adaptable (medicación, hábitos y
+  Espacio Cuidado: los cuidados diarios en una rejilla adaptable (medicación, hábitos y
   digestión a la izquierda; pausas guiadas, signos y consumo a la derecha) y la
   carpeta médica con la revisión de bienestar. La subvista vive en `?vista=`.
 -->
@@ -20,7 +20,12 @@
   import EstadoCarga from '#lib/ui/EstadoCarga.svelte';
   import DiasSemana from '#lib/ui/DiasSemana.svelte';
   import BotonEliminar from '#lib/ui/BotonEliminar.svelte';
-  import SesionGuiada from '#lib/ui/SesionGuiada.svelte';
+  import { calma } from '#lib/core/sesiones/calma.svelte.ts';
+  import { type ClavePausa, PAUSAS } from '#lib/core/sesiones/pausas.ts';
+  import { textosExperiencias as e } from '#lib/i18n/experiencias/index.ts';
+  import PausaGuiada from '#lib/ui/experiencias/PausaGuiada.svelte';
+  import PelvicoGuiado from '#lib/ui/experiencias/PelvicoGuiado.svelte';
+  import RespiracionGuiada from '#lib/ui/experiencias/RespiracionGuiada.svelte';
   import Tratamientos from '#lib/ui/cuidado/Tratamientos.svelte';
   import RegistrosSalud from '#lib/ui/cuidado/RegistrosSalud.svelte';
   import Libre from '#lib/ui/cuidado/Libre.svelte';
@@ -36,6 +41,8 @@
 
   const recurso = new Recurso<ipc.ResumenCuidado>();
   const acciones = new Acciones();
+  const PAUSAS_CLAVES = Object.keys(PAUSAS) as ClavePausa[];
+  let sesion = $state<ClavePausa | 'respirar' | 'pelvico' | null>(null);
   let nombre = $state('');
   let nuevoHabito = $state(false);
   let dias = $state(127);
@@ -57,14 +64,14 @@
 
 <div class="cabecera-vista">
   <div>
-    <h1>{textos.nav.salud}</h1>
+    <h1>{textos.nav.cuidado}</h1>
   </div>
 </div>
 <Secciones
   clave="cuidado"
   opciones={secciones}
   bind:actual={() => vista, (v) => (sub.actual = v as typeof vista)}
-  etiqueta={textos.nav.salud}
+  etiqueta={textos.nav.cuidado}
 />
 <div id="cuidado-contenido" role="tabpanel" aria-labelledby={`cuidado-${vista}`}>
   {#if vista === 'carpeta'}{#await import('./Carpeta.svelte')}<EstadoCarga
@@ -83,8 +90,6 @@
       <div class="cuidados">
         <div class="col-cuidados">
           {#if datos.modulos.includes('treatments')}<Tratamientos {datos} />{/if}
-          <Digestion />
-          <RegistrosSalud {datos} parte="registros" />
           <RegistrosSalud {datos} parte="chequeos" />
         </div>
         <div class="col-cuidados">
@@ -100,6 +105,20 @@
                 />
               </div>
               <div class="habitos">
+                {#if recurso.datos?.lecturaBooks}
+                  {@const l = recurso.datos.lecturaBooks}
+                  {@const ayuda = textos.ui.leerDesdeBooks
+                    .replace('{min}', String(l.minutosHoy))
+                    .replace('{meta}', String(l.metaMinutos > 0 ? l.metaMinutos : 10))}
+                  <!-- «Leer» no se marca a mano: lo marca NB Books con lo leído hoy. -->
+                  <div class="habito automatico" class:hecho={l.hecho} title={ayuda}>
+                    <span class="marca-auto" role="img" aria-label={`${textos.ui.leer}. ${ayuda}`}
+                      ><Icon nombre={l.hecho ? 'comprobado' : 'aprender'} tamano={16} /><span
+                        aria-hidden="true">{textos.ui.leer}</span
+                      ></span
+                    >
+                  </div>
+                {/if}
                 {#each habitos as h (h.id)}
                   <div class="habito" class:hecho={h.hechoHoy} class:libre={!h.tocaHoy}>
                     <Boton
@@ -119,7 +138,7 @@
                     />
                   </div>
                 {:else}
-                  <p class="ayuda">{textos.comun.vacio}</p>
+                  {#if !recurso.datos?.lecturaBooks}<p class="ayuda">{textos.comun.vacio}</p>{/if}
                 {/each}
               </div>
             </section>
@@ -127,28 +146,52 @@
           <section class="panel" aria-labelledby="titulo-pausas">
             <h2 id="titulo-pausas">{textos.ui.pausas}</h2>
             <div class="sesiones">
-              {#if modulos.includes('active_breaks')}<SesionGuiada tipo="pausa" /><SesionGuiada
-                  tipo="vista"
-                />{/if}<SesionGuiada
-                tipo="respiracion"
-              />{#if modulos.includes('pelvic_floor')}<SesionGuiada tipo="pelvico" />{/if}
+              {#if modulos.includes('active_breaks')}
+                {#each PAUSAS_CLAVES as clave (clave)}
+                  <Boton icono="movimiento" onclick={() => (sesion = clave)}
+                    >{e.rutinas[clave]}</Boton
+                  >
+                {/each}
+              {/if}
+              <Boton icono="calma" onclick={() => (sesion = 'respirar')}
+                >{textos.ui.respiracion}</Boton
+              >
+              {#if modulos.includes('pelvic_floor')}
+                <Boton icono="cuerpo" onclick={() => (sesion = 'pelvico')}
+                  >{e.pelvico.titulo} · {e.pelvico.nivel(datos.sesiones.nivelPelvico)}</Boton
+                >
+              {/if}
             </div>
+            {#if datos.sesiones.minutos > 0}<p class="ayuda">
+                {e.sesion.hoy(datos.sesiones.minutos)}
+              </p>{/if}
           </section>
           <Libre {datos} />
+          <Digestion />
+          <RegistrosSalud {datos} parte="registros" />
         </div>
       </div>
     {/if}
   {/if}
 </div>
 
+{#if sesion === 'respirar'}<RespiracionGuiada
+    gustos={calma.gustos}
+    oncerrar={() => (sesion = null)}
+  />
+{:else if sesion === 'pelvico'}<PelvicoGuiado
+    nivel={recurso.datos?.sesiones.nivelPelvico ?? 1}
+    oncerrar={() => (sesion = null)}
+  />
+{:else if sesion}<PausaGuiada pausa={sesion} oncerrar={() => (sesion = null)} />{/if}
 {#if nuevoHabito}<Cajon
     titulo={textos.ui.nuevoHabito}
     icono="mas"
     oncerrar={() => (nuevoHabito = false)}
   >
     <form
-      onsubmit={(e) => {
-        e.preventDefault();
+      onsubmit={(evento) => {
+        evento.preventDefault();
         void acciones.hacer(async () => {
           await ipc.habitoCrear(nombre, 'spark', dias);
           nombre = '';
@@ -156,7 +199,7 @@
         });
       }}
     >
-      <label>{textos.ui.nombre}<input bind:value={nombre} maxlength="80" required /></label
+      <label>{textos.ui.nombre}<input bind:value={nombre} maxlength="40" required /></label
       ><DiasSemana bind:valor={dias} /><Boton
         type="submit"
         variante="primario"
@@ -212,6 +255,13 @@
   .habito.hecho {
     background: color-mix(in srgb, var(--sc-ok) 20%, var(--m3c-surface-container-high));
   }
+  .habito.automatico .marca-auto {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sc-espacio-2);
+    min-height: 2.25rem;
+    padding: var(--sc-espacio-1) var(--sc-espacio-3);
+  }
   .habito.libre {
     color: var(--m3c-on-surface-variant);
   }
@@ -231,7 +281,7 @@
   }
   .sesiones {
     display: flex;
-    flex-direction: column;
-    gap: var(--sc-espacio-3);
+    flex-wrap: wrap;
+    gap: var(--sc-espacio-2);
   }
 </style>

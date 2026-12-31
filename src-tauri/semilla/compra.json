@@ -1,0 +1,534 @@
+{
+  "Apple with skin": {
+    "nombre": {
+      "es": "Manzanas",
+      "en": "Apples",
+      "pt": "Maçãs"
+    },
+    "factor": 1,
+    "unidad": 180
+  },
+  "Baked sweet potato": {
+    "nombre": {
+      "es": "Batata / camote",
+      "en": "Sweet potatoes",
+      "pt": "Batata-doce"
+    },
+    "factor": 1.25
+  },
+  "Blueberries": {
+    "nombre": {
+      "es": "Arándanos",
+      "en": "Blueberries",
+      "pt": "Mirtilos"
+    },
+    "factor": 1
+  },
+  "Boiled cassava": {
+    "nombre": {
+      "es": "Yuca",
+      "en": "Cassava",
+      "pt": "Mandioca"
+    },
+    "factor": 1.2
+  },
+  "Boiled potato with skin": {
+    "nombre": {
+      "es": "Papas",
+      "en": "Potatoes",
+      "pt": "Batatas"
+    },
+    "factor": 1
+  },
+  "Cabbage": {
+    "nombre": {
+      "es": "Repollo",
+      "en": "Cabbage",
+      "pt": "Repolho"
+    },
+    "factor": 1.1
+  },
+  "Chia seeds": {
+    "nombre": {
+      "es": "Semillas de chía",
+      "en": "Chia seeds",
+      "pt": "Sementes de chia"
+    },
+    "factor": 1
+  },
+  "Cooked asparagus": {
+    "nombre": {
+      "es": "Espárragos",
+      "en": "Asparagus",
+      "pt": "Aspargos"
+    },
+    "factor": 1.3
+  },
+  "Cooked brown rice": {
+    "nombre": {
+      "es": "Arroz integral",
+      "en": "Brown rice",
+      "pt": "Arroz integral"
+    },
+    "factor": 0.4
+  },
+  "Cooked cauliflower": {
+    "nombre": {
+      "es": "Coliflor",
+      "en": "Cauliflower",
+      "pt": "Couve-flor"
+    },
+    "factor": 1.2
+  },
+  "Cooked chicken thigh (skinless)": {
+    "nombre": {
+      "es": "Muslos de pollo sin piel",
+      "en": "Skinless chicken thighs",
+      "pt": "Coxas de frango sem pele"
+    },
+    "factor": 1.35
+  },
+  "Cooked chickpeas": {
+    "nombre": {
+      "es": "Garbanzos secos",
+      "en": "Dried chickpeas",
+      "pt": "Grão-de-bico seco"
+    },
+    "factor": 0.42
+  },
+  "Cooked green beans": {
+    "nombre": {
+      "es": "Habichuelas / ejotes",
+      "en": "Green beans",
+      "pt": "Vagem"
+    },
+    "factor": 1.1
+  },
+  "Cooked lentils": {
+    "nombre": {
+      "es": "Lentejas secas",
+      "en": "Dried lentils",
+      "pt": "Lentilhas secas"
+    },
+    "factor": 0.4
+  },
+  "Cooked pumpkin": {
+    "nombre": {
+      "es": "Ahuyama / calabaza",
+      "en": "Pumpkin",
+      "pt": "Abóbora"
+    },
+    "factor": 1.3
+  },
+  "Cooked quinoa": {
+    "nombre": {
+      "es": "Quinoa",
+      "en": "Quinoa",
+      "pt": "Quinoa"
+    },
+    "factor": 0.36
+  },
+  "Cooked red beans": {
+    "nombre": {
+      "es": "Frijoles rojos secos",
+      "en": "Dried red beans",
+      "pt": "Feijão vermelho seco"
+    },
+    "factor": 0.42
+  },
+  "Cooked shrimp": {
+    "nombre": {
+      "es": "Camarones pelados",
+      "en": "Peeled shrimp",
+      "pt": "Camarão limpo"
+    },
+    "factor": 1.25
+  },
+  "Cooked white fish (hake, cod)": {
+    "nombre": {
+      "es": "Pescado blanco (merluza, bacalao)",
+      "en": "White fish (hake, cod)",
+      "pt": "Peixe branco (pescada, bacalhau)"
+    },
+    "factor": 1.25
+  },
+  "Cooked white rice": {
+    "nombre": {
+      "es": "Arroz blanco",
+      "en": "White rice",
+      "pt": "Arroz branco"
+    },
+    "factor": 0.36
+  },
+  "Cooked whole wheat pasta": {
+    "nombre": {
+      "es": "Pasta integral",
+      "en": "Whole wheat pasta",
+      "pt": "Macarrão integral"
+    },
+    "factor": 0.45
+  },
+  "Cottage cheese": {
+    "nombre": {
+      "es": "Queso cottage",
+      "en": "Cottage cheese",
+      "pt": "Queijo cottage"
+    },
+    "factor": 1
+  },
+  "Cucumber": {
+    "nombre": {
+      "es": "Pepinos",
+      "en": "Cucumbers",
+      "pt": "Pepinos"
+    },
+    "factor": 1,
+    "unidad": 300
+  },
+  "Extra virgin olive oil": {
+    "nombre": {
+      "es": "Aceite de oliva",
+      "en": "Olive oil",
+      "pt": "Azeite de oliva"
+    },
+    "factor": 1.09,
+    "liquido": true
+  },
+  "Firm tofu": {
+    "nombre": {
+      "es": "Tofu firme",
+      "en": "Firm tofu",
+      "pt": "Tofu firme"
+    },
+    "factor": 1
+  },
+  "Flour tortilla": {
+    "nombre": {
+      "es": "Tortillas de trigo",
+      "en": "Flour tortillas",
+      "pt": "Tortilhas de trigo"
+    },
+    "factor": 1,
+    "unidad": 45
+  },
+  "Fresh white cheese": {
+    "nombre": {
+      "es": "Queso campesino",
+      "en": "Fresh white cheese",
+      "pt": "Queijo branco"
+    },
+    "factor": 1
+  },
+  "Fried ripe plantain": {
+    "nombre": {
+      "es": "Plátano maduro",
+      "en": "Ripe plantains",
+      "pt": "Banana-da-terra madura"
+    },
+    "factor": 1.5,
+    "unidad": 270
+  },
+  "Garlic": {
+    "nombre": {
+      "es": "Ajo",
+      "en": "Garlic",
+      "pt": "Alho"
+    },
+    "factor": 1.1
+  },
+  "Granola": {
+    "nombre": {
+      "es": "Granola",
+      "en": "Granola",
+      "pt": "Granola"
+    },
+    "factor": 1
+  },
+  "Grilled chicken breast": {
+    "nombre": {
+      "es": "Pechuga de pollo",
+      "en": "Chicken breast",
+      "pt": "Peito de frango"
+    },
+    "factor": 1.33
+  },
+  "Grilled salmon": {
+    "nombre": {
+      "es": "Salmón",
+      "en": "Salmon",
+      "pt": "Salmão"
+    },
+    "factor": 1.25
+  },
+  "Hass avocado": {
+    "nombre": {
+      "es": "Aguacates",
+      "en": "Avocados",
+      "pt": "Abacates"
+    },
+    "factor": 1.4,
+    "unidad": 220
+  },
+  "Hummus": {
+    "nombre": {
+      "es": "Hummus",
+      "en": "Hummus",
+      "pt": "Homus"
+    },
+    "factor": 1
+  },
+  "Kale": {
+    "nombre": {
+      "es": "Kale / col rizada",
+      "en": "Kale",
+      "pt": "Couve kale"
+    },
+    "factor": 1.15
+  },
+  "Lean beef (sirloin)": {
+    "nombre": {
+      "es": "Lomo de res",
+      "en": "Beef sirloin",
+      "pt": "Lombo bovino"
+    },
+    "factor": 1.35
+  },
+  "Lemon (juice)": {
+    "nombre": {
+      "es": "Limones",
+      "en": "Lemons",
+      "pt": "Limões"
+    },
+    "factor": 2.4,
+    "unidad": 85
+  },
+  "Lettuce": {
+    "nombre": {
+      "es": "Lechuga",
+      "en": "Lettuce",
+      "pt": "Alface"
+    },
+    "factor": 1.1
+  },
+  "Mushrooms": {
+    "nombre": {
+      "es": "Champiñones",
+      "en": "Mushrooms",
+      "pt": "Cogumelos"
+    },
+    "factor": 1
+  },
+  "Onion": {
+    "nombre": {
+      "es": "Cebollas",
+      "en": "Onions",
+      "pt": "Cebolas"
+    },
+    "factor": 1.1,
+    "unidad": 130
+  },
+  "Peanut butter": {
+    "nombre": {
+      "es": "Mantequilla de maní",
+      "en": "Peanut butter",
+      "pt": "Pasta de amendoim"
+    },
+    "factor": 1
+  },
+  "Pineapple": {
+    "nombre": {
+      "es": "Piña",
+      "en": "Pineapple",
+      "pt": "Abacaxi"
+    },
+    "factor": 1.9
+  },
+  "Plain Greek yogurt, unsweetened": {
+    "nombre": {
+      "es": "Yogur griego natural",
+      "en": "Plain Greek yogurt",
+      "pt": "Iogurte grego natural"
+    },
+    "factor": 1
+  },
+  "Raw carrot": {
+    "nombre": {
+      "es": "Zanahorias",
+      "en": "Carrots",
+      "pt": "Cenouras"
+    },
+    "factor": 1.1,
+    "unidad": 80
+  },
+  "Raw spinach": {
+    "nombre": {
+      "es": "Espinaca",
+      "en": "Spinach",
+      "pt": "Espinafre"
+    },
+    "factor": 1
+  },
+  "Red bell pepper": {
+    "nombre": {
+      "es": "Pimentón rojo",
+      "en": "Red bell peppers",
+      "pt": "Pimentão vermelho"
+    },
+    "factor": 1.15,
+    "unidad": 170
+  },
+  "Ripe banana": {
+    "nombre": {
+      "es": "Bananos",
+      "en": "Bananas",
+      "pt": "Bananas"
+    },
+    "factor": 1.5,
+    "unidad": 180
+  },
+  "Roast pork loin": {
+    "nombre": {
+      "es": "Lomo de cerdo",
+      "en": "Pork loin",
+      "pt": "Lombo de porco"
+    },
+    "factor": 1.35
+  },
+  "Roast turkey breast": {
+    "nombre": {
+      "es": "Pechuga de pavo",
+      "en": "Turkey breast",
+      "pt": "Peito de peru"
+    },
+    "factor": 1.35
+  },
+  "Rolled oats": {
+    "nombre": {
+      "es": "Avena en hojuelas",
+      "en": "Rolled oats",
+      "pt": "Aveia em flocos"
+    },
+    "factor": 1
+  },
+  "Salted butter": {
+    "nombre": {
+      "es": "Mantequilla",
+      "en": "Butter",
+      "pt": "Manteiga"
+    },
+    "factor": 1
+  },
+  "Skim milk": {
+    "nombre": {
+      "es": "Leche descremada",
+      "en": "Skim milk",
+      "pt": "Leite desnatado"
+    },
+    "factor": 0.97,
+    "liquido": true
+  },
+  "Soy sauce": {
+    "nombre": {
+      "es": "Salsa de soya",
+      "en": "Soy sauce",
+      "pt": "Molho de soja"
+    },
+    "factor": 0.87,
+    "liquido": true
+  },
+  "Steamed broccoli": {
+    "nombre": {
+      "es": "Brócoli",
+      "en": "Broccoli",
+      "pt": "Brócolis"
+    },
+    "factor": 1.2
+  },
+  "Strawberries": {
+    "nombre": {
+      "es": "Fresas",
+      "en": "Strawberries",
+      "pt": "Morangos"
+    },
+    "factor": 1.05
+  },
+  "Tomato": {
+    "nombre": {
+      "es": "Tomates",
+      "en": "Tomatoes",
+      "pt": "Tomates"
+    },
+    "factor": 1,
+    "unidad": 120
+  },
+  "Traditional white corn arepa": {
+    "nombre": {
+      "es": "Arepas de maíz",
+      "en": "Corn arepas",
+      "pt": "Arepas de milho"
+    },
+    "factor": 1,
+    "unidad": 100
+  },
+  "Tuna in water (drained)": {
+    "nombre": {
+      "es": "Latas de atún en agua",
+      "en": "Cans of tuna in water",
+      "pt": "Latas de atum em água"
+    },
+    "factor": 1,
+    "unidad": 110
+  },
+  "Vegetable oil (sunflower, canola)": {
+    "nombre": {
+      "es": "Aceite vegetal",
+      "en": "Vegetable oil",
+      "pt": "Óleo vegetal"
+    },
+    "factor": 1.09,
+    "liquido": true
+  },
+  "Walnuts": {
+    "nombre": {
+      "es": "Nueces",
+      "en": "Walnuts",
+      "pt": "Nozes"
+    },
+    "factor": 1
+  },
+  "Whole egg, boiled or scrambled": {
+    "nombre": {
+      "es": "Huevos",
+      "en": "Eggs",
+      "pt": "Ovos"
+    },
+    "factor": 1,
+    "unidad": 50
+  },
+  "Whole milk": {
+    "nombre": {
+      "es": "Leche entera",
+      "en": "Whole milk",
+      "pt": "Leite integral"
+    },
+    "factor": 0.97,
+    "liquido": true
+  },
+  "Whole wheat sandwich bread": {
+    "nombre": {
+      "es": "Pan integral",
+      "en": "Whole wheat bread",
+      "pt": "Pão integral"
+    },
+    "factor": 1
+  },
+  "Zucchini": {
+    "nombre": {
+      "es": "Calabacines",
+      "en": "Zucchini",
+      "pt": "Abobrinhas"
+    },
+    "factor": 1.05,
+    "unidad": 250
+  }
+}

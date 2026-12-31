@@ -402,6 +402,15 @@ pub enum TipoDeMovimiento {
     Sesion,
 }
 
+/// La hora como la ve la persona. Lo guardado puede venir en UTC o con la diferencia
+/// horaria de otro lugar, y así también se ordena bien.
+fn en_hora_local(guardada: &str) -> String {
+    fechas::leer(guardada).map_or_else(
+        || guardada.to_owned(),
+        |h| h.format("%Y-%m-%dT%H:%M:%S%.3f").to_string(),
+    )
+}
+
 /// Historial de un rango de días, más reciente primero y acotado a 500 entradas.
 ///
 /// # Errors
@@ -475,7 +484,7 @@ pub fn historial(db: &BaseDeDatos, desde: &str, hasta: &str) -> ScResult<Vec<Mov
                     tipo,
                     id: f.get(0)?,
                     dia: f.get(1)?,
-                    instante: f.get(2)?,
+                    instante: en_hora_local(&f.get::<_, String>(2)?),
                     titulo: f.get::<_, Option<String>>(3)?.unwrap_or_default(),
                     valor: f.get(4)?,
                     detalle: f.get(5)?,
@@ -531,6 +540,23 @@ pub fn borrar(db: &BaseDeDatos, tipo: TipoDeMovimiento, id: i64) -> ScResult<()>
 mod tests {
     use super::*;
     use crate::perfil::pruebas::base_con_perfil;
+
+    #[test]
+    fn el_historial_ensena_la_hora_local_venga_como_venga() {
+        use chrono::{Local, NaiveDateTime, TimeZone, Utc};
+        let utc =
+            NaiveDateTime::parse_from_str("2026-12-31 01:54:00", "%Y-%m-%d %H:%M:%S").unwrap();
+        let aqui = Utc.from_utc_datetime(&utc).with_timezone(&Local);
+        let esperada = aqui.format("%Y-%m-%dT%H:%M").to_string();
+        for guardada in [
+            "2026-12-31 01:54:00",
+            "2026-12-31T01:54:00Z",
+            "2026-12-31T03:54:00.000 +02:00",
+        ] {
+            assert!(en_hora_local(guardada).starts_with(&esperada), "{guardada}");
+        }
+        assert_eq!(en_hora_local("sin fecha"), "sin fecha");
+    }
 
     #[test]
     fn pearson_detecta_relaciones_y_descarta_muestras_pequenas() {

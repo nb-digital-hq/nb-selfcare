@@ -69,6 +69,18 @@ pub fn actual() -> Idioma {
 }
 
 /// Cambia el idioma del runtime.
+/// El idioma de la sesión del sistema (`LC_ALL`, `LC_MESSAGES`, `LANG`), para lo que
+/// se dice antes de poder leer la preferencia guardada. Sin uno reconocible, español.
+#[must_use]
+pub fn de_la_sesion() -> Idioma {
+    ["LC_ALL", "LC_MESSAGES", "LANG"]
+        .iter()
+        .filter_map(|v| std::env::var(v).ok())
+        .find(|v| !v.is_empty())
+        .and_then(|v| Idioma::desde_codigo(v.get(..2).unwrap_or_default()))
+        .unwrap_or(Idioma::Es)
+}
+
 pub fn fijar(idioma: Idioma) {
     #[cfg(test)]
     EN_PRUEBA.with(|c| c.set(Some(idioma)));

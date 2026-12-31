@@ -19,6 +19,24 @@ revocarlos o de volver a aceptar solicitudes. Con un permiso recordado, **Copias
 NB Hub protege las copias y NB SelfCare no ofrece un segundo mando para lo mismo. Sin NB Hub vinculado, todo funciona
 de forma autónoma. **Atajos y controles** lista los atajos de teclado.
 
+## NB Hub
+
+Además del permiso de NB Hub sobre la frecuencia de las copias, esta sección muestra:
+
+* **Tablero, búsqueda y agenda.** NB SelfCare publica en el tablero de NB Hub las metas del día, el anillo del día, los
+  hábitos, la racha y el estado de las copias; responde a la búsqueda de toda la suite y añade los chequeos y el ayuno
+  en curso a la Agenda de Vida. Nunca publica tratamientos, síntomas, diario ni medidas del cuerpo.
+* **Módulos incluidos.** Qué módulos de NB Hub trae esta copia (copias cifradas sí; NB Mesh, modelos de IA,
+  continuidad y control remoto no: los gestiona NB Hub).
+* **Funciones con otras apps.** Todas apagadas de fábrica y solo disponibles si la otra app está instalada en el
+  equipo; si no, el interruptor queda deshabilitado con la explicación, y si la app se desinstala la función se apaga sola. Precios de NB Capital en la lista de la compra, metas de ahorro de NB Capital (título, avance y fecha, sin montos), los minutos de música de NB Sound como hábito de relajación (10 minutos al día),
+  costo de la compra semanal para el presupuesto de comida de NB Capital, rutinas y respiración para la música de NB
+  Sound, temas de salud para las lecturas de NB Books y tomas de medicamentos en la agenda de NB Hub (sin nombre ni
+  dosis).
+* **Copias cifradas `.nbbackup`.** Con tu Llave Soberana (la de NB Hub) y una carpeta elegida, NB SelfCare guarda
+  además una copia cifrada con la misma frecuencia que la copia automática y conserva las cinco últimas. La frase se
+  guarda solo en el llavero del sistema.
+
 ## Permisos
 
 Lo único que NB SelfCare necesita del sistema es que el cortafuegos deje llegar al teléfono vinculado por la red

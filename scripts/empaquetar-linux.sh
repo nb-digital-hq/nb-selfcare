@@ -39,7 +39,8 @@ podman run --rm "${opciones_red[@]}" \
   "$IMAGEN" bash -euo pipefail -c '
     apt-get update -qq
     apt-get install -y -qq git curl ca-certificates build-essential pkg-config file xz-utils \
-      libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev patchelf >/dev/null
+      libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev patchelf \
+      gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa gstreamer1.0-pulseaudio >/dev/null
     if ! command -v node >/dev/null; then
       curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null
       apt-get install -y -qq nodejs >/dev/null

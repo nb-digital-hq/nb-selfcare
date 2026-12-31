@@ -252,6 +252,9 @@ fn validar(clave: &str, valor: &Value) -> ScResult<()> {
         "idioma" => valor
             .as_str()
             .is_some_and(|i| crate::idioma::Idioma::desde_codigo(i).is_some()),
+        // Los interruptores de los puentes con otras apps: sin esta rama, encender
+        // cualquiera desde Ajustes fallaba con `PATH_NOT_ALLOWED`.
+        k if crate::puentes::es_preferencia(k) => valor.is_boolean(),
         _ => return Err(ScError::PathNotAllowed),
     };
     if ok {
@@ -375,6 +378,21 @@ mod tests {
         assert_eq!(apariencia(&db).unwrap().lenguaje, "fluent");
         assert_eq!(
             guardar(&db, "lenguaje", &json!("otro")),
+            Err(ScError::InvalidInput)
+        );
+    }
+
+    #[test]
+    fn los_interruptores_de_los_puentes_se_guardan_y_solo_como_si_o_no() {
+        let db = BaseDeDatos::en_memoria().unwrap();
+        for p in crate::puentes::PUENTES {
+            crate::puentes::fijar(&db, p, false).unwrap();
+            assert!(!crate::puentes::encendido(&db, p).unwrap());
+        }
+        guardar(&db, "puente_lectura_books", &json!(true)).unwrap();
+        assert!(crate::puentes::encendido(&db, crate::puentes::Puente::LecturaBooks).unwrap());
+        assert_eq!(
+            guardar(&db, "puente_lectura_books", &json!("si")),
             Err(ScError::InvalidInput)
         );
     }

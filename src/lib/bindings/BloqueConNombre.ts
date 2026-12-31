@@ -5,4 +5,8 @@ import type { Zona } from "./Zona";
 /**
  * Un bloque con el nombre del ejercicio ya resuelto.
  */
-export type BloqueConNombre = { bloque: Bloque, nombre: string, zonas: Array<Zona>, };
+export type BloqueConNombre = { bloque: Bloque, nombre: string, zonas: Array<Zona>, 
+/**
+ * Sus repeticiones son segundos.
+ */
+porTiempo: boolean, };

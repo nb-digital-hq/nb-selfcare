@@ -26,7 +26,8 @@ src-tauri/gen/
 # Artefactos nativos y componentes descargados: no se versionan como código fuente.
 src-tauri/binarios/
 src-tauri/vendor/*
-!src-tauri/vendor/nb-shared/
+# Las bibliotecas de la suite sí se versionan: sin ellas el repositorio no compila.
+!src-tauri/vendor/nb-suite/
 *.so
 *.so.*
 *.dylib

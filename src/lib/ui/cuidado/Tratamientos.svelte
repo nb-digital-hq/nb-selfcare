@@ -61,22 +61,19 @@
     if (partes.some((x) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(x)))
       throw new ipc.ScError('INVALID_INPUT');
     await ipc.tratamientoGuardar(editando, { ...$state.snapshot(b), horas: partes.map(minutos) });
+    cerrarFormulario();
+  }
+  import Cajon from '#lib/ui/Cajon.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
+  // Lo cierran guardar y cancelar. Cerrarlo con `cambios` lo cerraba también al
+  // sincronizar el teléfono o al volver a la ventana, y se perdía lo escrito.
+  let cajon0 = $state(false);
+  function cerrarFormulario() {
+    cajon0 = false;
     b = nuevo();
     editando = null;
     horarios = '08:00';
   }
-  import Cajon from '#lib/ui/Cajon.svelte';
-  import Icon from '#lib/ui/Icon.svelte';
-  import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { untrack } from 'svelte';
-  let cajon0 = $state(false);
-  // Guardar cierra el cajón: cada escritura avisa en `cambios`.
-  $effect(() => {
-    void cambios.version;
-    untrack(() => {
-      cajon0 = false;
-    });
-  });
 </script>
 
 <section class="panel">
@@ -129,9 +126,14 @@
       <div>
         <strong>{t.nombre}</strong>
         <p class="detalle tabular">
-          {t.dosis} · {t.horas.map(hora).join(', ')}{#if t.reserva !== null}
-            · {textos.ui.quedanUnidades.replace('{n}', numero(t.reserva, 1))}{/if}{#if !t.activo}
-            · {textos.comun.pausar}{/if}
+          {[
+            t.dosis,
+            t.horas.map(hora).join(', '),
+            t.reserva === null ? '' : textos.ui.quedanUnidades.replace('{n}', numero(t.reserva, 1)),
+            t.activo ? '' : textos.ui.enPausa
+          ]
+            .filter(Boolean)
+            .join(' · ')}
         </p>
       </div>
       <div class="acciones">
@@ -188,7 +190,7 @@
       >
         <h3>{editando === null ? textos.comun.registrar : textos.comun.editar}</h3>
         <div class="campos">
-          <label>{textos.ui.nombre}<input bind:value={b.nombre} maxlength="120" required /></label
+          <label>{textos.ui.nombre}<input bind:value={b.nombre} maxlength="60" required /></label
           ><label>{textos.ui.dosis}<input bind:value={b.dosis} maxlength="120" required /></label
           ><MenuSelector
             rotulo={textos.ui.tipo}
@@ -228,14 +230,7 @@
         <div class="acciones">
           <Boton type="submit" variante="primario" disabled={acciones.ocupado}
             >{textos.comun.guardar}</Boton
-          >{#if editando !== null}<Boton
-              type="button"
-              onclick={() => {
-                editando = null;
-                b = nuevo();
-                horarios = '08:00';
-              }}>{textos.comun.cancelar}</Boton
-            >{/if}
+          ><Boton type="button" onclick={cerrarFormulario}>{textos.comun.cancelar}</Boton>
         </div>
       </form></Cajon
     >{/if}
@@ -254,12 +249,14 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--sc-espacio-3);
-    flex: 1 1 15rem;
+    /* Hora, nombre y estado necesitan unos 18 rem para que el nombre no se parta letra a
+       letra: con menos sitio, «Tomada / Omitida» pasan a la línea de abajo. */
+    flex: 1 1 18rem;
     min-width: 0;
   }
   .toma-texto {
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .hora-toma {
     font-weight: 700;

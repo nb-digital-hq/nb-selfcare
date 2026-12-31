@@ -43,9 +43,10 @@
       stroke-dashoffset={100 - proporcion * 100}
     /></svg
   >
-  <!-- Un valor de cinco o más caracteres («1,209», «14:30:01») reduce la cifra para no
-       salirse del anillo; el tamaño sigue la escala, así que el ajuste de letra sigue valiendo. -->
-  <div class:largo={contenido.length >= 5}>
+  <!-- La cifra se encoge según cuántos caracteres tiene y el tamaño real del anillo:
+       «1209» en un anillo de 6 rem se salía por los lados con la regla anterior, que solo
+       reducía desde cinco caracteres. Sin pasar nunca del tamaño de la escala. -->
+  <div style:--cifras={Math.max(3, contenido.length)}>
     <strong>{contenido}</strong>{#if unidad}<span>{unidad}</span>{/if}
   </div>
 </div>
@@ -53,6 +54,7 @@
 <style>
   .anillo {
     position: relative;
+    container-type: inline-size;
     width: var(--anillo-tamano, 9rem);
     aspect-ratio: 1;
     flex-shrink: 0;
@@ -102,13 +104,11 @@
     color: var(--m3c-on-surface);
   }
   strong {
-    font-size: var(--anillo-texto, var(--sc-texto-2xl));
+    /* Cabe en el 62 % del diámetro, dentro del trazo: cada cifra tabular ocupa unos 0,6 em. */
+    font-size: min(var(--anillo-texto, var(--sc-texto-2xl)), calc(103cqi / var(--cifras)));
     font-weight: 650;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
-  }
-  .largo strong {
-    font-size: calc(var(--anillo-texto, var(--sc-texto-2xl)) * 0.78);
   }
   span {
     font-size: var(--sc-texto-xs);

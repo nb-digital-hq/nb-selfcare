@@ -7,9 +7,9 @@ verificarAislamiento();
 const i=await Inspector.conectar();
 async function hasta(expresion){for(let n=0;n<100;n++){if(await i.evaluar(expresion))return;await esperar(100);}throw Error('No se confirmó el estado accesible');}
 async function navegar(ruta){await i.evaluar(`document.querySelector('a[href="${ruta}"]').click()`);await hasta(`(location.pathname||'/')===${JSON.stringify(ruta)}&&!document.querySelector('main .carga')`);await esperar(200);}
-async function escala(valor){await navegar('/ajustes');await hasta(`!!document.getElementById('ajuste-apariencia')`);await i.evaluar(`document.getElementById('ajuste-apariencia').click()`);await hasta(`[...document.querySelectorAll('.escalas button')].some(b=>b.textContent.trim()==='${valor} %')`);await i.evaluar(`[...document.querySelectorAll('.escalas button')].find(b=>b.textContent.trim()==='${valor} %').click()`);await hasta(`document.documentElement.style.fontSize==='${valor}%'`);await esperar(150);}
+async function escala(valor){await navegar('/ajustes');await hasta(`!!document.getElementById('ajuste-apariencia')`);await i.evaluar(`document.getElementById('ajuste-apariencia').click()`);await hasta(`[...document.querySelectorAll('.escalas button')].some(b=>b.textContent.replace(/\\s/g,' ').trim()==='${valor} %')`);await i.evaluar(`[...document.querySelectorAll('.escalas button')].find(b=>b.textContent.replace(/\\s/g,' ').trim()==='${valor} %').click()`);await hasta(`document.documentElement.style.fontSize==='${valor}%'`);await esperar(150);}
 /** Los cinco espacios con todas sus subvistas, más Perfil y Ajustes. */
-const VISITAS=[['/',null],['/comida','hoy'],['/comida','nutricion'],['/comida','cocina'],['/comida','semana'],['/cuerpo','cuerpo'],['/cuerpo','rutinas'],['/cuerpo','ayuno'],['/cuidado','cuidados'],['/cuidado','carpeta'],['/causas','patrones'],['/causas','tendencias'],['/causas','guia'],['/perfil',null],['/ajustes',null]];
+const VISITAS=[['/',null],['/comida','hoy'],['/comida','nutricion'],['/comida','cocina'],['/comida','semana'],['/cuerpo','cuerpo'],['/cuerpo','rutinas'],['/cuerpo','ayuno'],['/cuidado','cuidados'],['/cuidado','carpeta'],['/causas','patrones'],['/causas','tendencias'],['/causas','guia'],['/movimiento',null],['/calma',null],['/libre',null],['/anio',null],['/perfil',null],['/ajustes',null]];
 async function visitar(ruta,vista){await navegar(ruta);if(vista===null)return;await i.evaluar(`document.getElementById(${JSON.stringify(`${ruta.slice(1)}-${vista}`)}).click()`);await hasta(`new URLSearchParams(location.search).get('vista')===${JSON.stringify(vista)}&&!document.querySelector('main .carga')`);await esperar(300);}
 try{
  await i.instalarCapturaDeErrores();
@@ -23,7 +23,7 @@ try{
  await navegar('/ajustes');await i.evaluar(`(()=>{const e=document.getElementById('ajuste-apariencia');e.focus();e.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));})()`);
  await hasta(`document.activeElement.id==='ajuste-avisos'&&document.activeElement.getAttribute('aria-selected')==='true'`);
  await i.evaluar(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true}))`);
- await hasta(`document.activeElement.id==='ajuste-apariencia'`);
+ await hasta(`document.activeElement.id==='ajuste-general'`);
  console.log('Correcto: navegación interna de Ajustes con teclado y foco conservado');
  await escala(150);
  const resultados=[];
@@ -52,4 +52,4 @@ try{
  console.log('Correcto: lienzo compacto de 760 × 560 y acción con nombre accesible');
 
  assert.deepEqual(await i.errores(),[]);
-}finally{try{await i.evaluar(`(()=>{const e=document.querySelector('.carcasa');e.style.removeProperty('width');e.style.removeProperty('height');})()`);await escala(100);}finally{i.cerrar();}}
+}catch(e){console.error('Falló:',e.message);process.exitCode=1;throw e;}finally{try{await i.evaluar(`(()=>{const e=document.querySelector('.carcasa');e.style.removeProperty('width');e.style.removeProperty('height');})()`);await escala(100);}finally{i.cerrar();}}

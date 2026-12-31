@@ -99,15 +99,14 @@
 </nav>
 
 <style>
-  /* Los cinco espacios principales + pie caben cómodamente con la altura nativa de 2.75rem. */
   .lateral .rotulo {
-    margin-bottom: var(--ns-espacio-1);
+    margin-bottom: clamp(0rem, 0.4cqh, var(--ns-espacio-1));
   }
   .grupos {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: var(--ns-espacio-1);
+    gap: clamp(var(--ns-espacio-1), 1.2cqh, var(--ns-espacio-3));
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: none;
@@ -119,9 +118,11 @@
   .lateral {
     display: flex;
     flex-direction: column;
-    gap: var(--ns-espacio-4);
+    /* Todo a la vista en cualquier ventana: lo que se aprieta sale de la altura de la
+       propia barra, así que vale también con la interfaz ampliada. */
+    gap: clamp(var(--ns-espacio-1), 1.6cqh, var(--ns-espacio-4));
     height: 100%;
-    padding: var(--ns-espacio-4) var(--ns-espacio-3) 0;
+    padding: clamp(var(--ns-espacio-2), 1.6cqh, var(--ns-espacio-4)) var(--ns-espacio-3) 0;
     background: var(--m3c-surface);
     overflow: hidden;
   }
@@ -129,9 +130,9 @@
   .marca {
     display: grid;
     place-items: center;
-    padding-bottom: var(--ns-espacio-2);
+    padding-bottom: clamp(0rem, 0.8cqh, var(--ns-espacio-2));
 
-    --logo-tamano: 4.5rem;
+    --logo-tamano: clamp(2.25rem, 8cqh, 4.5rem);
   }
 
   .rotulo {
@@ -147,7 +148,7 @@
   ul {
     display: flex;
     flex-direction: column;
-    gap: var(--ns-espacio-1);
+    gap: clamp(0rem, 0.4cqh, var(--ns-espacio-1));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -172,7 +173,7 @@
     align-items: center;
     gap: var(--ns-espacio-3);
     width: 100%;
-    min-height: 2.75rem;
+    min-height: clamp(1.75rem, 4.7cqh, 2.75rem);
     padding: 0 var(--ns-espacio-4);
     border: none;
     border-radius: var(--nb-radio-nav);
@@ -287,7 +288,7 @@
       position: relative;
       justify-content: center;
       width: 2.75rem;
-      min-height: 2.75rem;
+      min-height: clamp(1.75rem, 4.7cqh, 2.75rem);
       padding: 0;
       border-radius: var(--nb-radio-nav);
       margin: 0 auto;
@@ -300,6 +301,17 @@
       flex-direction: column;
       justify-content: center;
       padding: var(--ns-espacio-2) var(--ns-espacio-2);
+    }
+  }
+
+  /* Muy baja: los rótulos ceden su sitio, pero siguen para los lectores de pantalla. */
+  @container lateral (max-height: 38rem) {
+    .rotulo {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 </style>

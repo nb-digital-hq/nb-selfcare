@@ -1,6 +1,7 @@
 import type { Forma } from './forma';
 export const es = {
   comun: {
+    abrir: 'Abrir',
     nuevoRegistro: 'Nuevo registro',
     cerrar: 'Cerrar',
     cancelar: 'Cancelar',
@@ -64,7 +65,12 @@ export const es = {
     digestion: 'Digestión',
     colapsarLateral: 'Contraer',
     expandirLateral: 'Expandir barra lateral',
-    bienestar: 'Tu bienestar'
+    bienestar: 'Tu bienestar',
+    experiencias: 'Experiencias',
+    movimiento: 'Movimiento',
+    calma: 'Sala de calma',
+    libre: 'Libre',
+    anio: 'Tu año'
   },
   ui: {
     diaActivo: 'Día',
@@ -79,8 +85,6 @@ export const es = {
     verFases: 'Fases del ayuno',
     avanzado: 'Opciones avanzadas',
     fotoDiario: 'Foto del diario',
-    vincularAlEmpezar:
-      '¿Ya usas NB SelfCare en el teléfono? Vincúlalo en lugar de crear un perfil: tus datos llegarán aquí.',
     inicioHub:
       'En una copia administrada por NB Hub, abrir al iniciar sesión no está disponible: cada actualización cambia su ubicación.',
     recetas: 'Recetas',
@@ -92,12 +96,10 @@ export const es = {
     aparatos: 'Aparatos de medición',
     local: 'En tu equipo. A tu ritmo.',
     irContenido: 'Ir al contenido',
-    bienvenida: 'Un espacio para cuidarte',
-    bienvenidaSub: 'Empieza con lo esencial. Tus registros se quedan en este equipo.',
     crearPerfil: 'Crear mi perfil',
     nombre: 'Nombre o apodo',
     nacimiento: 'Fecha de nacimiento',
-    sexo: 'Sexo usado en las fórmulas',
+    sexo: 'Sexo (para los cálculos)',
     hombre: 'Masculino',
     mujer: 'Femenino',
     altura: 'Altura (cm)',
@@ -151,6 +153,8 @@ export const es = {
     objetivo: 'Objetivo',
     habitos: 'Hábitos',
     habitosMeta: 'de {n} para hoy',
+    leer: 'Leer',
+    leerDesdeBooks: 'Lo marca NB Books: {min} de {meta} min hoy',
     diario: 'Tu diario',
     diarioSub: 'Un momento para escuchar cómo estás.',
     nota: '¿Cómo estuvo tu día?',
@@ -204,7 +208,7 @@ export const es = {
     cadera: 'Cadera (cm, opcional)',
     pesoAjeno: 'El peso difiere mucho del último. Confirma que es tu medición.',
     falsaSubida: 'La variación podría ser temporal; observa la tendencia.',
-    imc: 'IMC estimado',
+    imc: 'IMC',
     entrenamiento: 'Actividad por bloques',
     categoria: 'Categoría',
     intensidad: 'Intensidad',
@@ -243,6 +247,7 @@ export const es = {
     sinPremios: 'Las tomas se registran sin recompensas.',
     tomada: 'Tomada',
     omitida: 'Omitida',
+    enPausa: 'en pausa',
     pendiente: 'Pendiente',
     deshacer: 'Deshacer',
     reponer: 'Reponer unidades',
@@ -257,6 +262,10 @@ export const es = {
     nivel: 'Intensidad (1–5)',
     chequeos: 'Chequeos preventivos',
     meses: 'Intervalo (meses)',
+    chequeoCada: 'cada {n} meses',
+    chequeoProximo: 'Próximo: {fecha}',
+    chequeoToca: 'Toca desde el {fecha}',
+    chequeoSinFecha: 'Sin fecha registrada',
     fecha: 'Fecha',
     realizado: 'Marcar como realizado',
     consumo: 'Alcohol y tabaco',
@@ -269,6 +278,8 @@ export const es = {
     reiniciar: 'Comenzar de nuevo',
     reinicioMensaje: 'El contador vuelve a empezar. Tu progreso anterior se conserva.',
     celebrar: 'Revisar hito',
+    hitoAlcanzado: 'Hito alcanzado: {n} días.',
+    hitoNinguno: 'Aún no hay un hito nuevo. Cada día cuenta.',
     bienestar: 'Revisión de bienestar',
     bienestarAyuda:
       'En las últimas dos semanas (0: nunca, 5: todo el tiempo). Referencia de bienestar, no diagnóstico.',
@@ -442,6 +453,16 @@ export const es = {
     tobacco: 'Tabaco',
     vape: 'Vapeo',
     alcohol: 'Alcohol',
+    sugar: 'Azúcar y dulces',
+    soda: 'Bebidas azucaradas',
+    junk_food: 'Comida chatarra',
+    caffeine: 'Cafeína',
+    social_media: 'Redes sociales',
+    gaming: 'Videojuegos',
+    gambling: 'Apuestas',
+    cannabis: 'Cannabis',
+    adult_content: 'Contenido para adultos',
+    nail_biting: 'Morderse las uñas',
     custom: 'Otro hábito'
   },
   dias: {

@@ -74,6 +74,61 @@
    * lectores de QR esperan módulos oscuros sobre fondo claro, sea cual sea el
    * tema. Con un tema oscuro, invertido, muchos no lo leen.
    */
+  /* Los paisajes de la Sala de calma: escenas propias, iguales en todos los temas. Son
+     oscuros a propósito: el texto blanco se lee encima y no deslumbran de noche. */
+  /* Los colores de la comida dibujada: son de los alimentos, no del tema. */
+  --sc-plato-loza: #f4efe8;
+  --sc-plato-borde: #e6ded3;
+  --sc-plato-hondo: #d9cfc2;
+  --sc-plato-blanco: #fffdf8;
+  --sc-plato-crema: #efdcb4;
+  --sc-plato-dorado: #e3ad55;
+  --sc-plato-tostado: #b98149;
+  --sc-plato-marron: #7a4a2f;
+  --sc-plato-rojo: #d8473c;
+  --sc-plato-naranja: #ee8a34;
+  --sc-plato-rosa: #f0947c;
+  --sc-plato-verde: #3f8a4b;
+  --sc-plato-claro: #9cc665;
+  --sc-plato-morado: #6d4f95;
+  --sc-plato-amarillo: #f5c63d;
+  --sc-escena-tinta: #ffffff;
+  --sc-escena-velo: rgb(0 0 0 / 38%);
+  --sc-escena-sombra: rgb(0 0 0 / 55%);
+  --sc-escena-linea: rgb(255 255 255 / 42%);
+  --sc-escena-pista: rgb(255 255 255 / 24%);
+  --sc-mar-cielo-1: #16213f;
+  --sc-mar-cielo-2: #59406e;
+  --sc-mar-cielo-3: #c46f5e;
+  --sc-mar-astro: #ffd9a0;
+  --sc-mar-1: #5b4a78;
+  --sc-mar-2: #3b3f70;
+  --sc-mar-3: #263460;
+  --sc-mar-4: #16244a;
+  --sc-bosque-cielo-1: #1c3a42;
+  --sc-bosque-cielo-2: #3f6a64;
+  --sc-bosque-cielo-3: #93a888;
+  --sc-bosque-astro: #f1ecc4;
+  --sc-bosque-1: #5b8276;
+  --sc-bosque-2: #3a6259;
+  --sc-bosque-3: #21443f;
+  --sc-bosque-4: #102a29;
+  --sc-noche-cielo-1: #070b1f;
+  --sc-noche-cielo-2: #131c40;
+  --sc-noche-cielo-3: #2c3766;
+  --sc-noche-astro: #eef1ff;
+  --sc-noche-1: #232d57;
+  --sc-noche-2: #192145;
+  --sc-noche-3: #101631;
+  --sc-noche-4: #090d20;
+  --sc-montana-cielo-1: #233a63;
+  --sc-montana-cielo-2: #5d6f9b;
+  --sc-montana-cielo-3: #c9a3a0;
+  --sc-montana-astro: #ffe6c8;
+  --sc-montana-1: #7683a8;
+  --sc-montana-2: #53618a;
+  --sc-montana-3: #36446b;
+  --sc-montana-4: #1d294a;
   --sc-qr-tinta: #000000;
   --sc-qr-fondo: #ffffff;
 }
@@ -167,6 +222,10 @@ button {
   background-color: var(--m3c-primary);
 }
 
+/* La sesión ocupa toda la ventana: su propio borde de foco solo asomaría en las esquinas. */
+dialog.sesion:focus-visible {
+  outline-color: transparent;
+}
 :focus-visible {
   outline: var(--nb-foco-grosor) solid var(--m3c-primary);
   outline-offset: var(--nb-foco-desfase);
@@ -447,6 +506,16 @@ button:disabled {
 .fila .detalle {
   color: var(--m3c-on-surface-variant);
   font-size: var(--sc-texto-sm);
+}
+/* Una fila de «texto + ⋯»: en columnas estrechas el ajuste general mandaba el menú a una
+   línea propia, lejos de lo que borra. Aquí el texto se parte y el menú se queda al lado. */
+.fila:has(> :first-child + .menu-acciones) {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.fila > :first-child:has(+ .menu-acciones) {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .resultado {
   padding: var(--sc-espacio-4);

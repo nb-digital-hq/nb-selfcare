@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
   import type { Pesaje } from '#lib/core/ipc/index.ts';
-  import { numero } from '#lib/core/dia.ts';
+  import { diaLegible, numero } from '#lib/core/dia.ts';
   import { textos } from '#lib/i18n/index.ts';
 
   let {
@@ -25,8 +25,10 @@
     textoTendencia: string;
   } = $props();
 
-  const ANCHO = 640;
-  const ALTO = 220;
+  /** Un píxel es un píxel: el dibujo usa todo el ancho y las letras no cambian de tamaño. */
+  let medido = $state(640);
+  const ANCHO = $derived(Math.max(280, medido));
+  const ALTO = $derived(ANCHO < 560 ? 220 : 280);
   const IZQ = 44;
   const DER = 16;
   const ARRIBA = 14;
@@ -86,6 +88,7 @@
 <!-- Un deslizador sobre los pesajes: las flechas recorren la serie punto a punto. -->
 <div
   class="grafica-peso"
+  bind:clientWidth={medido}
   role="slider"
   tabindex="0"
   aria-label={etiqueta}
@@ -118,8 +121,10 @@
     {#if punto}
       <line class="guia" x1={x(punto.dia)} x2={x(punto.dia)} y1={ARRIBA} y2={ALTO - ABAJO} />
     {/if}
-    <text class="marca" x={IZQ} y={ALTO - 6}>{serie[0]?.dia}</text>
-    <text class="marca" x={ANCHO - DER} y={ALTO - 6} text-anchor="end">{serie.at(-1)?.dia}</text>
+    <text class="marca" x={IZQ} y={ALTO - 6}>{serie[0] ? diaLegible(serie[0].dia) : ''}</text>
+    <text class="marca" x={ANCHO - DER} y={ALTO - 6} text-anchor="end"
+      >{diaLegible(serie.at(-1)?.dia ?? '')}</text
+    >
   </svg>
   {#if punto}
     <div
@@ -129,7 +134,7 @@
       style:top={`${(y(punto.pesoKg) / ALTO) * 100}%`}
       class:a-la-izquierda={x(punto.dia) > ANCHO * 0.7}
     >
-      <span class="dia tabular">{punto.dia}</span>
+      <span class="dia tabular">{diaLegible(punto.dia)}</span>
       <strong class="tabular">{numero(punto.pesoKg, 1)} {textos.unidades.kg}</strong>
       <span class="tabular">{textoTendencia} {numero(punto.tendenciaKg, 1)}</span>
     </div>
@@ -144,7 +149,6 @@
     display: block;
     width: 100%;
     height: auto;
-    max-height: 18rem;
     border-radius: var(--sc-radio-md);
     cursor: crosshair;
   }

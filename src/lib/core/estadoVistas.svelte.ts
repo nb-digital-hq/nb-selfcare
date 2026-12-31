@@ -19,37 +19,45 @@ export interface Guardado {
 
 const corto = (v: unknown, max = 60): v is string => typeof v === 'string' && v.length <= max;
 
+/** Un objeto plano (no una lista ni `null`), para recorrer sus entradas. */
+function objeto(v: unknown): Record<string, unknown> | null {
+  return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+}
+
+/** Pestaña elegida por vista: como mucho 40, con nombres cortos. */
+function pestanasValidas(v: unknown): Record<string, string> | undefined {
+  const o = objeto(v);
+  if (!o) return undefined;
+  const p: Record<string, string> = {};
+  for (const [k, val] of Object.entries(o).slice(0, 40)) if (corto(k, 40) && corto(val)) p[k] = val;
+  return p;
+}
+
+/** Desplazamiento por vista: como mucho 60, enteros no negativos y con tope. */
+function desplazamientosValidos(v: unknown): Record<string, number> | undefined {
+  const o = objeto(v);
+  if (!o) return undefined;
+  const d: Record<string, number> = {};
+  for (const [k, val] of Object.entries(o).slice(0, 60))
+    if (corto(k, 60) && typeof val === 'number' && Number.isFinite(val) && val >= 0)
+      d[k] = Math.min(Math.round(val), 1_000_000);
+  return d;
+}
+
 export function analizar(crudo: string | null): Guardado {
-  let v: Record<string, unknown>;
+  let v: Record<string, unknown> | null;
   try {
-    const leido = JSON.parse(crudo ?? 'null');
-    if (!leido || typeof leido !== 'object' || Array.isArray(leido)) return {};
-    v = leido as Record<string, unknown>;
+    v = objeto(JSON.parse(crudo ?? 'null'));
   } catch {
     return {};
   }
+  if (!v) return {};
   const r: Guardado = {};
   if (corto(v.seccionAjustes, 40)) r.seccionAjustes = v.seccionAjustes;
-  if (v.pestanas && typeof v.pestanas === 'object' && !Array.isArray(v.pestanas)) {
-    const p: Record<string, string> = {};
-    for (const [k, val] of Object.entries(v.pestanas as Record<string, unknown>).slice(0, 40))
-      if (corto(k, 40) && corto(val)) p[k] = val;
-    r.pestanas = p;
-  }
-  if (
-    v.desplazamientos &&
-    typeof v.desplazamientos === 'object' &&
-    !Array.isArray(v.desplazamientos)
-  ) {
-    const d: Record<string, number> = {};
-    for (const [k, val] of Object.entries(v.desplazamientos as Record<string, unknown>).slice(
-      0,
-      60
-    ))
-      if (corto(k, 60) && typeof val === 'number' && Number.isFinite(val) && val >= 0)
-        d[k] = Math.min(Math.round(val), 1_000_000);
-    r.desplazamientos = d;
-  }
+  const pestanas = pestanasValidas(v.pestanas);
+  if (pestanas) r.pestanas = pestanas;
+  const desplazamientos = desplazamientosValidos(v.desplazamientos);
+  if (desplazamientos) r.desplazamientos = desplazamientos;
   return r;
 }
 

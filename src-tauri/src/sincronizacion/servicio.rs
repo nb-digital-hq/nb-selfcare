@@ -189,18 +189,14 @@ pub fn pagina(
     let mut emitidos = HashSet::new();
     let mut hasta = cursor;
     for (seq, registro) in filas.into_iter().take(limite) {
-        // Una página nunca supera el límite del lote, ni siquiera con sus dependencias.
-        if cambios.len() >= limite {
+        // Un registro viaja siempre con lo que necesita. Si no cabe entero va en la página
+        // siguiente: una página por encima del tope la rechaza el teléfono completa.
+        let mut grupo = Vec::new();
+        emitir(&tx, &registro, cursor_sql, &mut grupo, &mut emitidos, 0)?;
+        if !cambios.is_empty() && cambios.len() + grupo.len() > limite {
             break;
         }
-        emitir(
-            &tx,
-            &registro,
-            (cursor_sql, limite),
-            &mut cambios,
-            &mut emitidos,
-            0,
-        )?;
+        cambios.append(&mut grupo);
         hasta = u64::try_from(seq).map_err(|_| ScError::StorageFailure)?;
     }
     let mas = mas || hasta < ultimo_seq(&tx, nodo)?;
@@ -221,12 +217,12 @@ fn ultimo_seq(tx: &rusqlite::Transaction<'_>, nodo: &Identificador) -> ScResult<
 fn emitir(
     tx: &rusqlite::Transaction<'_>,
     registro: &str,
-    (cursor, limite): (i64, usize),
+    cursor: i64,
     cambios: &mut Vec<Cambio>,
     emitidos: &mut HashSet<String>,
     profundidad: u8,
 ) -> ScResult<()> {
-    if profundidad > 4 || cambios.len() >= limite || !emitidos.insert(registro.to_owned()) {
+    if profundidad > 4 || !emitidos.insert(registro.to_owned()) {
         return Ok(());
     }
     let (tabla, clave, eliminado): (String, String, bool) = tx
@@ -256,7 +252,7 @@ fn emitir(
                     .optional()
                     .map_err(fallo)?;
                 if pendiente.is_none_or(|s| s > cursor) && dominio::por_tabla(destino).is_some() {
-                    emitir(tx, r, (cursor, limite), cambios, emitidos, profundidad + 1)?;
+                    emitir(tx, r, cursor, cambios, emitidos, profundidad + 1)?;
                 }
             }
         }

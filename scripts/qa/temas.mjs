@@ -33,6 +33,8 @@ async function elegir(tema) {
 try {
   await i.evaluar(`document.querySelector('nav a[href="/ajustes"]').click()`);
   await esperar(600);
+  await i.evaluar(`document.getElementById('ajuste-apariencia').click()`);
+  await esperar(600);
   for (const tema of temas) {
     await elegir(tema);
     console.log(`Correcto: ${tema.id}`);

@@ -71,6 +71,9 @@ pub struct Tratamiento {
     pub dias_de_reserva: Option<i64>,
 }
 
+/// Largo máximo de la pauta de un tratamiento.
+pub const MAX_DOSIS: usize = 120;
+
 /// Un tratamiento nuevo o editado.
 #[derive(Debug, Clone, Deserialize, TS)]
 #[ts(export, export_to = "../../src/lib/bindings/")]
@@ -159,6 +162,11 @@ pub fn guardar_tratamiento(
     b: &BorradorTratamiento,
 ) -> ScResult<i64> {
     let nombre = texto_limpio(Some(&b.nombre), 60).ok_or(ScError::InvalidInput)?;
+    // Una pauta cortada a la mitad es otra pauta: si no cabe, se avisa en vez de recortarla.
+    let dosis = b.dosis.trim();
+    if dosis.chars().count() > MAX_DOSIS {
+        return Err(ScError::InvalidInput);
+    }
     if !["medication", "supplement"].contains(&b.tipo.as_str())
         || b.horas.len() > 12
         || b.reserva.is_some_and(|r| !(0.0..=100_000.0).contains(&r))
@@ -182,7 +190,7 @@ pub fn guardar_tratamiento(
     let conn = db.conexion()?;
     let valores = params![
         nombre,
-        b.dosis.trim().chars().take(40).collect::<String>(),
+        dosis,
         b.tipo,
         serde_json::to_string(&horas).unwrap_or_else(|_| "[]".into()),
         horas.first().copied(),
@@ -688,12 +696,13 @@ pub fn banda(
     match tipo {
         "blood_pressure" => {
             let (s, d) = (principal, secundario.unwrap_or(0.0));
+            // Lo alto manda sobre lo bajo: 150/55 no es una tensión «por debajo».
             if s >= 180.0 || d >= 120.0 {
                 "consultSoon"
-            } else if s < 90.0 || d < 60.0 {
-                "low"
             } else if s >= 130.0 || d >= 80.0 {
                 "high"
+            } else if s < 90.0 || d < 60.0 {
+                "low"
             } else if s >= 120.0 {
                 "elevated"
             } else {
@@ -725,7 +734,7 @@ pub fn banda(
             if principal < 92.0 {
                 "consultSoon"
             } else if principal < 95.0 {
-                "elevated"
+                "low"
             } else {
                 "normal"
             }
@@ -1460,9 +1469,10 @@ pub fn crear_contador(db: &BaseDeDatos, n: &NuevoContador) -> ScResult<i64> {
     }
     let positivo = |v: Option<f64>| v.filter(|x| x.is_finite() && *x > 0.0);
     let ahora = fechas::ahora();
-    let inicio = ahora - chrono::Duration::days(n.hace_dias);
-    let conn = db.conexion()?;
-    conn.execute(
+    let inicio = fechas::sumar(ahora, -chrono::Duration::days(n.hace_dias));
+    let mut conn = db.conexion()?;
+    let tx = db::transaccion_de_escritura(&mut conn)?;
+    tx.execute(
         "INSERT INTO quit_trackers (preset_key, custom_name, started_at, first_started_at, daily_cost,
             daily_units, daily_minutes, motivation, celebrated_milestones, created_at)
          VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
@@ -1474,12 +1484,87 @@ pub fn crear_contador(db: &BaseDeDatos, n: &NuevoContador) -> ScResult<i64> {
             positivo(n.unidades_diarias),
             n.minutos_diarios.filter(|m| *m > 0),
             texto_limpio(n.motivo.as_deref(), 200),
-            hitos_alcanzados((ahora - inicio).num_seconds()),
+            hitos_alcanzados(fechas::transcurrido(inicio, ahora).num_seconds()),
             fechas::texto(ahora)
         ],
     )
     .map_err(fallo)?;
-    Ok(conn.last_insert_rowid())
+    let id = tx.last_insert_rowid();
+    // Quien crea un contador lo quiere ver también en Cuidado y en el teléfono.
+    tx.execute(
+        "UPDATE user_profiles SET care_modules_json = json_insert(care_modules_json, '$[#]', 'quit')
+         WHERE json_valid(care_modules_json) AND NOT EXISTS
+            (SELECT 1 FROM json_each(care_modules_json) WHERE value = 'quit')",
+        [],
+    )
+    .map_err(fallo)?;
+    tx.commit().map_err(fallo)?;
+    Ok(id)
+}
+
+/// Corrige un contador: lo que costaba, el porqué, el nombre de uno propio y el inicio
+/// de la racha. Cambiar el inicio recalcula los hitos ya celebrados, para no anunciar de
+/// golpe los anteriores.
+///
+/// # Errors
+///
+/// [`ScError::InvalidInput`] con un inicio imposible y [`ScError::NotFound`] si no existe.
+pub fn editar_contador(db: &BaseDeDatos, id: i64, n: &NuevoContador) -> ScResult<()> {
+    if !(0..=3650).contains(&n.hace_dias) {
+        return Err(ScError::InvalidInput);
+    }
+    let mut conn = db.conexion()?;
+    let tx = db::transaccion_de_escritura(&mut conn)?;
+    let (clave, inicio, primero, celebrados): (String, String, String, i64) = tx
+        .query_row(
+            "SELECT preset_key, started_at, first_started_at, celebrated_milestones
+             FROM quit_trackers WHERE id = ?1",
+            [id],
+            |f| Ok((f.get(0)?, f.get(1)?, f.get(2)?, f.get(3)?)),
+        )
+        .optional()
+        .map_err(fallo)?
+        .ok_or(ScError::NotFound)?;
+    let nombre = texto_limpio(n.nombre.as_deref(), 40);
+    if clave == "custom" && nombre.is_none() {
+        return Err(ScError::InvalidInput);
+    }
+    let ahora = fechas::ahora();
+    let actual = fechas::leer(&inicio).unwrap_or(ahora);
+    // Con el mismo número de días no se toca la hora exacta en que empezó.
+    let dias = fechas::transcurrido(actual, ahora).num_days().max(0);
+    let (nuevo, hitos) = if dias == n.hace_dias {
+        (inicio, celebrados)
+    } else {
+        let i = fechas::sumar(ahora, -chrono::Duration::days(n.hace_dias));
+        (
+            fechas::texto(i),
+            hitos_alcanzados(fechas::transcurrido(i, ahora).num_seconds()),
+        )
+    };
+    let primero = match (fechas::leer(&primero), fechas::leer(&nuevo)) {
+        (Some(p), Some(i)) if i < p => nuevo.clone(),
+        _ => primero,
+    };
+    let positivo = |v: Option<f64>| v.filter(|x| x.is_finite() && *x > 0.0);
+    tx.execute(
+        "UPDATE quit_trackers SET custom_name = ?1, started_at = ?2, first_started_at = ?3,
+            daily_cost = ?4, daily_units = ?5, daily_minutes = ?6, motivation = ?7,
+            celebrated_milestones = ?8 WHERE id = ?9",
+        params![
+            if clave == "custom" { nombre } else { None },
+            nuevo,
+            primero,
+            positivo(n.coste_diario),
+            positivo(n.unidades_diarias),
+            n.minutos_diarios.filter(|m| *m > 0),
+            texto_limpio(n.motivo.as_deref(), 200),
+            hitos,
+            id
+        ],
+    )
+    .map_err(fallo)?;
+    tx.commit().map_err(fallo)
 }
 
 /// Unas ganas que pasaron sin ceder: se guardan y dan monedas una vez al día.
@@ -1518,7 +1603,8 @@ pub fn reiniciar_contador(db: &BaseDeDatos, id: i64) -> ScResult<()> {
         .map_err(fallo)?
         .ok_or(ScError::NotFound)?;
     let ahora = fechas::ahora();
-    let racha = fechas::leer(&inicio).map_or(0, |i| (ahora - i).num_seconds().max(0));
+    let racha =
+        fechas::leer(&inicio).map_or(0, |i| fechas::transcurrido(i, ahora).num_seconds().max(0));
     tx.execute(
         "INSERT INTO quit_events (tracker_id, kind, occurred_at, streak_seconds) VALUES (?1, 'reset', ?2, ?3)",
         params![id, fechas::texto(ahora), racha],
@@ -1551,8 +1637,9 @@ pub fn celebrar_si_toca(db: &BaseDeDatos, id: i64) -> ScResult<Option<i64>> {
         .optional()
         .map_err(fallo)?
         .ok_or(ScError::NotFound)?;
-    let alcanzados =
-        fechas::leer(&inicio).map_or(0, |i| hitos_alcanzados((fechas::ahora() - i).num_seconds()));
+    let alcanzados = fechas::leer(&inicio).map_or(0, |i| {
+        hitos_alcanzados(fechas::transcurrido(i, fechas::ahora()).num_seconds())
+    });
     if alcanzados <= celebrados {
         return Ok(None);
     }
@@ -1639,6 +1726,8 @@ pub struct ResumenCuidado {
     pub tomas: Vec<Toma>,
     pub tratamientos: Vec<Tratamiento>,
     pub habitos: Vec<Habito>,
+    /// El hábito «Leer», que marca NB Books solo (nulo con la función apagada).
+    pub lectura_books: Option<crate::puentes::LecturaHoy>,
     pub sesiones: SesionesDeHoy,
     pub lecturas: Vec<Lectura>,
     pub sintomas: Vec<Sintoma>,
@@ -1661,6 +1750,8 @@ pub fn resumen(db: &BaseDeDatos) -> ScResult<ResumenCuidado> {
         sembrar_chequeos(&tx)?;
         tx.commit().map_err(fallo)?;
     }
+    // Antes de tomar la conexión: consulta su preferencia con otra del pool.
+    let lectura_books = crate::puentes::lectura_books(db);
     let mut conn = db.conexion()?;
     let tx = db::lectura_coherente(&mut conn)?;
     let p = perfil::exigir(&tx)?.perfil;
@@ -1674,6 +1765,7 @@ pub fn resumen(db: &BaseDeDatos) -> ScResult<ResumenCuidado> {
         tomas: tomas_del_dia(&tx, fechas::hoy())?,
         tratamientos: tratamientos(&tx)?,
         habitos: habitos(&tx)?,
+        lectura_books,
         sesiones: sesiones_de_hoy(&tx)?,
         lecturas: lecturas(&tx)?,
         sintomas: sintomas(&tx)?,
@@ -1734,6 +1826,27 @@ mod tests {
     }
 
     #[test]
+    fn una_pauta_larga_se_guarda_entera_o_no_se_guarda() {
+        let db = base_con_perfil();
+        let mut b = borrador("Vitamina", vec![480]);
+        b.dosis = "Un comprimido por la mañana y medio por la noche, con comida".into();
+        let id = guardar_tratamiento(&db, None, &b).unwrap();
+        let guardada = |db: &BaseDeDatos| {
+            tratamientos(&db.conexion().unwrap()).unwrap()[0]
+                .dosis
+                .clone()
+        };
+        assert_eq!(guardada(&db), b.dosis);
+        let entera = b.dosis.clone();
+        b.dosis = "x".repeat(MAX_DOSIS + 1);
+        assert_eq!(
+            guardar_tratamiento(&db, Some(id), &b),
+            Err(ScError::InvalidInput)
+        );
+        assert_eq!(guardada(&db), entera);
+    }
+
+    #[test]
     fn la_reserva_se_cuenta_en_dias() {
         assert_eq!(dias_de_reserva(Some(14.0), 1.0, 2, 127), Some(7));
         assert_eq!(dias_de_reserva(None, 1.0, 2, 127), None);
@@ -1758,6 +1871,13 @@ mod tests {
         assert_eq!(
             banda("blood_pressure", 185.0, Some(95.0), None),
             "consultSoon"
+        );
+        assert_eq!(banda("blood_pressure", 85.0, Some(55.0), None), "low");
+        assert_eq!(banda("blood_pressure", 110.0, Some(55.0), None), "low");
+        assert_eq!(
+            banda("blood_pressure", 150.0, Some(55.0), None),
+            "high",
+            "una máxima alta no es una lectura baja aunque la mínima lo sea"
         );
         assert_eq!(banda("glucose", 110.0, None, Some("fasting")), "elevated");
         assert_eq!(banda("glucose", 110.0, None, Some("after_meal")), "normal");
@@ -1810,6 +1930,54 @@ mod tests {
             .query_row("SELECT count(*) FROM food_logs", [], |f| f.get(0))
             .unwrap();
         assert_eq!(n, 0);
+    }
+
+    #[test]
+    fn un_oxigeno_por_debajo_de_lo_habitual_no_se_llama_elevado() {
+        assert_eq!(banda("oxygen", 97.0, None, None), "normal");
+        assert_eq!(banda("oxygen", 93.0, None, None), "low");
+        assert_eq!(banda("oxygen", 91.0, None, None), "consultSoon");
+    }
+
+    #[test]
+    fn editar_libre_corrige_sin_perder_la_hora_ni_repetir_hitos() {
+        let db = base_con_perfil();
+        let base = NuevoContador {
+            clave: "tobacco".into(),
+            nombre: None,
+            hace_dias: 5,
+            coste_diario: None,
+            unidades_diarias: None,
+            minutos_diarios: None,
+            motivo: None,
+        };
+        let id = crear_contador(&db, &base).unwrap();
+        let leer = || contadores(&db.conexion().unwrap()).unwrap().remove(0);
+        let antes = leer();
+        let mut n = NuevoContador {
+            coste_diario: Some(4.5),
+            unidades_diarias: Some(12.0),
+            motivo: Some("  Respirar mejor ".into()),
+            ..base
+        };
+        editar_contador(&db, id, &n).unwrap();
+        let c = leer();
+        assert_eq!((c.inicio, c.hitos_celebrados), (antes.inicio, 2));
+        assert_eq!(
+            (c.coste_diario, c.unidades_diarias),
+            (Some(4.5), Some(12.0))
+        );
+        assert_eq!(c.motivo.as_deref(), Some("Respirar mejor"));
+        n.hace_dias = 31;
+        editar_contador(&db, id, &n).unwrap();
+        let c = leer();
+        assert_eq!(c.hitos_celebrados, 5);
+        assert_eq!(c.primer_inicio, c.inicio);
+        assert_eq!(celebrar_si_toca(&db, id).unwrap(), None);
+        n.hace_dias = -1;
+        assert_eq!(editar_contador(&db, id, &n), Err(ScError::InvalidInput));
+        n.hace_dias = 0;
+        assert_eq!(editar_contador(&db, 999, &n), Err(ScError::NotFound));
     }
 
     #[test]

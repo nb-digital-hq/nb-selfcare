@@ -44,7 +44,10 @@ export const esEscritorio = {
     sinRecetas: 'No hay recetas con esos filtros.',
     proteinaCorta: 'de proteína',
     tienesTodo: 'Tienes todo para prepararla hoy.',
-    faltan: (porcentaje: number, lista: string) => `Tienes el ${porcentaje} %. Falta: ${lista}.`,
+    faltan: (porcentaje: number, lista: string) =>
+      porcentaje === 0
+        ? `Para hacerla necesitas: ${lista}.`
+        : `Ya tienes el ${porcentaje} %. Te vendría bien: ${lista}.`,
     volver: 'Volver a las recetas',
     resumenReceta: (min: number, raciones: number) =>
       `${min} min · ${raciones === 1 ? '1 ración' : `${raciones} raciones`}`,
@@ -56,9 +59,13 @@ export const esEscritorio = {
     raciones: 'Raciones',
     registrar: 'Anotar en Comida',
     temporizador: (paso: number) => `Temporizador del paso ${paso}`,
-    temporizadorListo: (paso: number) => `Listo el temporizador del paso ${paso}.`
+    temporizadorListo: (paso: number, receta: string) =>
+      `Listo el temporizador del paso ${paso} de «${receta}».`
   },
   semana: {
+    unidades: (n: number) => (n === 1 ? '1 unidad' : `${n} unidades`),
+    anotarPrecios: 'Anotar precios',
+    ocultarPrecios: 'Ocultar precios',
     sub: 'Planifica las comidas de la semana y la lista de la compra sale sola, sumando lo repetido y descontando lo que ya tienes.',
     plan: 'Plan de comidas',
     compra: 'Lista de la compra',
@@ -90,7 +97,13 @@ export const esEscritorio = {
         ? '1 producto sin precio no entra en el total.'
         : `${n} productos sin precio no entran en el total.`,
     capital:
-      'Los precios son tuyos y se quedan en este equipo. La lista está preparada para cruzarse con NB Capital cuando lo conectes.',
+      'Los precios que anotas se quedan en este equipo y mandan sobre los demás. Donde no anotaste ninguno se usa el de NB Capital, si lo publica en este equipo.',
+    deCapital: (n: number, moneda: string) =>
+      n === 1
+        ? `1 precio viene de NB Capital (${moneda}).`
+        : `${n} precios vienen de NB Capital (${moneda}).`,
+    precioCapital: (nombre: string) => `Precio por kilo de ${nombre} según NB Capital`,
+    deNbCapital: 'NB Capital',
     elegirReceta: 'Elegir una receta'
   },
   rutinas: {
@@ -110,6 +123,8 @@ export const esEscritorio = {
     nSeries: (n: number) => (n === 1 ? '1 serie' : `${n} series`),
     repeticiones: 'Repeticiones',
     nRepeticiones: (n: number) => (n === 1 ? '1 vez' : `${n} veces`),
+    segundos: 'Segundos',
+    nSegundos: (n: number) => `${n} s`,
     descanso: 'Descanso',
     nDescanso: (s: number) => (s === 0 ? 'Sin descanso' : `${s} s de descanso`),
     guardar: 'Guardar rutina',
@@ -129,6 +144,9 @@ export const esEscritorio = {
       'Catálogo de ejercicios de dominio público. Los menos comunes conservan su nombre original.',
     guardadas: 'Tus rutinas',
     ningunaGuardada: 'Aún no has guardado ninguna rutina.',
+    salir: '¿Salir sin guardar?',
+    salirAviso: 'Los cambios de esta rutina se perderán.',
+    salirConfirmar: 'Salir sin guardar',
     resumen: (ejercicios: number, dias: number) =>
       `${ejercicios} ejercicios · ${dias === 1 ? '1 día' : `${dias} días`} a la semana`
   },
@@ -137,7 +155,7 @@ export const esEscritorio = {
       'Mucho empuje y poca espalda: añade algún ejercicio de tirar, como un remo.',
     muchoTironPocoPecho: 'Mucho tirar y poco empujar: añade flexiones o algún press.',
     sinPiernas: 'Tus piernas no tienen trabajo esta semana.',
-    sinTronco: 'Falta trabajo para el abdomen y la zona media.',
+    sinTronco: 'Puedes añadir algo para el abdomen y la zona media.',
     diaLargo: 'Hay un día de más de 75 minutos: quizá convenga repartirlo.',
     sinDescanso: 'No hay ningún día de descanso: el cuerpo también mejora descansando.'
   },
@@ -169,7 +187,7 @@ export const esEscritorio = {
     cafeSub: (limite: string) =>
       `La cafeína tarda unas 5,5 horas en reducirse a la mitad. Para dormir mejor, intenta que la última taza sea antes de las ${limite}.`,
     dormir: 'Dormir',
-    limite: 'Última taza',
+    limite: 'Hora límite',
     simulador: '¿Qué pasa si cambio esto?',
     simuladorSub: 'Un cálculo sencillo para hacerte una idea. No es una predicción exacta.',
     ultimaTaza: 'Última taza del día',
@@ -441,6 +459,7 @@ export const esEscritorio = {
       'El archivo se lee en este equipo y no se envía a ningún sitio. Lo que ya anotaste a mano no se pisa.'
   },
   nutricion: {
+    cubre: (p: string) => `cubre un ${p} %`,
     pestana: 'Nutrición',
     menu: 'Menú sugerido del día',
     menuSub: (kcal: string, meta: string, prot: string) =>
@@ -496,6 +515,7 @@ export const esEscritorio = {
     }
   },
   digestion: {
+    nota: 'Nota (opcional)',
     pestana: 'Digestión',
     titulo: 'Cómo vas al baño',
     sub: 'Elige la forma que más se parece. El 3 y el 4 son lo ideal; el 1 y el 2 indican estreñimiento; el 6 y el 7, que va demasiado rápido.',
@@ -519,12 +539,6 @@ export const esEscritorio = {
     ocultar: 'Ocultar foto',
     quitar: 'Quitar foto',
     alt: 'Foto de progreso'
-  },
-  libre: {
-    dinero: 'Dinero ahorrado',
-    unidades: 'Unidades evitadas',
-    tiempo: 'Tiempo recuperado',
-    horas: (h: string) => `${h} h`
   },
   ayuno: {
     fases: 'Fases del ayuno',
@@ -576,11 +590,8 @@ export const esEscritorio = {
     cuerpoSub: 'Puedes cambiarlo cuando quieras desde Perfil.',
     metas: 'Tus metas diarias',
     metasSub: 'Un punto de partida; NB SelfCare las ajusta contigo.',
-    empezar: 'Todo listo',
-    empezarSub: 'Empieza de cero o trae lo que ya tienes en tu teléfono o en una copia.',
     siguiente: 'Siguiente',
     atras: 'Atrás',
-    traer: 'Traer mis datos',
     telefono: 'Desde el teléfono',
     copia: 'Desde una copia'
   },
@@ -690,6 +701,92 @@ export const esEscritorio = {
     permitirSolicitudes: 'Volver a aceptar solicitudes',
     sinHub: 'Sin NB Hub, NB SelfCare funciona igual y sin conexión.',
     fallo: 'No se pudo confirmar el permiso de NB Hub.'
+  },
+  suite: {
+    puentes: 'Funciones con otras apps',
+    puentesAyuda:
+      'Todas son opcionales y nunca comparten tratamientos, síntomas, diario ni medidas del cuerpo.',
+    puente: {
+      preciosCapital: 'Usar los precios de NB Capital en la lista de la compra',
+      metasCapital: 'Mostrar aquí las metas de ahorro de NB Capital (sin montos)',
+      presupuestoCapital:
+        'Enviar el costo de la compra de la semana al presupuesto de comida de NB Capital',
+      sesionesSound:
+        'Compartir tus rutinas, la respiración y las pausas con NB Sound para que proponga música',
+      escuchaSound: 'Contar la música de NB Sound como hábito de relajación (10 min al día)',
+      lecturaBooks:
+        'Contar la lectura de NB Books como el hábito «Leer» (su meta diaria, o 10 min)',
+      lecturasBooks:
+        'Compartir tus temas de salud de interés con NB Books para que proponga lecturas',
+      agendaTomas: 'Añadir las tomas de medicamentos a la agenda de NB Hub (sin nombre ni dosis)'
+    },
+    escuchaHoy: 'Música de hoy: {min} min · racha de {dias} días',
+    lecturaHoy: 'Lectura de hoy: {min} min · racha de {dias} días',
+    metasTitulo: 'Metas de ahorro de NB Capital',
+    metasHasta: 'hasta {fecha}',
+    requiere: {
+      hub: 'Requiere NB Hub instalado en este equipo.',
+      capital: 'Requiere NB Capital instalado en este equipo.',
+      sound: 'Requiere NB Sound instalado en este equipo.',
+      books: 'Requiere NB Books instalado en este equipo.'
+    },
+    titulo: 'Tablero, búsqueda y agenda de NB Hub',
+    descripcion:
+      'NB SelfCare publica en el tablero de NB Hub tus metas del día, el anillo del día, la racha y el estado de las copias; responde a la búsqueda de toda la suite y añade tus chequeos y el ayuno en curso a la agenda. Nunca publica tratamientos, tomas, síntomas, diario ni medidas del cuerpo.',
+    contrato: (v: string) => `Contrato de integración de la suite ${v}`,
+    modulos: 'También incluye',
+    modulo: {
+      mesh: 'NB Mesh',
+      copias: 'Copias cifradas',
+      modelos: 'Modelos de IA',
+      continuidad: 'Continuidad',
+      entrada: 'Control remoto'
+    },
+    incluido: 'Incluido',
+    meshNota:
+      'El vínculo único con tus dispositivos (NB Mesh) lo gestiona NB Hub. NB SelfCare Mobile sigue usando su propio enlace cifrado con este equipo.',
+    modelosNota:
+      'NB SelfCare no usa modelos de IA: no ocupa espacio en la carpeta compartida de modelos.',
+    tablero: 'Tablero de NB Hub',
+    tableroActivo: (fecha: string) => `Publicado por última vez: ${fecha}.`,
+    tableroEsperando: 'Se publicará en cuanto haya datos del día.',
+    tableroSinCarpeta: 'Esta copia de prueba no publica en el tablero.',
+    precios: 'Precios de NB Capital',
+    preciosActivos: (n: number, moneda: string) =>
+      n === 1
+        ? `1 precio por kilo en ${moneda} disponible para la lista de la compra.`
+        : `${n} precios por kilo en ${moneda} disponibles para la lista de la compra.`,
+    preciosSinKilo:
+      'NB Capital publica precios, pero ninguno por kilo: la lista de la compra solo puede usar precios por kilo.',
+    preciosAusentes:
+      'NB Capital no publica precios en este equipo. Puedes activarlo en NB Capital → Ajustes → NB Hub; mientras tanto la lista usa los precios que anotes.',
+    cifrada: 'Copias cifradas .nbbackup',
+    cifradaDescripcion:
+      'Además de la copia automática, NB SelfCare puede guardar una copia cifrada con tu Llave Soberana, la misma de NB Hub, en la carpeta que elijas. Se hace con la misma frecuencia y se conservan las 5 más recientes.',
+    llaveLista:
+      'La clave de copias de NB SelfCare, derivada de tu Llave Soberana, está en el llavero del sistema.',
+    llaveAusente:
+      'Pega la clave de copias que te da NB Hub o, si no lo tienes a mano, escribe las 12 o 24 palabras de tu Llave Soberana. La frase no se guarda: solo la clave derivada para NB SelfCare, en el llavero del sistema.',
+    frase: 'Llave Soberana',
+    desdeHub: 'Pedir la clave a NB Hub',
+    desdeHubFallo:
+      'NB Hub no entregó la clave. Vincula NB SelfCare en NB Hub y desbloquea tu Llave Soberana, o escríbela abajo como respaldo.',
+    desdeHubAyuda: 'Con NB SelfCare vinculado, NB Hub entrega la clave de copias sola.',
+    guardarLlave: 'Guardar la llave',
+    olvidarLlave: 'Olvidar la llave',
+    olvidarAviso: 'NB Hub sigue abriendo con tu Llave Soberana las copias cifradas que ya existen.',
+    llaveInvalida: 'No es una Llave Soberana ni una clave de copias de NB Hub válida.',
+    sinLlavero: 'Este equipo no tiene llavero del sistema: no se puede guardar la llave.',
+    carpeta: (nombre: string) => `Carpeta: ${nombre}`,
+    sinCarpeta: 'Aún no has elegido una carpeta.',
+    elegirCarpeta: 'Elegir carpeta',
+    tituloCarpeta: 'Carpeta para las copias cifradas',
+    quitarCarpeta: 'Dejar de usar esta carpeta',
+    ultima: (fecha: string) => `Última copia cifrada: ${fecha}.`,
+    hacerAhora: 'Hacer una copia cifrada ahora',
+    hecha: 'Copia cifrada guardada.',
+    faltaAlgo: 'Elige una carpeta y guarda tu llave para hacer copias cifradas.',
+    fallo: 'No se pudo completar la acción.'
   },
   espacios: {
     diario: 'Diario',

@@ -11,9 +11,11 @@
   import * as ipc from '#lib/core/ipc/index.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { diaLegible, numero } from '#lib/core/dia.ts';
+  import { diaLegible, diaLocal, numero } from '#lib/core/dia.ts';
   import { observarRelojVisible } from '#lib/core/reloj-visible.ts';
-  import { horaActual, horaDeInicio, minutosDesde } from '#lib/core/ayuno-hora.ts';
+  import { horaActual, horaDeInicio, minutosDesde, minutosDesdeDia } from '#lib/core/ayuno-hora.ts';
+  import { notificar } from '#lib/core/notificaciones.svelte.ts';
+  import { mensajeError } from '#lib/i18n/errores.ts';
   import Boton from '#lib/ui/Boton.svelte';
   import Segmentado from '#lib/ui/Segmentado.svelte';
   import Anillo from '#lib/ui/Anillo.svelte';
@@ -29,6 +31,7 @@
   let horas = $state(16);
   let inicio = $state(horaActual());
   let ajuste = $state('');
+  let ajusteDia = $state('');
   let aviso = $state<ipc.Aviso | null>(null);
   let objetivoRevisado = $state<number | null>(null);
   let reloj = $state(Date.now());
@@ -43,10 +46,13 @@
     if (!recurso.datos?.enCurso) return;
     return observarRelojVisible(document, (ahora) => (reloj = ahora));
   });
-  // El campo de ajuste parte siempre de la hora de inicio confirmada por Rust.
+  // El ajuste parte del inicio confirmado por Rust y solo se reescribe cuando ese inicio
+  // cambia: releer el mismo ayuno no borra la hora que se está corrigiendo.
+  const inicioConfirmado = $derived(recurso.datos?.enCurso?.inicio);
   $effect(() => {
-    const curso = recurso.datos?.enCurso;
-    if (curso) ajuste = horaDeInicio(curso.inicio);
+    if (!inicioConfirmado) return;
+    ajuste = horaDeInicio(inicioConfirmado);
+    ajusteDia = inicioConfirmado.slice(0, 10);
   });
   // Cada lectura de Rust renueva la referencia para no contar dos veces el tiempo.
   const transcurrido = $derived(
@@ -119,12 +125,22 @@
           class="ajustar"
           onsubmit={(e) => {
             e.preventDefault();
-            const minutos = minutosDesde(ajuste);
-            if (minutos === null) return;
+            const minutos = minutosDesdeDia(ajusteDia, ajuste);
+            if (minutos === null) {
+              notificar.error(mensajeError('INVALID_INPUT'));
+              return;
+            }
             void acciones.hacer(() => ipc.ayunoAjustar(minutos));
           }}
         >
-          <label>{textos.ui.horaInicio}<input type="time" bind:value={ajuste} required /></label
+          <label
+            >{textos.ui.fecha}<input
+              type="date"
+              bind:value={ajusteDia}
+              max={diaLocal()}
+              required
+            /></label
+          ><label>{textos.ui.horaInicio}<input type="time" bind:value={ajuste} required /></label
           ><Boton type="submit" disabled={acciones.ocupado}>{textos.comun.guardar}</Boton>
         </form>
         <Boton
@@ -294,6 +310,9 @@
   .ajustar input,
   .campos-inicio input {
     width: 8rem;
+  }
+  .ajustar input[type='date'] {
+    width: 10rem;
   }
   .metricas-ayuno {
     display: grid;

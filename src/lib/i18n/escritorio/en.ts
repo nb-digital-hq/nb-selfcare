@@ -47,7 +47,10 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     sinRecetas: 'No recipes match those filters.',
     proteinaCorta: 'protein',
     tienesTodo: 'You have everything to cook it today.',
-    faltan: (porcentaje: number, lista: string) => `You have ${porcentaje} %. Missing: ${lista}.`,
+    faltan: (porcentaje: number, lista: string) =>
+      porcentaje === 0
+        ? `To make it you need: ${lista}.`
+        : `You already have ${porcentaje}%. Still useful: ${lista}.`,
     volver: 'Back to recipes',
     resumenReceta: (min: number, raciones: number) =>
       `${min} min · ${raciones === 1 ? '1 serving' : `${raciones} servings`}`,
@@ -59,9 +62,13 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     raciones: 'Servings',
     registrar: 'Log in Food',
     temporizador: (paso: number) => `Timer for step ${paso}`,
-    temporizadorListo: (paso: number) => `The timer for step ${paso} is done.`
+    temporizadorListo: (paso: number, receta: string) =>
+      `The timer for step ${paso} of “${receta}” is done.`
   },
   semana: {
+    unidades: (n: number) => (n === 1 ? '1 unit' : `${n} units`),
+    anotarPrecios: 'Add prices',
+    ocultarPrecios: 'Hide prices',
     sub: 'Plan the week’s meals and the shopping list builds itself, adding up repeats and leaving out what you already have.',
     plan: 'Meal plan',
     compra: 'Shopping list',
@@ -89,7 +96,13 @@ export const enEscritorio: Forma<TextosEscritorio> = {
         ? '1 item without a price is not in the total.'
         : `${n} items without a price are not in the total.`,
     capital:
-      'Prices are yours and stay on this computer. The list is ready to be matched with NB Capital when you connect it.',
+      'The prices you enter stay on this computer and take priority. Where you entered none, NB Capital’s price is used if it publishes one on this computer.',
+    deCapital: (n: number, moneda: string) =>
+      n === 1
+        ? `1 price comes from NB Capital (${moneda}).`
+        : `${n} prices come from NB Capital (${moneda}).`,
+    precioCapital: (nombre: string) => `Price per kilo of ${nombre} from NB Capital`,
+    deNbCapital: 'NB Capital',
     elegirReceta: 'Choose a recipe'
   },
   rutinas: {
@@ -109,6 +122,8 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     nSeries: (n: number) => (n === 1 ? '1 set' : `${n} sets`),
     repeticiones: 'Repetitions',
     nRepeticiones: (n: number) => (n === 1 ? '1 time' : `${n} times`),
+    segundos: 'Seconds',
+    nSegundos: (n: number) => `${n} s`,
     descanso: 'Rest',
     nDescanso: (s: number) => (s === 0 ? 'No rest' : `${s} s rest`),
     guardar: 'Save workout',
@@ -127,6 +142,9 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     fuente: 'Public domain exercise catalog.',
     guardadas: 'Your workouts',
     ningunaGuardada: 'You have not saved any workout yet.',
+    salir: 'Leave without saving?',
+    salirAviso: 'The changes to this workout will be lost.',
+    salirConfirmar: 'Leave without saving',
     resumen: (ejercicios: number, dias: number) =>
       `${ejercicios} exercises · ${dias === 1 ? '1 day' : `${dias} days`} a week`
   },
@@ -167,7 +185,7 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     cafeSub: (limite: string) =>
       `Caffeine takes about 5.5 hours to drop by half. To sleep better, try to have the last cup before ${limite}.`,
     dormir: 'Bed',
-    limite: 'Last cup',
+    limite: 'Cutoff time',
     simulador: 'What if I change this?',
     simuladorSub: 'A simple calculation to give you an idea. It is not an exact prediction.',
     ultimaTaza: 'Last cup of the day',
@@ -439,6 +457,7 @@ export const enEscritorio: Forma<TextosEscritorio> = {
       'The file is read on this computer and is not sent anywhere. What you logged by hand is never overwritten.'
   },
   nutricion: {
+    cubre: (p: string) => `covers ${p}%`,
     pestana: 'Nutrition',
     menu: 'Suggested menu for today',
     menuSub: (kcal: string, meta: string, prot: string) =>
@@ -451,7 +470,7 @@ export const enEscritorio: Forma<TextosEscritorio> = {
       `You have had ${consumido} of ${meta} kcal this week. About ${porDia} kcal a day are left.`,
     micros: 'Vitamins, minerals and fiber',
     nova: 'Processing level',
-    novaSub: (ultra: number) => `Today ${ultra} % of your calories came from ultra-processed food.`,
+    novaSub: (ultra: number) => `Today ${ultra}% of your calories came from ultra-processed food.`,
     sinNova: 'No foods with a known processing level today yet.',
     referencias: 'Guide values for adults. Sodium is a maximum, not a goal.'
   },
@@ -494,6 +513,7 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     }
   },
   digestion: {
+    nota: 'Note (optional)',
     pestana: 'Digestion',
     titulo: 'How you go to the toilet',
     sub: 'Pick the shape that looks most alike. 3 and 4 are ideal; 1 and 2 point to constipation; 6 and 7, that it goes too fast.',
@@ -517,12 +537,6 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     ocultar: 'Hide photo',
     quitar: 'Remove photo',
     alt: 'Progress photo'
-  },
-  libre: {
-    dinero: 'Money saved',
-    unidades: 'Units avoided',
-    tiempo: 'Time won back',
-    horas: (h: string) => `${h} h`
   },
   ayuno: {
     fases: 'Fasting phases',
@@ -573,11 +587,8 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     cuerpoSub: 'You can change it any time from Profile.',
     metas: 'Your daily goals',
     metasSub: 'A starting point; NB SelfCare adjusts them with you.',
-    empezar: 'All set',
-    empezarSub: 'Start fresh or bring what you already have on your phone or in a backup.',
     siguiente: 'Next',
     atras: 'Back',
-    traer: 'Bring my data',
     telefono: 'From the phone',
     copia: 'From a backup'
   },
@@ -687,6 +698,88 @@ export const enEscritorio: Forma<TextosEscritorio> = {
     permitirSolicitudes: 'Accept requests again',
     sinHub: 'Without NB Hub, NB SelfCare works the same and offline.',
     fallo: 'The NB Hub permission could not be confirmed.'
+  },
+  suite: {
+    puentes: 'Features with other apps',
+    puentesAyuda:
+      'All are optional and never share treatments, symptoms, journal entries or body measurements.',
+    puente: {
+      preciosCapital: 'Use NB Capital prices in the shopping list',
+      metasCapital: 'Show NB Capital savings goals here (no amounts)',
+      presupuestoCapital: 'Send the cost of this week’s shopping to the NB Capital food budget',
+      sesionesSound:
+        'Share your workouts, breathing and breaks with NB Sound so it can suggest music',
+      escuchaSound: 'Count NB Sound music as a relaxation habit (10 min a day)',
+      lecturaBooks: 'Count NB Books reading as the “Read” habit (its daily goal, or 10 min)',
+      lecturasBooks: 'Share your health topics of interest with NB Books so it can suggest reading',
+      agendaTomas: 'Add medication doses to the NB Hub agenda (without name or dose)'
+    },
+    escuchaHoy: 'Music today: {min} min · {dias}-day streak',
+    lecturaHoy: 'Reading today: {min} min · {dias}-day streak',
+    metasTitulo: 'NB Capital savings goals',
+    metasHasta: 'by {fecha}',
+    requiere: {
+      hub: 'Requires NB Hub installed on this computer.',
+      capital: 'Requires NB Capital installed on this computer.',
+      sound: 'Requires NB Sound installed on this computer.',
+      books: 'Requires NB Books installed on this computer.'
+    },
+    titulo: 'NB Hub dashboard, search and agenda',
+    descripcion:
+      'NB SelfCare publishes your daily goals, the day ring, your streak and backup status to the NB Hub dashboard; it answers suite-wide search and adds your check-ups and current fast to the agenda. It never publishes treatments, doses, symptoms, journal entries or body measurements.',
+    contrato: (v: string) => `Suite integration contract ${v}`,
+    modulos: 'Also includes',
+    modulo: {
+      mesh: 'NB Mesh',
+      copias: 'Encrypted backups',
+      modelos: 'AI models',
+      continuidad: 'Continuity',
+      entrada: 'Remote control'
+    },
+    incluido: 'Included',
+    meshNota:
+      'NB Hub manages the single link with your devices (NB Mesh). NB SelfCare Mobile keeps using its own encrypted link with this computer.',
+    modelosNota: 'NB SelfCare uses no AI models: it takes no space in the shared models folder.',
+    tablero: 'NB Hub dashboard',
+    tableroActivo: (fecha: string) => `Last published: ${fecha}.`,
+    tableroEsperando: 'It will be published as soon as there is data for today.',
+    tableroSinCarpeta: 'This test copy does not publish to the dashboard.',
+    precios: 'NB Capital prices',
+    preciosActivos: (n: number, moneda: string) =>
+      n === 1
+        ? `1 price per kilo in ${moneda} available for the shopping list.`
+        : `${n} prices per kilo in ${moneda} available for the shopping list.`,
+    preciosSinKilo:
+      'NB Capital publishes prices, but none per kilo: the shopping list can only use prices per kilo.',
+    preciosAusentes:
+      'NB Capital does not publish prices on this computer. You can turn it on in NB Capital → Settings → NB Hub; meanwhile the list uses the prices you enter.',
+    cifrada: 'Encrypted .nbbackup copies',
+    cifradaDescripcion:
+      'Besides the automatic backup, NB SelfCare can save a copy encrypted with your Sovereign Key, the same one NB Hub uses, in a folder of your choice. It runs on the same schedule and keeps the 5 most recent.',
+    llaveLista:
+      'The NB SelfCare backup key, derived from your Sovereign Key, is in the system keyring.',
+    llaveAusente:
+      'Paste the backup key NB Hub gives you or, if it is not at hand, type the 12 or 24 words of your Sovereign Key. The phrase is not stored: only the key derived for NB SelfCare, in the system keyring.',
+    frase: 'Sovereign Key',
+    desdeHub: 'Get the key from NB Hub',
+    desdeHubFallo:
+      'NB Hub did not provide the key. Link NB SelfCare in NB Hub and unlock your Sovereign Key, or type it below as a fallback.',
+    desdeHubAyuda: 'With NB SelfCare linked, NB Hub provides the backup key on its own.',
+    guardarLlave: 'Save the key',
+    olvidarLlave: 'Forget the key',
+    olvidarAviso: 'NB Hub keeps opening existing encrypted copies with your Sovereign Key.',
+    llaveInvalida: 'This is neither a valid Sovereign Key nor an NB Hub backup key.',
+    sinLlavero: 'This computer has no system keyring: the key cannot be saved.',
+    carpeta: (nombre: string) => `Folder: ${nombre}`,
+    sinCarpeta: 'You have not chosen a folder yet.',
+    elegirCarpeta: 'Choose folder',
+    tituloCarpeta: 'Folder for encrypted copies',
+    quitarCarpeta: 'Stop using this folder',
+    ultima: (fecha: string) => `Last encrypted copy: ${fecha}.`,
+    hacerAhora: 'Make an encrypted copy now',
+    hecha: 'Encrypted copy saved.',
+    faltaAlgo: 'Choose a folder and save your key to make encrypted copies.',
+    fallo: 'The action could not be completed.'
   },
   espacios: {
     diario: 'Log',

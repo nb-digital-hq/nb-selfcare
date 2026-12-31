@@ -8,7 +8,7 @@
   import * as ipc from '#lib/core/ipc/escritorio.ts';
   import { Acciones, Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { numero } from '#lib/core/dia.ts';
+  import { diaLegible, numero } from '#lib/core/dia.ts';
   import { textos } from '#lib/i18n/index.ts';
   import { textosEscritorio as t } from '#lib/i18n/escritorio/index.ts';
   import Icon from '#lib/ui/Icon.svelte';
@@ -95,7 +95,7 @@
     >
   </div>
   {#if ultima}
-    <p class="ayuda">{t.composicion.ultima(ultima.dia)}</p>
+    <p class="ayuda">{t.composicion.ultima(diaLegible(ultima.dia))}</p>
     <div class="bloques">
       {#each BLOQUES as bloque (bloque.titulo)}
         {@const total = bloque.claves.length + (bloque.titulo === 'metabolismo' ? 1 : 0)}

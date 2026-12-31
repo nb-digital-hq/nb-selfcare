@@ -3,4 +3,8 @@
 /**
  * Un alimento que cubre lo que falta, con la porción que haría falta.
  */
-export type OpcionNutriente = { alimentoId: number, nombre: string, gramos: number, kcal: number, };
+export type OpcionNutriente = { alimentoId: number, nombre: string, gramos: number, kcal: number, 
+/**
+ * Qué parte de lo que falta cubre, de 0 a 100.
+ */
+parte: number, };

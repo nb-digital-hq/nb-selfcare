@@ -5,17 +5,19 @@
   import * as ipc from '#lib/core/ipc/index.ts';
   import { Recurso } from '#lib/core/recurso.svelte.ts';
   import { cambios } from '#lib/core/cambios.svelte.ts';
-  import { diaLocal } from '#lib/core/dia.ts';
+  import { hoyVivo } from '#lib/core/hoy-vivo.svelte.ts';
   import { tituloMovimiento, valorMovimiento } from '#lib/core/movimiento.ts';
   import EstadoCarga from '../EstadoCarga.svelte';
   import Icon from '../Icon.svelte';
 
   const extra = $derived(textosExtra());
   const deHoy = new Recurso<ipc.Movimiento[]>();
-  const hoy = diaLocal();
+  // Vivo: con la aplicación abierta de un día para otro, «Lo de hoy» enseñaba lo de ayer.
+  const hoy = $derived(hoyVivo());
   $effect(() => {
     void cambios.version;
-    void deHoy.cargar(() => ipc.historial(hoy, hoy));
+    const dia = hoy;
+    void deHoy.cargar(() => ipc.historial(dia, dia), dia);
   });
   onDestroy(() => {
     deHoy.cancelar();
@@ -45,7 +47,7 @@
   <EstadoCarga
     cargando={deHoy.cargando && !deHoy.datos}
     fallo={deHoy.fallo}
-    reintentar={() => void deHoy.cargar(() => ipc.historial(hoy, hoy))}
+    reintentar={() => void deHoy.cargar(() => ipc.historial(hoy, hoy), hoy)}
   />
   {#if deHoy.datos?.length === 0}<p class="ayuda">{extra.evolucion.sinHoy}</p>{/if}
   <ol>

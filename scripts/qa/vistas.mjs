@@ -49,6 +49,11 @@ await hasta(`document.querySelector('.bienvenida form, main h1')`);
 await inspector.instalarCapturaDeErrores();
 if (await evaluar(`Boolean(document.querySelector('.bienvenida form'))`)) {
   await evaluar(`(()=>{const f=document.querySelector('.bienvenida form');const c=(selector,v)=>{const i=f.querySelector(selector);i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));};c('input[autocomplete="nickname"]','Demostración');c('input[type="date"]','1990-01-01');f.requestSubmit();})()`);
+  // La bienvenida tiene portada y tres pasos: cada envío avanza uno y el último crea el perfil.
+  for (let paso = 0; paso < 6 && (await evaluar(`Boolean(document.querySelector('.bienvenida form'))`)); paso++) {
+    await esperar(300);
+    await evaluar(`(document.querySelector('.bienvenida form')?.requestSubmit(), true)`);
+  }
   await hasta(`!document.querySelector('.bienvenida') && !!document.querySelector('nav a[href="/"]')`);
   await evaluar(`(document.querySelector('nav a[href="/"]').click(), true)`);
   await hasta(`document.querySelector('main h1')?.textContent.includes('Demostración')`);
@@ -61,7 +66,7 @@ async function sub(espacio, id) {
   await hasta(`new URLSearchParams(location.search).get('vista')===${JSON.stringify(id)} && !document.querySelector('main .carga')`);
   await esperar(900);
 }
-for (const ruta of ['/', '/comida', '/cuerpo', '/cuidado', '/causas', '/perfil', '/ajustes']) {
+for (const ruta of ['/', '/comida', '/cuerpo', '/cuidado', '/movimiento', '/calma', '/libre', '/anio', '/causas', '/perfil', '/ajustes']) {
   await ir(ruta);
   if (ruta === '/perfil') {
     await evaluar(`document.getElementById('perfil-objetivos')?.click()`);
@@ -118,7 +123,7 @@ for (const idioma of ['en', 'pt']) {
   await esperar(1500);
   await hasta(`!!document.querySelector('nav a[href="/"]')`);
   await esperar(1200);
-  for (const ruta of ['/', '/comida', '/cuerpo', '/cuidado', '/causas', '/perfil', '/ajustes']) {
+  for (const ruta of ['/', '/comida', '/cuerpo', '/cuidado', '/movimiento', '/calma', '/libre', '/anio', '/causas', '/perfil', '/ajustes']) {
     await ir(ruta);
     await captura(`${idioma}${ruta === '/' ? '-hoy' : ruta.replace('/', '-')}`);
   }

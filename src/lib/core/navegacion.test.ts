@@ -9,14 +9,18 @@ import {
 } from './navegacion';
 
 describe('navegación de SelfCare', () => {
-  it('agrupa los cinco espacios en dos secciones, sin repetir, con Perfil y Ajustes al pie', () => {
-    expect(SECCIONES.map((s) => s.id)).toEqual(['dia', 'entiende']);
+  it('agrupa los destinos en tres bloques, sin repetir, con Perfil y Ajustes al pie', () => {
+    expect(SECCIONES.map((s) => s.id)).toEqual(['dia', 'experiencias', 'entiende']);
     expect(SECCIONES.flatMap((s) => s.destinos).map((d) => d.id)).toEqual([
       'hoy',
       'comida',
       'cuerpo',
       'cuidado',
-      'causas'
+      'movimiento',
+      'calma',
+      'libre',
+      'causas',
+      'anio'
     ]);
     expect(DESTINOS.at(-1)?.id).toBe('ajustes');
     expect(DESTINOS.at(-2)?.id).toBe('perfil');

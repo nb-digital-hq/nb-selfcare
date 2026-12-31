@@ -32,8 +32,11 @@ try{
  await navegar('/perfil');await i.evaluar(`document.getElementById('perfil-objetivos')?.click()`);await esperar(250);await hasta(`document.querySelector('main input')?.value===${JSON.stringify(NOMBRE_DEMO)}`);
  await i.evaluar(campo('Nombre','Borrador sin guardar'));
  await i.evaluar(`window.__TAURI_INTERNALS__.invoke('plugin:event|emit',{event:'datos:cambio',payload:null})`);
+ await esperar(900);
+ assert.equal(await i.evaluar(`document.querySelector('main input').value`),'Borrador sin guardar');
+ await navegar('/comida');await navegar('/perfil');await i.evaluar(`document.getElementById('perfil-objetivos').click()`);
  await hasta(`document.querySelector('main input')?.value===${JSON.stringify(NOMBRE_DEMO)}`);
- console.log('Correcto: el cambio de datos remonta el formulario con los valores confirmados');
+ console.log('Correcto: un cambio de datos respeta lo que se está escribiendo y, al volver, el formulario trae lo confirmado');
  await navegar('/ajustes');await i.evaluar(`document.getElementById('ajuste-red').click()`);await hasta(`![...document.querySelectorAll('label.check')].find(l=>l.textContent.includes('Permitir conexiones autorizadas')).querySelector('input').disabled`);await limpiarAvisos();
  db.exec('BEGIN IMMEDIATE');bloqueada=true;
  await i.evaluar(`(()=>{const e=[...document.querySelectorAll('label.check')].find(l=>l.textContent.includes('Permitir conexiones autorizadas')).querySelector('input');if(e.checked)throw new Error('La prueba exige red apagada');e.click();})()`);

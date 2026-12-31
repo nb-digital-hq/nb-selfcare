@@ -17,6 +17,7 @@
   import Segmentado from '#lib/ui/Segmentado.svelte';
   import { bienestarGuardar } from '#lib/core/ipc/index.ts';
   import { rangoVisual } from '#lib/core/rango.ts';
+  import { mensajeError } from '#lib/i18n/errores.ts';
 
   const acciones = new Acciones();
   const recurso = new Recurso<ipc.Carpeta>();
@@ -32,8 +33,14 @@
   let anotandoPregunta = $state(false);
   let pregunta = $state('');
   let seleccion = $state<string | null>(null);
-  /** WHO-5: cinco preguntas de 0 (nunca) a 5 (todo el tiempo). */
-  let respuestas = $state([3, 3, 3, 3, 3]);
+  /**
+   * WHO-5: cinco preguntas de 0 (nunca) a 5 (todo el tiempo), `null` sin responder, como
+   * en el teléfono. Con un 3 puesto de antemano, guardar sin tocar nada anotaba un índice
+   * que nadie había contestado.
+   */
+  const SIN_RESPONDER: readonly (number | null)[] = [null, null, null, null, null];
+  let respuestas = $state<(number | null)[]>([...SIN_RESPONDER]);
+  const contestadas = $derived(respuestas.filter((r) => r !== null));
   const tonoPosicion = (p: string) =>
     p === 'dentro' ? 'ok' : p === 'sinRango' ? 'neutro' : 'alerta';
 
@@ -203,7 +210,11 @@
         <form
           onsubmit={(e) => {
             e.preventDefault();
-            void acciones.hacer(() => bienestarGuardar([...respuestas]));
+            if (contestadas.length < respuestas.length) return;
+            void acciones.hacer(async () => {
+              await bienestarGuardar([...contestadas]);
+              respuestas = [...SIN_RESPONDER];
+            });
           }}
         >
           <div class="preguntas-bienestar">
@@ -224,7 +235,10 @@
               </div>
             {/each}
           </div>
-          <Boton type="submit" variante="primario" disabled={acciones.ocupado}
+          <Boton
+            type="submit"
+            variante="primario"
+            disabled={acciones.ocupado || contestadas.length < respuestas.length}
             >{textos.comun.guardar}</Boton
           >
         </form>
@@ -270,11 +284,17 @@
       class="formulario"
       onsubmit={(e) => {
         e.preventDefault();
-        const valor = Number(valorTexto.replace(',', '.'));
-        if (!valorTexto.trim() || !Number.isFinite(valor) || valor < 0) return;
+        const valor = Number(valorTexto.trim().replace(',', '.'));
+        if (!valorTexto.trim() || !Number.isFinite(valor) || valor < 0) {
+          notificar.error(mensajeError('INVALID_INPUT'));
+          return;
+        }
         void acciones.hacer(async () => {
           await ipc.analiticaAnotar({ ...$state.snapshot(nuevo), valor });
+          // De un mismo informe se anotan varios resultados seguidos: se conservan la fecha
+          // y la referencia, pero la nota era de este.
           valorTexto = '';
+          nuevo.nota = null;
           anotando = false;
         });
       }}
