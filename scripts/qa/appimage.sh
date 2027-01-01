@@ -6,7 +6,7 @@ NB_QA_APPIMAGE_DIR="$(mktemp -d /tmp/nb-selfcare-qa-appimage-XXXXXX)"
 trap 'rm -rf -- "$NB_QA_APPIMAGE_DIR"' EXIT
 mkdir -p "$RAIZ/test-results/appimage"
 cd "$NB_QA_APPIMAGE_DIR"
-"$RAIZ/src-tauri/target/ubuntu-22.04/release/bundle/appimage/NB SelfCare_1.1.0_amd64.AppImage" --appimage-extract > /dev/null
+"$RAIZ/src-tauri/target/ubuntu-22.04/release/bundle/appimage/NB SelfCare_1.1.1_amd64.AppImage" --appimage-extract > /dev/null
 set +e
 env -u WEBKIT_INSPECTOR_HTTP_SERVER NB_SELFCARE_TEST_DIR="$NB_QA_APPIMAGE_DIR/perfil" \
   dbus-run-session -- timeout 12s "$NB_QA_APPIMAGE_DIR/squashfs-root/AppRun" \

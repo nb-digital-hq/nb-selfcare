@@ -15,7 +15,7 @@ The five local font families retain their OFL-1.1 licences in
 Self-care rules and identity assets are reused from NB SelfCare Mobile under Apache-2.0 for code and
 the separate product trademark policy for brand assets.
 
-## Rust components (659)
+## Rust components (658)
 
 | Component | Version | Licence | Source |
 |---|---|---|---|
@@ -652,12 +652,12 @@ the separate product trademark policy for brand assets.
 | `yasna` | 0.6.0 | MIT OR Apache-2.0 | https://github.com/qnighy/yasna.rs |
 | `yoke` | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | `yoke-derive` | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
-| `zbus` | 5.19.2 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zbus` | 6.10.0 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zbus_macros` | 5.19.2 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zbus_macros` | 6.11.1 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus` | 5.19.3 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus` | 6.12.0 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus_macros` | 5.19.3 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus_macros` | 6.12.0 | MIT | https://github.com/z-galaxy/zbus/ |
 | `zbus_names` | 4.3.5 | MIT | https://github.com/z-galaxy/zbus/ |
-| `zbus_utils` | 6.2.2 | MIT | https://github.com/z-galaxy/zbus/ |
+| `zbus_utils` | 6.3.0 | MIT | https://github.com/z-galaxy/zbus/ |
 | `zbus-secret-service-keyring-store` | 1.0.1 | MIT OR Apache-2.0 | https://github.com/open-source-cooperative/zbus-secret-service-keyring-store.git |
 | `zcheapstr` | 1.4.0 | MIT | https://github.com/z-galaxy/zcheapstr/ |
 | `zerocopy` | 0.8.64 | BSD-2-Clause OR Apache-2.0 OR MIT | https://github.com/google/zerocopy |
@@ -672,7 +672,6 @@ the separate product trademark policy for brand assets.
 | `zip` | 9.1.3 | MIT | https://github.com/zip-rs/zip2 |
 | `zlib-rs` | 0.6.8 | Zlib | https://github.com/trifectatechfoundation/zlib-rs |
 | `zmij` | 1.0.23 | MIT | https://github.com/dtolnay/zmij |
-| `zocket` | 0.2.3 | MIT | https://github.com/z-galaxy/zocket |
 | `zocket` | 0.3.0 | MIT | https://github.com/z-galaxy/zocket |
 | `zruntime` | 0.3.1 | MIT | https://github.com/z-galaxy/zruntime |
 | `zvariant` | 5.15.2 | MIT | https://github.com/z-galaxy/zbus/ |
@@ -22580,7 +22579,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### License text 400
 
-Packages: zbus@5.19.2, zbus@6.10.0, zbus_macros@5.19.2, zbus_macros@6.11.1, zbus_names@4.3.5, zbus_utils@6.2.2, zvariant@5.15.2, zvariant_derive@5.15.1
+Packages: zbus@5.19.3, zbus@6.12.0, zbus_macros@5.19.3, zbus_macros@6.12.0, zbus_names@4.3.5, zbus_utils@6.3.0, zvariant@5.15.2, zvariant_derive@5.15.1
 
 ```text
 Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
@@ -22973,7 +22972,7 @@ freely, subject to the following restrictions:
 
 ### License text 407
 
-Packages: zocket@0.2.3, zocket@0.3.0
+Packages: zocket@0.3.0
 
 ```text
 Copyright (c) 2026 Zeeshan Ali Khan & zocket contributors

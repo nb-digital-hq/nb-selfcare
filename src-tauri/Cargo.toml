@@ -1,6 +1,6 @@
 [package]
 name = "nb-selfcare"
-version = "1.1.0"
+version = "1.1.1"
 description = "Aplicación de escritorio para el autocuidado: comida, cuerpo, cuidado, ayuno y pausas"
 authors = ["NB Digital"]
 license = "Apache-2.0"
